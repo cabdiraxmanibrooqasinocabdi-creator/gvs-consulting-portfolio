@@ -51,6 +51,7 @@
 
   /* High-contrast focus outlines over Deep Forest Green bands */
   [data-forest-surface="true"] :focus-visible,
+  [data-forest-header="true"] :focus-visible,
   .bg-forest :focus-visible {
     outline: 2px solid var(--gvs-bg-canvas);
     outline-offset: 3px;
@@ -102,6 +103,7 @@
 }
 
 [data-forest-surface="true"] .gvs-swap-back,
+[data-forest-header="true"] .gvs-swap-back,
 .bg-forest .gvs-swap-back {
   color: #B4E0C9;
 }

@@ -36,10 +36,10 @@ export function Navigation({
       </a>
 
       <header
-        data-forest-surface={isOverForest ? "true" : "false"}
+        data-forest-header={isOverForest ? "true" : "false"}
         className={`fixed inset-x-0 top-0 z-40 border-b backdrop-blur-md transition-colors duration-300 ${
           isOverForest
-            ? "border-canvas/15 bg-forest/92 text-canvas"
+            ? "border-canvas/15 bg-forest/95 text-canvas"
             : "border-hairline bg-canvas/90 text-ink"
         }`}
       >
