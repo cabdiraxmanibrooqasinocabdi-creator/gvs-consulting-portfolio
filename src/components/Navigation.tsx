@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Menu } from "lucide-react";
+import { MagneticButton } from "@/components/MagneticButton";
 import { MobileNavigation } from "@/components/MobileNavigation";
 import { TextRoll } from "@/components/TextRoll";
 import type { ChapterDefinition } from "@/types/gvs";
@@ -137,16 +138,19 @@ export function Navigation({
               })}
             </nav>
 
-            <a
-              href="#contact"
-              className={`group hidden min-h-[44px] whitespace-nowrap border px-4 font-mono text-[10px] uppercase tracking-[0.18em] transition-colors sm:inline-flex sm:items-center ${
-                isOverLight
-                  ? "border-obsidian/40 bg-obsidian/5 text-obsidian hover:bg-obsidian hover:text-ivory"
-                  : "border-gold/55 bg-obsidian/80 text-gold hover:border-gold hover:bg-gold hover:text-obsidian"
-              }`}
-            >
-              <TextRoll text="Private Inquiry" />
-            </a>
+            <MagneticButton className="hidden sm:inline-block">
+              <a
+                href="#contact"
+                data-reticle-box
+                className={`group hidden min-h-[44px] whitespace-nowrap border px-4 font-mono text-[10px] uppercase tracking-[0.18em] transition-colors sm:inline-flex sm:items-center ${
+                  isOverLight
+                    ? "border-obsidian/40 bg-obsidian/5 text-obsidian hover:bg-obsidian hover:text-ivory"
+                    : "border-gold/55 bg-obsidian/80 text-gold hover:border-gold hover:bg-gold hover:text-obsidian"
+                }`}
+              >
+                <TextRoll text="Private Inquiry" />
+              </a>
+            </MagneticButton>
 
             <button
               type="button"

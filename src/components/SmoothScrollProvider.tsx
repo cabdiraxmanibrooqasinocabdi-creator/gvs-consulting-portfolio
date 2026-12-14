@@ -10,8 +10,10 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { cancelFrame, frame, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 
 interface SmoothScrollContextValue {
   lenis: Lenis | null;
@@ -24,7 +26,6 @@ interface SmoothScrollContextValue {
   isLocked: boolean;
 }
 
-// Standalone fallback ref-counted lock for isolated component unit tests without provider
 const standaloneLocks = new Set<string>();
 
 function standaloneLock(sourceId: string) {
@@ -72,6 +73,8 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
+    gsap.registerPlugin(ScrollTrigger);
+
     if (prefersReducedMotion) {
       document.documentElement.classList.remove("lenis", "lenis-smooth");
       lenisRef.current = null;
@@ -80,7 +83,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     }
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.18,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
       gestureOrientation: "vertical",
@@ -93,14 +96,17 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     lenisRef.current = lenis;
     setLenisInstance(lenis);
 
-    const handleFrame = ({ timestamp }: { timestamp: number }) => {
-      lenis.raf(timestamp);
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const handleGsapTick = (time: number) => {
+      lenis.raf(time * 1000);
     };
 
-    frame.update(handleFrame, true);
+    gsap.ticker.add(handleGsapTick);
+    gsap.ticker.lagSmoothing(0);
 
     return () => {
-      cancelFrame(handleFrame);
+      gsap.ticker.remove(handleGsapTick);
       lenis.destroy();
       lenisRef.current = null;
       setLenisInstance(null);

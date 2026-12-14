@@ -1,3 +1,6 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
 import type { ResumeEntry } from "@/types/gvs";
 
 interface ResumeTimelineProps {
@@ -7,12 +10,14 @@ interface ResumeTimelineProps {
 
 /**
  * Displays chronological career and academic entries cleanly without trailing
- * dashes when an entry uses a single stage label (e.g., "Present", "Prior", "Degree", "Diploma").
+ * dashes, staggered with quiet architectural reveals on viewport entry.
  */
 export function ResumeTimeline({
   entries,
   unavailableNotice,
 }: ResumeTimelineProps) {
+  const prefersReducedMotion = useReducedMotion();
+
   if (entries.length === 0) {
     return (
       <div className="border border-hairline bg-obsidian/70 p-5">
@@ -32,15 +37,23 @@ export function ResumeTimeline({
         EXPERIENCE & ACADEMIC FOUNDATION
       </h3>
       <ol className="divide-y divide-hairline border-y border-hairline">
-        {entries.map((entry) => {
+        {entries.map((entry, idx) => {
           const periodLabel =
             entry.endYear && entry.endYear !== entry.startYear
               ? `${entry.startYear} — ${entry.endYear}`
               : entry.startYear;
 
           return (
-            <li
+            <motion.li
               key={`${entry.startYear}-${entry.role}-${entry.organizationOrSector}`}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{
+                duration: 0.48,
+                delay: prefersReducedMotion ? 0 : idx * 0.06,
+                ease: [0.16, 1, 0.3, 1],
+              }}
               className="grid grid-cols-1 gap-2 py-4 sm:grid-cols-12 sm:gap-6"
             >
               <div className="font-mono text-xs uppercase tracking-[0.18em] text-gold sm:col-span-3">
@@ -62,7 +75,7 @@ export function ResumeTimeline({
                   </p>
                 )}
               </div>
-            </li>
+            </motion.li>
           );
         })}
       </ol>

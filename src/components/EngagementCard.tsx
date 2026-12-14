@@ -9,6 +9,7 @@ import {
 } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { EngagementPlate } from "@/components/EngagementPlate";
+import { MagneticButton } from "@/components/MagneticButton";
 import { TextRoll } from "@/components/TextRoll";
 import { useMediaCapability } from "@/hooks/useMediaCapability";
 import type { Engagement } from "@/types/gvs";
@@ -156,17 +157,20 @@ export function EngagementCard({
               )}
 
             <div className="mt-7">
-              <button
-                type="button"
-                onClick={() => onSelect(engagement.id)}
-                className="group/cta inline-flex min-h-[46px] items-center gap-3 border border-hairline bg-elevated/60 px-6 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-ivory transition-colors hover:border-gold hover:bg-gold hover:text-obsidian"
-              >
-                <TextRoll text="Inspect Mandate Brief" />
-                <ArrowRight
-                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:translate-x-1"
-                  aria-hidden="true"
-                />
-              </button>
+              <MagneticButton>
+                <button
+                  type="button"
+                  data-reticle-box
+                  onClick={() => onSelect(engagement.id)}
+                  className="group/cta inline-flex min-h-[46px] items-center gap-3 border border-hairline bg-elevated/60 px-6 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-ivory transition-colors hover:border-gold hover:bg-gold hover:text-obsidian"
+                >
+                  <TextRoll text="Inspect Mandate Brief" />
+                  <ArrowRight
+                    className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </button>
+              </MagneticButton>
             </div>
           </div>
         </div>

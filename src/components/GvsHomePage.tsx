@@ -1,8 +1,10 @@
 "use client";
 
+import { AmbientGoldStage } from "@/components/AmbientGoldStage";
 import { ChapterHUD } from "@/components/ChapterHUD";
 import { ExecutiveReticle } from "@/components/ExecutiveReticle";
 import { Footer } from "@/components/Footer";
+import { GoldSparkCanvas } from "@/components/GoldSparkCanvas";
 import { IntroCurtain } from "@/components/IntroCurtain";
 import { Navigation } from "@/components/Navigation";
 import { ScrollProgress } from "@/components/ScrollProgress";
@@ -34,6 +36,8 @@ function GvsHomeContent({
 
   return (
     <div className="relative min-h-screen bg-obsidian text-ivory">
+      <AmbientGoldStage />
+      <GoldSparkCanvas />
       <div aria-hidden="true" className="gvs-grain pointer-events-none fixed inset-0 z-[55]" />
       <IntroCurtain phase={intro.phase} onSkip={intro.skip} />
       <ExecutiveReticle />
@@ -50,7 +54,7 @@ function GvsHomeContent({
         isOverLight={isHeaderOverLight}
       />
 
-      <main id="main-content" tabIndex={-1} className="focus:outline-none">
+      <main id="main-content" tabIndex={-1} className="relative z-10 focus:outline-none">
         <HeroSection
           hero={content.hero}
           monochromePortrait={content.principal.portrait}

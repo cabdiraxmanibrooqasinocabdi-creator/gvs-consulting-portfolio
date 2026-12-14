@@ -4,7 +4,9 @@ import { useEffect, useRef, type MouseEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { EngagementPlate } from "@/components/EngagementPlate";
+import { MagneticButton } from "@/components/MagneticButton";
 import { useSmoothScroll } from "@/components/SmoothScrollProvider";
+import { TextRoll } from "@/components/TextRoll";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import type { Engagement } from "@/types/gvs";
 
@@ -134,19 +136,21 @@ export function EngagementDrawer({
               </div>
 
               <div className="flex justify-center">
-                <button
-                  ref={closeButtonRef}
-                  type="button"
-                  onClick={onClose}
-                  aria-label="Close engagement case study"
-                  className="inline-flex min-h-[40px] items-center justify-center gap-2.5 border border-gold bg-ivory px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-obsidian transition-colors hover:bg-gold"
-                >
-                  <span>Close</span>
-                  <span className="border border-obsidian/30 px-1.5 py-0.5 text-[9px]">
-                    ESC
-                  </span>
-                  <X className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
+                <MagneticButton>
+                  <button
+                    ref={closeButtonRef}
+                    type="button"
+                    onClick={onClose}
+                    aria-label="Close engagement case study"
+                    className="inline-flex min-h-[40px] items-center justify-center gap-2.5 border border-gold bg-ivory px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-obsidian transition-colors hover:bg-gold"
+                  >
+                    <span>Close</span>
+                    <span className="border border-obsidian/30 px-1.5 py-0.5 text-[9px]">
+                      ESC
+                    </span>
+                    <X className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </MagneticButton>
               </div>
 
               <div className="text-right font-mono text-[10px] uppercase tracking-[0.2em] text-stone">
@@ -322,10 +326,10 @@ export function EngagementDrawer({
                 <button
                   type="button"
                   onClick={onPrevious}
-                  className="inline-flex min-h-[44px] items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-stone transition-colors hover:text-gold"
+                  className="group inline-flex min-h-[44px] items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-stone transition-colors hover:text-gold"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Previous Engagement</span>
+                  <TextRoll text="Previous Engagement" />
                 </button>
 
                 <span className="hidden font-mono text-[10px] uppercase tracking-[0.22em] text-stone sm:inline">
@@ -335,9 +339,9 @@ export function EngagementDrawer({
                 <button
                   type="button"
                   onClick={onNext}
-                  className="inline-flex min-h-[44px] items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ivory transition-colors hover:text-gold"
+                  className="group inline-flex min-h-[44px] items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ivory transition-colors hover:text-gold"
                 >
-                  <span>Next Engagement</span>
+                  <TextRoll text="Next Engagement" />
                   <ArrowRight className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
                 </button>
               </div>

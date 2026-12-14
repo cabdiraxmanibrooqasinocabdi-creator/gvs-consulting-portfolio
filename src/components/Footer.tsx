@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight, RotateCcw } from "lucide-react";
 import { DotMatrixWordmark } from "@/components/DotMatrixWordmark";
+import { MagneticButton } from "@/components/MagneticButton";
 import { PerspectiveGrid } from "@/components/PerspectiveGrid";
 import { useSmoothScroll } from "@/components/SmoothScrollProvider";
 import { StockholmClock } from "@/components/StockholmClock";
@@ -129,25 +130,31 @@ export function Footer({
           </div>
 
           <div className="flex flex-wrap items-center gap-3 sm:justify-end">
-            <button
-              type="button"
-              onClick={replayIntro}
-              aria-label="Replay architectural opening curtain"
-              className="group inline-flex min-h-[44px] items-center gap-2 border border-hairline px-3.5 py-2 text-stone transition-colors hover:border-gold hover:text-gold"
-            >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              <TextRoll text="Replay Intro" />
-            </button>
+            <MagneticButton>
+              <button
+                type="button"
+                data-reticle-box
+                onClick={replayIntro}
+                aria-label="Replay architectural opening curtain"
+                className="group inline-flex min-h-[44px] items-center gap-2 border border-hairline px-3.5 py-2 text-stone transition-colors hover:border-gold hover:text-gold"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                <TextRoll text="Replay Intro" />
+              </button>
+            </MagneticButton>
 
-            <button
-              type="button"
-              onClick={scrollToTop}
-              aria-label="Back to top of page"
-              className="group inline-flex min-h-[44px] items-center gap-2 border border-hairline px-4 py-2 text-ivory transition-colors hover:border-gold hover:text-gold"
-            >
-              <TextRoll text="Back to Top" />
-              <ArrowUp className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-            </button>
+            <MagneticButton>
+              <button
+                type="button"
+                data-reticle-box
+                onClick={scrollToTop}
+                aria-label="Back to top of page"
+                className="group inline-flex min-h-[44px] items-center gap-2 border border-hairline px-4 py-2 text-ivory transition-colors hover:border-gold hover:text-gold"
+              >
+                <TextRoll text="Back to Top" />
+                <ArrowUp className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+              </button>
+            </MagneticButton>
           </div>
         </div>
       </div>

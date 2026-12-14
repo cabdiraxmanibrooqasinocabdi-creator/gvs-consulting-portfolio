@@ -11,6 +11,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { ArrowDown, ArrowRight } from "lucide-react";
+import { MagneticButton } from "@/components/MagneticButton";
 import { MaskedSplitHeadline } from "@/components/MaskedSplitHeadline";
 import { PerspectiveGrid } from "@/components/PerspectiveGrid";
 import { TextRoll } from "@/components/TextRoll";
@@ -349,6 +350,7 @@ export function HeroSection({
                 lines={["GVS", "CONSULTING"]}
                 accentWord="CONSULTING"
                 accentClassName="text-gold"
+                splitBy="chars"
                 immediate
                 delay={0.08}
                 className="font-sans text-[clamp(2.35rem,7.8vw,7.4rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.045em] text-ivory drop-shadow-[0_12px_36px_rgba(0,0,0,0.9)]"
@@ -377,29 +379,45 @@ export function HeroSection({
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center lg:col-span-7 lg:justify-end">
-              <a
-                href="#engagements"
-                data-cursor-label="CHAPTER 02"
-                className="group inline-flex min-h-[46px] items-center justify-center gap-2.5 border border-ivory bg-ivory px-4 py-3 font-mono text-[10px] uppercase tracking-[0.16em] text-obsidian transition-colors hover:border-gold hover:bg-gold sm:whitespace-nowrap xl:px-6 xl:text-[11px] xl:tracking-[0.2em]"
-              >
-                <TextRoll text={hero.secondaryCtaLabel} />
-                <ArrowDown
-                  className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-y-0.5"
-                  aria-hidden="true"
-                />
-              </a>
+              <MagneticButton>
+                <a
+                  href="#engagements"
+                  data-reticle-box
+                  data-cursor-label="CHAPTER 02"
+                  className="group inline-flex min-h-[46px] w-full items-center justify-center gap-2.5 border border-ivory bg-ivory px-4 py-3 font-mono text-[10px] uppercase tracking-[0.16em] text-obsidian transition-colors hover:border-gold hover:bg-gold sm:w-auto sm:whitespace-nowrap xl:px-6 xl:text-[11px] xl:tracking-[0.2em]"
+                >
+                  <TextRoll text={hero.secondaryCtaLabel} />
+                  <ArrowDown
+                    className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+              </MagneticButton>
 
-              <a
-                href="#contact"
-                data-cursor-label="START BRIEF"
-                className="group inline-flex min-h-[46px] items-center justify-center gap-2.5 border border-gold/60 bg-obsidian/85 px-4 py-3 font-mono text-[10px] uppercase tracking-[0.16em] text-gold backdrop-blur-sm transition-colors hover:border-gold hover:bg-gold hover:text-obsidian sm:whitespace-nowrap xl:px-6 xl:text-[11px] xl:tracking-[0.2em]"
-              >
-                <TextRoll text={hero.primaryCtaLabel} />
-                <ArrowRight
-                  className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </a>
+              <MagneticButton>
+                <a
+                  href="#contact"
+                  data-reticle-box
+                  data-cursor-label="START BRIEF"
+                  className="group inline-flex min-h-[46px] w-full items-center justify-center gap-2.5 border border-gold/60 bg-obsidian/85 px-4 py-3 font-mono text-[10px] uppercase tracking-[0.16em] text-gold backdrop-blur-sm transition-colors hover:border-gold hover:bg-gold hover:text-obsidian sm:w-auto sm:whitespace-nowrap xl:px-6 xl:text-[11px] xl:tracking-[0.2em]"
+                >
+                  <TextRoll text={hero.primaryCtaLabel} />
+                  <ArrowRight
+                    className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </a>
+              </MagneticButton>
+            </div>
+          </div>
+
+          {/* Subtle Animated Vertical Scroll Cue */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-4 left-1/2 z-20 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex"
+          >
+            <div className="gvs-scroll-cue-line">
+              <i />
             </div>
           </div>
         </motion.div>

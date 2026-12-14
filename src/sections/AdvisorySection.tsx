@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { MaskedSplitHeadline } from "@/components/MaskedSplitHeadline";
 import { PerspectiveGrid } from "@/components/PerspectiveGrid";
+import { TiltGlarePlate } from "@/components/TiltGlarePlate";
 import type { AdvisoryService, WorkProcessStep } from "@/types/gvs";
 
 interface AdvisorySectionProps {
@@ -60,6 +61,7 @@ export function AdvisorySection({
               as="h2"
               id="advisory-heading"
               lines={[title]}
+              splitBy="chars"
               className="font-sans text-[clamp(2.5rem,7.8vw,7.4rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.045em] text-ivory"
             />
           </div>
@@ -122,10 +124,11 @@ export function AdvisorySection({
                     <button
                       id={triggerId}
                       type="button"
+                      data-reticle-box
                       onClick={() => toggleService(service.number)}
                       aria-expanded={isExpanded}
                       aria-controls={panelId}
-                      className="text-left font-sans text-2xl font-extrabold uppercase leading-[1.02] tracking-[-0.025em] text-ivory transition-colors group-hover:text-gold sm:text-3xl lg:text-[2.1rem]"
+                      className="px-1 text-left font-sans text-2xl font-extrabold uppercase leading-[1.02] tracking-[-0.025em] text-ivory transition-colors group-hover:text-gold sm:text-3xl lg:text-[2.1rem]"
                     >
                       {service.title}
                     </button>
@@ -226,30 +229,31 @@ export function AdvisorySection({
 
           <div className="grid grid-cols-1 border border-hairline bg-obsidian/80 backdrop-blur-sm md:grid-cols-3 md:divide-x md:divide-hairline">
             {processSteps.map((step, idx) => (
-              <motion.div
-                key={step.stepNumber}
-                initial={
-                  prefersReducedMotion ? false : { opacity: 0, y: 16 }
-                }
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{
-                  duration: 0.45,
-                  delay: prefersReducedMotion ? 0 : idx * 0.08,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="border-b border-hairline p-7 last:border-b-0 sm:p-8 md:border-b-0"
-              >
-                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-gold">
-                  {step.stepNumber}
-                </p>
-                <h4 className="mt-4 font-serif text-2xl font-normal text-ivory">
-                  {step.title}
-                </h4>
-                <p className="mt-3 text-sm leading-relaxed text-stone">
-                  {step.description}
-                </p>
-              </motion.div>
+              <TiltGlarePlate key={step.stepNumber} maxTilt={2.2} className="h-full">
+                <motion.div
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, y: 16 }
+                  }
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{
+                    duration: 0.45,
+                    delay: prefersReducedMotion ? 0 : idx * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="h-full border-b border-hairline p-7 last:border-b-0 sm:p-8 md:border-b-0"
+                >
+                  <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-gold">
+                    {step.stepNumber}
+                  </p>
+                  <h4 className="mt-4 font-serif text-2xl font-normal text-ivory">
+                    {step.title}
+                  </h4>
+                  <p className="mt-3 text-sm leading-relaxed text-stone">
+                    {step.description}
+                  </p>
+                </motion.div>
+              </TiltGlarePlate>
             ))}
           </div>
         </div>

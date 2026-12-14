@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   motion,
   useMotionValueEvent,
@@ -8,12 +8,13 @@ import {
   useScroll,
   useSpring,
   useTransform,
-  useVelocity,
   type MotionValue,
 } from "framer-motion";
+import { KineticMarquee } from "@/components/KineticMarquee";
 import { PerspectiveGrid } from "@/components/PerspectiveGrid";
 import { useSmoothScroll } from "@/components/SmoothScrollProvider";
 import { useMediaCapability } from "@/hooks/useMediaCapability";
+import { SURFACE_INVALIDATE_EVENT } from "@/hooks/useSurfaceTheme";
 import type { ManifestoStatement } from "@/types/gvs";
 
 interface ManifestoSectionProps {
@@ -23,24 +24,71 @@ interface ManifestoSectionProps {
   showMarquee: boolean;
 }
 
+function ScrubbedWord({
+  word,
+  wordIndex,
+  totalWords,
+  bandStart,
+  bandEnd,
+  progress,
+  highlight,
+}: {
+  word: string;
+  wordIndex: number;
+  totalWords: number;
+  bandStart: number;
+  bandEnd: number;
+  progress: MotionValue<number>;
+  highlight: boolean;
+}) {
+  const span = bandEnd - bandStart;
+  const wordWindowStart =
+    bandStart + (wordIndex / Math.max(1, totalWords)) * (span * 0.36);
+  const wordWindowEnd = Math.min(bandEnd, wordWindowStart + span * 0.14);
+
+  const opacity = useTransform(
+    progress,
+    [wordWindowStart, wordWindowEnd],
+    [0.2, 1]
+  );
+  const y = useTransform(
+    progress,
+    [wordWindowStart, wordWindowEnd],
+    [10, 0]
+  );
+
+  return (
+    <motion.span
+      style={{ opacity, y }}
+      className={`mr-[0.26em] inline-block will-change-transform ${
+        highlight ? "text-gold" : "text-ivory"
+      }`}
+    >
+      {word}
+    </motion.span>
+  );
+}
+
 function ScrubbedStatementSlide({
   statement,
   index,
   total,
   progress,
+  isActive,
 }: {
   statement: ManifestoStatement;
   index: number;
   total: number;
   progress: MotionValue<number>;
+  isActive: boolean;
 }) {
   const step = 1 / total;
   const start = index * step;
   const end = (index + 1) * step;
-  const midIn = start + step * 0.22;
-  const midOut = end - step * 0.22;
+  const midIn = start + step * 0.14;
+  const midOut = end - step * 0.16;
 
-  const opacity = useTransform(
+  const blockOpacity = useTransform(
     progress,
     index === 0
       ? [0, midOut, end]
@@ -54,7 +102,7 @@ function ScrubbedStatementSlide({
         : [0, 1, 1, 0]
   );
 
-  const y = useTransform(
+  const blockY = useTransform(
     progress,
     index === 0
       ? [0, midOut, end]
@@ -62,30 +110,76 @@ function ScrubbedStatementSlide({
         ? [start, midIn, 1]
         : [start, midIn, midOut, end],
     index === 0
-      ? [0, 0, -28]
+      ? [0, 0, -24]
       : index === total - 1
-        ? [28, 0, 0]
-        : [28, 0, 0, -28]
+        ? [24, 0, 0]
+        : [24, 0, 0, -24]
   );
+
+  const leadWords = statement.lead.split(" ").filter(Boolean);
+  const emphasisWords = statement.emphasis.split(" ").filter(Boolean);
+  const trailingWords = (statement.trailing ?? "").split(" ").filter(Boolean);
+  const totalWords =
+    leadWords.length + emphasisWords.length + trailingWords.length;
 
   return (
     <motion.blockquote
-      style={{ opacity, y }}
-      className="col-start-1 row-start-1 font-sans text-[clamp(2.35rem,5.2vw,5.1rem)] font-extrabold uppercase leading-[0.96] tracking-[-0.035em] text-ivory will-change-transform"
+      style={{ opacity: blockOpacity, y: blockY }}
+      className="col-start-1 row-start-1 font-sans text-[clamp(2.25rem,5vw,5rem)] font-extrabold uppercase leading-[0.98] tracking-[-0.035em] will-change-transform"
     >
-      <span className="mr-3 text-gold" aria-hidden="true">
-        ›
+      <span className="sr-only">
+        {`${statement.lead} ${statement.emphasis}${
+          statement.trailing ? ` ${statement.trailing}` : ""
+        }`}
       </span>
-      {statement.lead}{" "}
-      <span className="text-gold">{statement.emphasis}</span>
-      {statement.trailing ? ` ${statement.trailing}` : ""}
+      <span aria-hidden="true" className="inline">
+        <span className="mr-3 text-gold">›</span>
+        {leadWords.map((word, wIdx) => (
+          <ScrubbedWord
+            key={`l-${wIdx}`}
+            word={word}
+            wordIndex={wIdx}
+            totalWords={totalWords}
+            bandStart={start}
+            bandEnd={end}
+            progress={progress}
+            highlight={false}
+          />
+        ))}
+        {emphasisWords.map((word, wIdx) => (
+          <ScrubbedWord
+            key={`e-${wIdx}`}
+            word={word}
+            wordIndex={leadWords.length + wIdx}
+            totalWords={totalWords}
+            bandStart={start}
+            bandEnd={end}
+            progress={progress}
+            highlight
+          />
+        ))}
+        {trailingWords.map((word, wIdx) => (
+          <ScrubbedWord
+            key={`t-${wIdx}`}
+            word={word}
+            wordIndex={leadWords.length + emphasisWords.length + wIdx}
+            totalWords={totalWords}
+            bandStart={start}
+            bandEnd={end}
+            progress={progress}
+            highlight={false}
+          />
+        ))}
+        {isActive && <span className="gvs-caret" />}
+      </span>
     </motion.blockquote>
   );
 }
 
 /**
- * Isolated sub-component so `useScroll({ target: scrollTrackRef })` ONLY runs
- * when the target container is unconditionally mounted in the DOM.
+ * Desktop Pinned Manifesto Theater (`min-h-[460vh]`) featuring progressive per-word scrub,
+ * blinking champagne-gold editorial cursor caret, and a Warm Ivory circular iris climax
+ * on statement 04 that dynamically inverts global chrome contrast.
  */
 function ManifestoPinnedCinema({
   title,
@@ -95,8 +189,11 @@ function ManifestoPinnedCinema({
   statements: readonly ManifestoStatement[];
 }) {
   const scrollTrackRef = useRef<HTMLDivElement>(null);
+  const irisRef = useRef<HTMLDivElement>(null);
+  const lastLightRef = useRef(false);
   const { scrollTo } = useSmoothScroll();
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isIrisLight, setIsIrisLight] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: scrollTrackRef,
@@ -108,12 +205,41 @@ function ManifestoPinnedCinema({
     restDelta: 0.001,
   });
 
+  // Circular iris expands from center on final statement (0.76 -> 0.96)
+  const irisClipPath = useTransform(smoothProgress, (val) => {
+    const t = Math.max(0, Math.min(1, (val - 0.76) / 0.2));
+    const radiusPct = (t * 135).toFixed(1);
+    return `circle(${radiusPct}% at 50% 50%)`;
+  });
+
   useMotionValueEvent(smoothProgress, "change", (latest) => {
     if (statements.length === 0) return;
     const rawIdx = Math.floor(latest * statements.length);
     const clamped = Math.min(statements.length - 1, Math.max(0, rawIdx));
     setActiveIndex((prev) => (prev === clamped ? prev : clamped));
+
+    const el = irisRef.current;
+    if (el) {
+      const t = Math.max(0, Math.min(1, (latest - 0.76) / 0.2));
+      const isLight = t >= 0.42;
+      el.dataset.clipTopPct = isLight ? "0" : "100";
+      if (lastLightRef.current !== isLight) {
+        lastLightRef.current = isLight;
+        setIsIrisLight(isLight);
+        window.dispatchEvent(new CustomEvent(SURFACE_INVALIDATE_EVENT));
+      }
+    }
   });
+
+  useEffect(() => {
+    const irisEl = irisRef.current;
+    return () => {
+      if (irisEl) {
+        irisEl.dataset.clipTopPct = "100";
+        window.dispatchEvent(new CustomEvent(SURFACE_INVALIDATE_EVENT));
+      }
+    };
+  }, []);
 
   const handleSelectStatement = (idx: number) => {
     setActiveIndex(idx);
@@ -122,12 +248,15 @@ function ManifestoPinnedCinema({
 
     const maxTrackTravel = Math.max(0, track.offsetHeight - window.innerHeight);
     const trackTop = track.getBoundingClientRect().top + window.scrollY;
-    const targetProgress = (idx + 0.35) / statements.length;
-    scrollTo(trackTop + maxTrackTravel * targetProgress, { duration: 0.9 });
+    const targetProgress =
+      idx === statements.length - 1 ? 0.96 : (idx + 0.35) / statements.length;
+    scrollTo(trackTop + maxTrackTravel * targetProgress, { duration: 0.95 });
   };
 
+  const finalStatement = statements[statements.length - 1];
+
   return (
-    <div ref={scrollTrackRef} className="relative min-h-[420vh]">
+    <div ref={scrollTrackRef} className="relative min-h-[460vh]">
       <div className="sticky top-0 flex h-[100svh] flex-col justify-between overflow-hidden px-12 pb-16 pt-24 xl:px-16">
         <PerspectiveGrid variant="band" />
 
@@ -141,33 +270,85 @@ function ManifestoPinnedCinema({
           </span>
         </div>
 
+        {/* Circular Iris Climax Warm Ivory Reveal Overlay */}
+        {finalStatement && (
+          <motion.div
+            ref={irisRef}
+            aria-hidden="true"
+            data-light-surface="true"
+            data-clip-top-pct="100"
+            style={{ clipPath: irisClipPath }}
+            className="pointer-events-none absolute inset-0 z-20 flex flex-col justify-between bg-[#F4F1EA] px-12 pb-16 pt-24 text-[#0A0A0A] will-change-[clip-path] xl:px-16"
+          >
+            <div aria-hidden="true" className="h-10 shrink-0" />
+
+            <div className="mx-auto my-auto max-w-6xl text-center">
+              <p className="mb-6 font-mono text-xs uppercase tracking-[0.28em] text-[#B89B4D]">
+                0{statements.length} / 0{statements.length}
+              </p>
+              <p className="font-sans text-[clamp(2.35rem,5.2vw,5.1rem)] font-extrabold uppercase leading-[0.96] tracking-[-0.035em] text-[#0A0A0A]">
+                <span className="mr-3 text-[#B89B4D]">›</span>
+                {finalStatement.lead}{" "}
+                <span className="text-[#B89B4D]">{finalStatement.emphasis}</span>
+                {finalStatement.trailing ? ` ${finalStatement.trailing}` : ""}
+              </p>
+            </div>
+
+            <div aria-hidden="true" className="h-12 shrink-0" />
+          </motion.div>
+        )}
+
         {/* Right Edge Vertical Manifesto Progress Rail */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-8 top-1/2 z-10 hidden -translate-y-1/2 flex-col items-center gap-3 xl:flex"
+          className="pointer-events-none absolute right-8 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-center gap-3 xl:flex"
         >
           {statements.map((stmt, idx) => (
             <span
               key={`rail-${stmt.id}`}
               className={`w-[2px] transition-all duration-300 ${
-                idx === activeIndex ? "h-8 bg-gold" : "h-4 bg-hairline"
+                idx === activeIndex
+                  ? isIrisLight
+                    ? "h-8 bg-[#0A0A0A]"
+                    : "h-8 bg-gold"
+                  : isIrisLight
+                    ? "h-4 bg-[#0A0A0A]/20"
+                    : "h-4 bg-hairline"
               }`}
             />
           ))}
         </div>
 
         {/* Top Bar — single visible heading matching aria-labelledby */}
-        <div className="relative z-10 mx-auto flex w-full max-w-editorial items-center justify-between border-b border-hairline pb-4">
-          <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.26em] text-gold">
-            <span className="border border-hairline px-2 py-0.5">03</span>
+        <div
+          className={`relative z-30 mx-auto flex w-full max-w-editorial items-center justify-between border-b pb-4 transition-colors duration-300 ${
+            isIrisLight ? "border-[#0A0A0A]/15" : "border-hairline"
+          }`}
+        >
+          <div
+            className={`flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.26em] transition-colors duration-300 ${
+              isIrisLight ? "text-[#0A0A0A]" : "text-gold"
+            }`}
+          >
+            <span
+              className={`border px-2 py-0.5 ${
+                isIrisLight ? "border-[#0A0A0A]/25" : "border-hairline"
+              }`}
+            >
+              03
+            </span>
             <h2 id="philosophy-heading">{title}</h2>
           </div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-stone">
-            TRADITIONAL × MODERN SOLUTIONS
+          <p
+            className={`font-mono text-[11px] uppercase tracking-[0.22em] transition-colors duration-300 ${
+              isIrisLight ? "text-[#0A0A0A]/70" : "text-stone"
+            }`}
+          >
+            {isIrisLight ? "RESOLUTION MANDATE" : "TRADITIONAL × MODERN SOLUTIONS"}
           </p>
         </div>
 
-        {/* Centered Continuous-Scrubbed Statement Stage */}
+        {/* Centered Per-Word Scrubbed Statement Stage */}
         <div className="relative z-10 mx-auto my-auto w-full max-w-6xl text-center">
           <p className="mb-6 font-mono text-xs uppercase tracking-[0.28em] text-gold/85 tabular-nums">
             0{activeIndex + 1} / 0{statements.length}
@@ -181,13 +362,18 @@ function ManifestoPinnedCinema({
                 index={idx}
                 total={statements.length}
                 progress={smoothProgress}
+                isActive={idx === activeIndex}
               />
             ))}
           </div>
         </div>
 
-        {/* Bottom Clickable Step Tabs — synced with Lenis track */}
-        <div className="relative z-10 mx-auto flex w-full max-w-editorial items-center justify-between border-t border-hairline pt-4">
+        {/* Bottom Clickable Step Tabs — above iris overlay with adaptive ink */}
+        <div
+          className={`relative z-30 mx-auto flex w-full max-w-editorial items-center justify-between border-t pt-4 transition-colors duration-300 ${
+            isIrisLight ? "border-[#0A0A0A]/15" : "border-hairline"
+          }`}
+        >
           <div
             role="tablist"
             aria-label="Philosophy statements"
@@ -204,9 +390,13 @@ function ManifestoPinnedCinema({
                   aria-label={`Statement 0${idx + 1}: ${stmt.lead}`}
                   onClick={() => handleSelectStatement(idx)}
                   className={`flex min-h-[40px] items-center gap-2 border px-3.5 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors ${
-                    isActive
-                      ? "border-gold bg-gold/15 text-gold"
-                      : "border-hairline text-stone hover:border-hairline-hover hover:text-ivory"
+                    isIrisLight
+                      ? isActive
+                        ? "border-[#0A0A0A] bg-[#0A0A0A] text-[#F4F1EA]"
+                        : "border-[#0A0A0A]/25 text-[#0A0A0A]/75 hover:border-[#0A0A0A] hover:text-[#0A0A0A]"
+                      : isActive
+                        ? "border-gold bg-gold/20 text-gold"
+                        : "border-hairline bg-obsidian/70 text-stone hover:border-hairline-hover hover:text-ivory"
                   }`}
                 >
                   <span>0{idx + 1}</span>
@@ -215,8 +405,14 @@ function ManifestoPinnedCinema({
             })}
           </div>
 
-          <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-stone">
-            SCROLL OR SELECT STATEMENT
+          <span
+            className={`font-mono text-[10px] uppercase tracking-[0.22em] transition-colors duration-300 ${
+              isIrisLight ? "text-[#0A0A0A]/70" : "text-stone"
+            }`}
+          >
+            {isIrisLight
+              ? "PROJECT-BASED ADVISORY · CONTINUE ↓"
+              : "SCROLL OR SELECT STATEMENT"}
           </span>
         </div>
       </div>
@@ -236,14 +432,6 @@ export function ManifestoSection({
   const enablePinnedCinema = Boolean(
     isTallTabletPlus && !prefersReducedMotion && statements.length > 0
   );
-
-  const { scrollY } = useScroll();
-  const scrollVelocity = useVelocity(scrollY);
-  const smoothVelocity = useSpring(scrollVelocity, {
-    stiffness: 120,
-    damping: 26,
-  });
-  const marqueeSkew = useTransform(smoothVelocity, [-1600, 1600], [-3, 3]);
 
   return (
     <section
@@ -285,7 +473,7 @@ export function ManifestoSection({
         </div>
       )}
 
-      {/* Dual-Rail Velocity-Responsive Display Marquee */}
+      {/* Dual-Rail Directional Velocity Marquee */}
       {showMarquee && marqueeItems.length > 0 && (
         <div
           aria-label="Operating disciplines marquee"
@@ -302,75 +490,17 @@ export function ManifestoSection({
             </div>
           </div>
 
-          <motion.div
-            style={prefersReducedMotion ? undefined : { skewX: marqueeSkew }}
-            className="gvs-marquee-container gvs-marquee-mask relative z-10 overflow-hidden py-2"
-          >
-            {/* Track 1: Solid Editorial Display */}
-            <div className="gvs-marquee-track items-center">
-              <div className="flex shrink-0 items-center gap-12 pr-12">
-                {marqueeItems.map((item) => (
-                  <span
-                    key={`primary-${item}`}
-                    className="flex items-center gap-12 font-sans text-[clamp(2.2rem,5.4vw,4.9rem)] font-extrabold uppercase tracking-[-0.03em] text-ivory"
-                  >
-                    <span>{item}</span>
-                    <span
-                      aria-hidden="true"
-                      className="inline-flex h-10 w-10 items-center justify-center border border-gold/40 bg-elevated font-mono text-lg text-gold sm:h-12 sm:w-12"
-                    >
-                      ✦
-                    </span>
-                  </span>
-                ))}
-              </div>
-              <div
-                aria-hidden="true"
-                className="gvs-marquee-duplicate flex shrink-0 items-center gap-12 pr-12"
-              >
-                {marqueeItems.map((item) => (
-                  <span
-                    key={`dup-${item}`}
-                    className="flex items-center gap-12 font-sans text-[clamp(2.2rem,5.4vw,4.9rem)] font-extrabold uppercase tracking-[-0.03em] text-ivory"
-                  >
-                    <span>{item}</span>
-                    <span className="inline-flex h-10 w-10 items-center justify-center border border-gold/40 bg-elevated font-mono text-lg text-gold sm:h-12 sm:w-12">
-                      ✦
-                    </span>
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Track 2: Reverse Architectural Stroke Echo */}
-            <div
-              aria-hidden="true"
-              className="gvs-marquee-track-reverse mt-5 hidden items-center sm:flex"
-            >
-              <div className="flex shrink-0 items-center gap-12 pr-12">
-                {marqueeItems.map((item) => (
-                  <span
-                    key={`rev-a-${item}`}
-                    className="flex items-center gap-12 font-sans text-[clamp(1.85rem,4.4vw,4rem)] font-extrabold uppercase tracking-[-0.03em] gvs-stroke-gold"
-                  >
-                    <span>{item}</span>
-                    <span className="font-mono text-sm text-gold/60">·</span>
-                  </span>
-                ))}
-              </div>
-              <div className="flex shrink-0 items-center gap-12 pr-12">
-                {marqueeItems.map((item) => (
-                  <span
-                    key={`rev-b-${item}`}
-                    className="flex items-center gap-12 font-sans text-[clamp(1.85rem,4.4vw,4rem)] font-extrabold uppercase tracking-[-0.03em] gvs-stroke-gold"
-                  >
-                    <span>{item}</span>
-                    <span className="font-mono text-sm text-gold/60">·</span>
-                  </span>
-                ))}
-              </div>
-            </div>
-          </motion.div>
+          <div className="relative z-10">
+            <KineticMarquee items={marqueeItems} separator="✦" speedPxPerSec={56} />
+            <KineticMarquee
+              items={marqueeItems}
+              separator="·"
+              reverse
+              speedPxPerSec={42}
+              variant="stroke-gold"
+              className="mt-3 hidden sm:block"
+            />
+          </div>
         </div>
       )}
     </section>

@@ -19,9 +19,10 @@ interface DotMatrixWordmarkProps {
 }
 
 /**
- * Interactive champagne-gold dot-matrix monumental wordmark rendered on a high-DPI canvas,
- * waiting for `document.fonts.ready`, pausing offscreen via IntersectionObserver,
- * wrapping cleanly onto 2 lines on compact viewports, and highlighting the terminal dot.
+ * Interactive champagne-gold dot-matrix monumental wordmark rendered on a high-DPI canvas:
+ * - Waits for `document.fonts.ready` for accurate typography sampling
+ * - Starts particles scattered like orbital champagne-gold dust and coalesces into `GVS CONSULTING■` on viewport entry
+ * - Reacts cleanly to hover repulsion and pauses offscreen via IntersectionObserver
  */
 export function DotMatrixWordmark({
   text,
@@ -57,9 +58,10 @@ export function DotMatrixWordmark({
     let height = 0;
     let isDisposed = false;
     let isVisible = true;
+    let hasCoalesced = Boolean(prefersReducedMotion);
     const pointer = { x: -9999, y: -9999, active: false };
 
-    const buildDots = () => {
+    const buildDots = (scatterOnFirstEntry: boolean) => {
       const rect = container.getBoundingClientRect();
       width = Math.max(280, Math.floor(rect.width));
       const isCompact = width < 640;
@@ -89,7 +91,6 @@ export function DotMatrixWordmark({
       offCtx.clearRect(0, 0, width, height);
       offCtx.textBaseline = "middle";
 
-      // Split base wordmark from trailing period for gold highlight square accent
       const hasDot = upper.endsWith(".");
       const baseText = hasDot ? upper.slice(0, -1) : upper;
 
@@ -112,11 +113,13 @@ export function DotMatrixWordmark({
         const words = baseText.split(/\s+/);
         const line1 = words[0] ?? baseText;
         const line2 = words.slice(1).join(" ") || "";
-        const size = computeFontSize(line2.length > line1.length ? line2 : line1, 0.86);
+        const size = computeFontSize(
+          line2.length > line1.length ? line2 : line1,
+          0.86
+        );
         offCtx.font = `800 ${size}px "Plus Jakarta Sans", system-ui, sans-serif`;
         offCtx.textAlign = "center";
 
-        // Draw white base glyphs cleanly
         offCtx.fillStyle = "#FFFFFF";
         offCtx.fillText(line1, width / 2, height * 0.31);
         offCtx.fillText(line2, width / 2, height * 0.69);
@@ -124,7 +127,10 @@ export function DotMatrixWordmark({
         if (hasDot) {
           const line2Width = offCtx.measureText(line2).width;
           const squareSize = Math.max(8, Math.floor(size * 0.19));
-          const sx = Math.min(width - squareSize - 4, width / 2 + line2Width / 2 + 8);
+          const sx = Math.min(
+            width - squareSize - 4,
+            width / 2 + line2Width / 2 + 8
+          );
           const sy = height * 0.69 + size * 0.16 - squareSize / 2;
           offCtx.fillStyle = "#E5C878";
           offCtx.fillRect(sx, sy, squareSize, squareSize);
@@ -135,7 +141,11 @@ export function DotMatrixWordmark({
         offCtx.font = `800 ${size}px "Plus Jakarta Sans", system-ui, sans-serif`;
         offCtx.textAlign = "center";
         offCtx.fillStyle = "#FFFFFF";
-        offCtx.fillText(baseText, width / 2 - (hasDot ? size * 0.08 : 0), height / 2);
+        offCtx.fillText(
+          baseText,
+          width / 2 - (hasDot ? size * 0.08 : 0),
+          height / 2
+        );
 
         if (hasDot) {
           const textW = offCtx.measureText(baseText).width;
@@ -155,6 +165,7 @@ export function DotMatrixWordmark({
       const step = isCompact ? 4 : 5;
       const nextDots: Dot[] = [];
 
+      let dotSeq = 0;
       for (let y = 0; y < height; y += step) {
         for (let x = 0; x < width; x += step) {
           const alpha = imageData[(y * width + x) * 4 + 3] ?? 0;
@@ -163,11 +174,23 @@ export function DotMatrixWordmark({
               accentRegion.xMin >= 0 &&
               x >= accentRegion.xMin &&
               y >= accentRegion.yMin;
+
+            // Deterministic golden-ratio spiral dispersion for entry assembly
+            let startX = x;
+            let startY = y;
+            if (scatterOnFirstEntry && !prefersReducedMotion) {
+              const angle = dotSeq * 2.39996323;
+              const spread = 14 + (dotSeq % 26);
+              startX = x + Math.cos(angle) * spread;
+              startY = y + Math.sin(angle) * spread;
+            }
+            dotSeq++;
+
             nextDots.push({
               homeX: x,
               homeY: y,
-              x,
-              y,
+              x: startX,
+              y: startY,
               vx: 0,
               vy: 0,
               isAccent,
@@ -211,8 +234,8 @@ export function DotMatrixWordmark({
 
         const homeDx = dot.homeX - dot.x;
         const homeDy = dot.homeY - dot.y;
-        dot.vx = (dot.vx + homeDx * 0.14) * 0.78;
-        dot.vy = (dot.vy + homeDy * 0.14) * 0.78;
+        dot.vx = (dot.vx + homeDx * 0.12) * 0.76;
+        dot.vy = (dot.vy + homeDy * 0.12) * 0.76;
 
         dot.x += dot.vx;
         dot.y += dot.vy;
@@ -220,15 +243,21 @@ export function DotMatrixWordmark({
         if (
           Math.abs(dot.vx) > 0.02 ||
           Math.abs(dot.vy) > 0.02 ||
-          Math.abs(homeDx) > 0.1 ||
-          Math.abs(homeDy) > 0.1
+          Math.abs(homeDx) > 0.12 ||
+          Math.abs(homeDy) > 0.12
         ) {
           needsNext = true;
         }
 
         context.fillStyle = dot.isAccent ? "#F0DC9E" : "#E5C878";
         context.beginPath();
-        context.arc(dot.x, dot.y, dot.isAccent ? radius * 1.15 : radius, 0, Math.PI * 2);
+        context.arc(
+          dot.x,
+          dot.y,
+          dot.isAccent ? radius * 1.15 : radius,
+          0,
+          Math.PI * 2
+        );
         context.fill();
       }
 
@@ -261,7 +290,7 @@ export function DotMatrixWordmark({
 
     const handleResize = () => {
       if (isDisposed) return;
-      buildDots();
+      buildDots(false);
       drawFrame();
     };
 
@@ -273,7 +302,7 @@ export function DotMatrixWordmark({
         ]);
       }
       if (isDisposed) return;
-      buildDots();
+      buildDots(!hasCoalesced);
       drawFrame();
     };
 
@@ -288,7 +317,8 @@ export function DotMatrixWordmark({
         (entries) => {
           isVisible = entries[0]?.isIntersecting ?? true;
           if (isVisible) {
-            drawFrame();
+            hasCoalesced = true;
+            kickLoop();
           } else if (rafId !== 0) {
             window.cancelAnimationFrame(rafId);
             rafId = 0;

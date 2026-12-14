@@ -7,9 +7,11 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
+import { CurtainImage } from "@/components/CurtainImage";
 import { GvsLogo } from "@/components/GvsLogo";
 import { ResumeTimeline } from "@/components/ResumeTimeline";
 import { ScrollRevealText } from "@/components/ScrollRevealText";
+import { TiltGlarePlate } from "@/components/TiltGlarePlate";
 import { useMediaCapability } from "@/hooks/useMediaCapability";
 import type { FounderProfile } from "@/types/gvs";
 
@@ -123,18 +125,25 @@ export function PrincipalSection({ principal }: PrincipalSectionProps) {
                   className="pointer-events-none absolute -bottom-1 -right-1 h-2 w-2 bg-gold"
                 />
 
-                <div className="relative aspect-[3/4] w-full overflow-hidden bg-surface">
+                <div
+                  data-reticle-box
+                  className="relative aspect-[3/4] w-full overflow-hidden bg-surface"
+                >
                   {principal.portrait ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={principal.portrait.src}
-                      alt={principal.portrait.alt}
-                      width={principal.portrait.width}
-                      height={principal.portrait.height}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover object-top"
-                    />
+                    <TiltGlarePlate maxTilt={3} className="h-full w-full">
+                      <CurtainImage className="h-full w-full">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={principal.portrait.src}
+                          alt={principal.portrait.alt}
+                          width={principal.portrait.width}
+                          height={principal.portrait.height}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover object-top"
+                        />
+                      </CurtainImage>
+                    </TiltGlarePlate>
                   ) : (
                     <div className="gvs-grid-bg flex h-full w-full flex-col items-center justify-between p-8 text-center">
                       <GvsLogo

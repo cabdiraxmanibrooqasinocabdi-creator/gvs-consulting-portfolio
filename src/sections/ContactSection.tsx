@@ -1,17 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-  useVelocity,
-} from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
+import { CurtainImage } from "@/components/CurtainImage";
 import { InquiryForm } from "@/components/InquiryForm";
+import { KineticMarquee } from "@/components/KineticMarquee";
 import { MaskedSplitHeadline } from "@/components/MaskedSplitHeadline";
 import { PerspectiveGrid } from "@/components/PerspectiveGrid";
 import { TextRoll } from "@/components/TextRoll";
@@ -30,6 +25,19 @@ const ROTATING_MANDATES = [
   "EXECUTIVE ADVISORY",
 ] as const;
 
+const TOP_RIBBON_ITEMS = [
+  "CAPACITY",
+  "OFFERS",
+  "WORKFLOWS",
+  "DISCRETION",
+] as const;
+
+const BOTTOM_RIBBON_ITEMS = [
+  "PROJECT-BASED MANDATES",
+  "NDA CONFIDENTIALITY",
+  "ACCEPTING PRIVATE INQUIRIES",
+] as const;
+
 export function ContactSection({
   contact,
   deskPhoto,
@@ -38,14 +46,6 @@ export function ContactSection({
 }: ContactSectionProps) {
   const prefersReducedMotion = useReducedMotion();
   const [mandateIdx, setMandateIdx] = useState(0);
-
-  const { scrollY } = useScroll();
-  const scrollVelocity = useVelocity(scrollY);
-  const smoothVelocity = useSpring(scrollVelocity, {
-    stiffness: 120,
-    damping: 26,
-  });
-  const ribbonSkew = useTransform(smoothVelocity, [-1600, 1600], [-3, 3]);
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -78,55 +78,20 @@ export function ContactSection({
         aria-hidden="true"
         className="relative z-10 overflow-hidden border-b border-hairline bg-obsidian/70 py-10 sm:py-14"
       >
-        <motion.div style={prefersReducedMotion ? undefined : { skewX: ribbonSkew }}>
-          {/* Top solid bold ribbon */}
-          <div className="gvs-marquee-mask overflow-hidden">
-            <div className="gvs-marquee-track items-center">
-              <div className="flex shrink-0 items-center gap-10 pr-10 font-sans text-3xl font-extrabold uppercase tracking-[-0.02em] text-ivory sm:text-5xl">
-                <span>CAPACITY</span>
-                <span className="h-2.5 w-2.5 bg-gold" />
-                <span>OFFERS</span>
-                <span className="h-2.5 w-2.5 bg-gold" />
-                <span>WORKFLOWS</span>
-                <span className="h-2.5 w-2.5 bg-gold" />
-                <span>DISCRETION</span>
-                <span className="h-2.5 w-2.5 bg-gold" />
-              </div>
-              <div className="gvs-marquee-duplicate flex shrink-0 items-center gap-10 pr-10 font-sans text-3xl font-extrabold uppercase tracking-[-0.02em] text-ivory sm:text-5xl">
-                <span>CAPACITY</span>
-                <span className="h-2.5 w-2.5 bg-gold" />
-                <span>OFFERS</span>
-                <span className="h-2.5 w-2.5 bg-gold" />
-                <span>WORKFLOWS</span>
-                <span className="h-2.5 w-2.5 bg-gold" />
-                <span>DISCRETION</span>
-                <span className="h-2.5 w-2.5 bg-gold" />
-              </div>
-            </div>
-          </div>
-
-          {/* Bottom subtly tilted stroke-text ribbon */}
-          <div className="gvs-marquee-mask -rotate-[1.2deg] overflow-hidden pt-4">
-            <div className="gvs-marquee-track-reverse items-center">
-              <div className="gvs-stroke-text flex shrink-0 items-center gap-10 pr-10 font-sans text-3xl font-extrabold uppercase tracking-[0.02em] sm:text-5xl">
-                <span>PROJECT-BASED MANDATES</span>
-                <span className="text-gold">✦</span>
-                <span>NDA CONFIDENTIALITY</span>
-                <span className="text-gold">✦</span>
-                <span>ACCEPTING PRIVATE INQUIRIES</span>
-                <span className="text-gold">✦</span>
-              </div>
-              <div className="gvs-marquee-duplicate gvs-stroke-text flex shrink-0 items-center gap-10 pr-10 font-sans text-3xl font-extrabold uppercase tracking-[0.02em] sm:text-5xl">
-                <span>PROJECT-BASED MANDATES</span>
-                <span className="text-gold">✦</span>
-                <span>NDA CONFIDENTIALITY</span>
-                <span className="text-gold">✦</span>
-                <span>ACCEPTING PRIVATE INQUIRIES</span>
-                <span className="text-gold">✦</span>
-              </div>
-            </div>
-          </div>
-        </motion.div>
+        <KineticMarquee
+          items={TOP_RIBBON_ITEMS}
+          separator="diamond"
+          speedPxPerSec={54}
+        />
+        <div className="-rotate-[1.2deg] pt-3">
+          <KineticMarquee
+            items={BOTTOM_RIBBON_ITEMS}
+            separator="✦"
+            reverse
+            speedPxPerSec={46}
+            variant="stroke"
+          />
+        </div>
       </div>
 
       <div className="relative z-10 mx-auto max-w-editorial px-6 pt-16 sm:px-10 sm:pt-20 lg:px-12 xl:px-14">
@@ -150,6 +115,7 @@ export function ContactSection({
               lines={headlineLines}
               accentWord={headlineSecond || undefined}
               accentClassName="text-gold"
+              splitBy="chars"
               className="font-sans text-[clamp(2.85rem,8.2vw,7.8rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.045em] text-ivory"
             />
           </div>
@@ -195,19 +161,24 @@ export function ContactSection({
 
             {/* Subtle Editorial Desk Consultation Frame */}
             {deskPhoto && (
-              <div className="border border-hairline bg-elevated/75 p-3">
+              <div
+                data-reticle-box
+                className="border border-hairline bg-elevated/75 p-3"
+              >
                 <div className="grid grid-cols-12 items-center gap-4">
                   <div className="col-span-5 aspect-[3/4] overflow-hidden bg-surface">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={deskPhoto.src}
-                      alt={deskPhoto.alt}
-                      width={deskPhoto.width}
-                      height={deskPhoto.height}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover object-top"
-                    />
+                    <CurtainImage className="h-full w-full">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={deskPhoto.src}
+                        alt={deskPhoto.alt}
+                        width={deskPhoto.width}
+                        height={deskPhoto.height}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover object-top"
+                      />
+                    </CurtainImage>
                   </div>
                   <div className="col-span-7 pr-2">
                     <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">

@@ -2,6 +2,8 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { MagneticButton } from "@/components/MagneticButton";
+import { TextRoll } from "@/components/TextRoll";
 import type { BottleneckOption, ContactConfiguration } from "@/types/gvs";
 
 interface InquiryFormProps {
@@ -493,23 +495,26 @@ export function InquiryForm({
 
       {/* Submit Button */}
       <div className="mt-7">
-        <button
-          type="submit"
-          disabled={submission.kind === "submitting"}
-          className="inline-flex min-h-[48px] w-full items-center justify-center gap-3 border border-gold bg-gold px-7 py-3.5 font-mono text-xs uppercase tracking-[0.22em] text-obsidian transition-colors hover:bg-gold-highlight disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
-        >
-          {submission.kind === "submitting" ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              <span>{formConfig.submittingLabel}</span>
-            </>
-          ) : (
-            <>
-              <span>{formConfig.submitLabel}</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </>
-          )}
-        </button>
+        <MagneticButton className="w-full sm:w-auto">
+          <button
+            type="submit"
+            data-reticle-box
+            disabled={submission.kind === "submitting"}
+            className="group inline-flex min-h-[48px] w-full items-center justify-center gap-3 border border-gold bg-gold px-7 py-3.5 font-mono text-xs uppercase tracking-[0.22em] text-obsidian transition-colors hover:bg-gold-highlight disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
+          >
+            {submission.kind === "submitting" ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                <span>{formConfig.submittingLabel}</span>
+              </>
+            ) : (
+              <>
+                <TextRoll text={formConfig.submitLabel} />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </>
+            )}
+          </button>
+        </MagneticButton>
       </div>
     </form>
   );
