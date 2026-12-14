@@ -2,8 +2,9 @@
 
 import { useRef, type MouseEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, X } from "lucide-react";
+import { ArrowUpRight, Globe, X } from "lucide-react";
 import { GvsLogo } from "@/components/GvsLogo";
+import { SUPPORTED_LOCALES, useLanguage } from "@/components/LanguageProvider";
 import { useSmoothScroll } from "@/components/SmoothScrollProvider";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import type { ChapterDefinition } from "@/types/gvs";
@@ -26,6 +27,7 @@ export function MobileNavigation({
   const drawerRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const { scrollTo } = useSmoothScroll();
+  const { locale, setLocale, ui } = useLanguage();
 
   useFocusTrap({
     isOpen,
@@ -34,11 +36,14 @@ export function MobileNavigation({
     initialFocusRef: closeButtonRef,
   });
 
-  const handleLinkSelect = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleLinkSelect = (
+    event: MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
     event.preventDefault();
     onClose();
     window.requestAnimationFrame(() => {
-      scrollTo(href, { offset: -72 });
+      scrollTo(href, { offset: -74 });
       if (window.location.hash !== href) {
         window.history.pushState(null, "", href);
       }
@@ -60,88 +65,114 @@ export function MobileNavigation({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.24, ease: "easeOut" }}
-          className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-obsidian px-6 py-5 lg:hidden"
+          className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-canvas px-6 py-5 lg:hidden"
         >
           {/* Top Bar */}
           <div className="flex items-center justify-between border-b border-hairline pb-4">
             <a
               href="#overview"
               onClick={(e) => handleLinkSelect(e, "#overview")}
-              className="flex items-center gap-3 text-ivory"
+              className="flex items-center"
+              aria-label={brandName}
             >
-              <GvsLogo variant="compact" decorative className="h-7 w-auto" />
-              <span className="font-mono text-[11px] uppercase tracking-[0.26em] text-ivory/90">
-                {brandName}
-              </span>
+              <GvsLogo variant="compact" tone="dark" className="h-9 w-auto" decorative />
             </a>
 
             <button
               ref={closeButtonRef}
               type="button"
               onClick={onClose}
-              aria-label="Close navigation menu"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 border border-hairline px-3.5 font-mono text-[11px] uppercase tracking-[0.18em] text-ivory transition-colors hover:border-hairline-hover hover:text-gold"
+              aria-label={ui.closeMenuLabel}
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full border border-hairline bg-pure px-4 text-xs font-semibold text-ink transition-colors hover:border-forest"
             >
-              <span>Close</span>
-              <X className="h-4 w-4 text-gold" aria-hidden="true" />
+              <span>{ui.drawer.closeButton}</span>
+              <X className="h-4 w-4 text-forest" aria-hidden="true" />
             </button>
           </div>
 
-          {/* Editorial Index Links */}
-          <nav aria-label="Mobile chapter directory" className="my-auto py-8">
-            <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.28em] text-stone">
-              INDEX · CHAPTERS 01–06
-            </p>
-            <ul className="divide-y divide-hairline border-y border-hairline">
-              {chapters.map((chapter) => {
-                const isActive = chapter.id === activeChapterId;
+          {/* Language Switcher for Mobile */}
+          <div className="py-5 border-b border-hairline">
+            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-slate-sage mb-3">
+              <Globe className="h-3.5 w-3.5 text-forest" aria-hidden="true" />
+              <span>{ui.languageLabel}</span>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              {SUPPORTED_LOCALES.map((loc) => {
+                const selected = locale === loc.code;
                 return (
-                  <li key={chapter.id}>
+                  <button
+                    key={loc.code}
+                    type="button"
+                    onClick={() => setLocale(loc.code)}
+                    aria-pressed={selected}
+                    className={`flex min-h-[44px] items-center justify-between rounded-xl border px-3.5 py-2 text-xs font-medium transition-colors ${
+                      selected
+                        ? "border-forest bg-forest text-canvas"
+                        : "border-hairline bg-pure text-ink hover:border-forest/40"
+                    }`}
+                  >
+                    <span>{loc.nativeName}</span>
+                    <span className="font-mono text-[10px] opacity-75">
+                      {loc.shortLabel}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Chapter Links */}
+          <nav
+            aria-label="Mobile chapters"
+            className="flex flex-1 flex-col justify-center py-6"
+          >
+            <ul className="divide-y divide-hairline">
+              {chapters.map((chapter, idx) => {
+                const isActive = activeChapterId === chapter.id;
+                return (
+                  <motion.li
+                    key={chapter.id}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.04 + idx * 0.035, duration: 0.28 }}
+                  >
                     <a
                       href={`#${chapter.id}`}
                       onClick={(e) => handleLinkSelect(e, `#${chapter.id}`)}
-                      aria-current={isActive ? "location" : undefined}
-                      className="group flex min-h-[56px] items-center justify-between py-3.5 transition-colors"
+                      className="flex min-h-[56px] items-center justify-between py-3 text-start transition-colors"
                     >
-                      <div className="flex items-baseline gap-4">
-                        <span className="font-mono text-xs tracking-[0.2em] text-gold">
+                      <span className="flex items-baseline gap-4">
+                        <span className="font-mono text-xs text-leaf">
                           {chapter.number}
                         </span>
                         <span
-                          className={`font-serif text-2xl tracking-wide transition-colors sm:text-3xl ${
-                            isActive
-                              ? "text-gold"
-                              : "text-ivory group-hover:text-gold"
+                          className={`font-display text-3xl font-normal ${
+                            isActive ? "text-forest" : "text-ink"
                           }`}
                         >
-                          {chapter.navLabel}
+                          {chapter.label}
                         </span>
-                      </div>
+                      </span>
                       <ArrowUpRight
-                        className={`h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-                          isActive ? "text-gold" : "text-stone group-hover:text-gold"
-                        }`}
+                        className="h-4 w-4 text-forest/65"
                         aria-hidden="true"
                       />
                     </a>
-                  </li>
+                  </motion.li>
                 );
               })}
             </ul>
           </nav>
 
-          {/* Drawer Footer CTA */}
-          <div className="border-t border-hairline pt-5">
+          {/* Bottom CTA */}
+          <div className="border-t border-hairline pt-4">
             <a
               href="#contact"
               onClick={(e) => handleLinkSelect(e, "#contact")}
-              className="flex min-h-[48px] w-full items-center justify-center border border-gold bg-gold px-5 py-3 font-mono text-xs uppercase tracking-[0.22em] text-obsidian transition-colors hover:bg-gold-highlight"
+              className="flex min-h-[52px] w-full items-center justify-center rounded-full bg-forest px-6 text-sm font-semibold text-canvas shadow-sm transition-colors hover:bg-emerald"
             >
-              Request a Private Consultation →
+              {ui.navCta}
             </a>
-            <p className="mt-3 text-center font-mono text-[10px] uppercase tracking-[0.24em] text-stone">
-              PRIVATE ADVISORY · DISCREET ENGAGEMENTS
-            </p>
           </div>
         </motion.div>
       )}

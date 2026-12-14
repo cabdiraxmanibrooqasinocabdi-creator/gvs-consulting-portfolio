@@ -156,36 +156,36 @@ function buildInquiryEmailContent(
   ].join("\n");
 
   const html = `
-    <div style="font-family: Georgia, serif; background:#0A0A0A; color:#F4F1EA; padding:32px; border:1px solid #3A3220;">
-      <p style="font-family: monospace; font-size:11px; letter-spacing:0.2em; color:#E5C878; margin:0 0 16px;">
-        GVS CONSULTING · PRIVATE INQUIRY · ${escapeHtml(inquiryId)}
+    <div style="font-family: Georgia, serif; background:#FAFBF9; color:#111C17; padding:32px; border:1px solid #D5E2DB; border-radius:12px;">
+      <p style="font-family: monospace; font-size:11px; letter-spacing:0.2em; color:#123828; margin:0 0 16px;">
+        GVS CONSULTING · CLIENT INQUIRY · ${escapeHtml(inquiryId)}
       </p>
-      <h2 style="margin:0 0 24px; font-weight:500; color:#F4F1EA;">
+      <h2 style="margin:0 0 24px; font-weight:500; color:#123828;">
         ${escapeHtml(payload.bottleneck)}
       </h2>
       <table style="width:100%; border-collapse:collapse; font-family: sans-serif; font-size:14px;">
         <tr>
-          <td style="padding:8px 0; color:#9A968E; width:190px;">Full Name</td>
-          <td style="padding:8px 0; color:#F4F1EA;">${escapeHtml(payload.fullName)}</td>
+          <td style="padding:8px 0; color:#4B5D53; width:190px;">Full Name</td>
+          <td style="padding:8px 0; color:#111C17; font-weight:600;">${escapeHtml(payload.fullName)}</td>
         </tr>
         <tr>
-          <td style="padding:8px 0; color:#9A968E;">Email Address</td>
-          <td style="padding:8px 0; color:#E5C878;">${escapeHtml(payload.email)}</td>
+          <td style="padding:8px 0; color:#4B5D53;">Email Address</td>
+          <td style="padding:8px 0; color:#123828;">${escapeHtml(payload.email)}</td>
         </tr>
         <tr>
-          <td style="padding:8px 0; color:#9A968E;">Organization / Individual</td>
-          <td style="padding:8px 0; color:#F4F1EA;">${escapeHtml(payload.organization)}</td>
+          <td style="padding:8px 0; color:#4B5D53;">Organization / Project</td>
+          <td style="padding:8px 0; color:#111C17;">${escapeHtml(payload.organization)}</td>
         </tr>
         <tr>
-          <td style="padding:8px 0; color:#9A968E;">Submitted At</td>
-          <td style="padding:8px 0; color:#9A968E;">${escapeHtml(submittedAtIso)}</td>
+          <td style="padding:8px 0; color:#4B5D53;">Submitted At</td>
+          <td style="padding:8px 0; color:#4B5D53;">${escapeHtml(submittedAtIso)}</td>
         </tr>
       </table>
-      <div style="margin-top:24px; padding-top:16px; border-top:1px solid rgba(229,200,120,0.2);">
-        <p style="font-family: monospace; font-size:11px; letter-spacing:0.16em; color:#9A968E; margin:0 0 8px;">
-          BRIEF CONTEXT
+      <div style="margin-top:24px; padding-top:16px; border-top:1px solid #D5E2DB;">
+        <p style="font-family: monospace; font-size:11px; letter-spacing:0.16em; color:#4B5D53; margin:0 0 8px;">
+          PROJECT OVERVIEW
         </p>
-        <p style="font-family: sans-serif; font-size:14px; line-height:1.65; color:#F4F1EA; white-space:pre-line; margin:0;">
+        <p style="font-family: sans-serif; font-size:14px; line-height:1.65; color:#111C17; white-space:pre-line; margin:0;">
           ${escapeHtml(payload.message)}
         </p>
       </div>

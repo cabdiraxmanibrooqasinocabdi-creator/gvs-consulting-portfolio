@@ -3,7 +3,7 @@
 import { motion, useScroll, useSpring } from "framer-motion";
 
 /**
- * 1px champagne-gold global scroll progress line pinned to the top viewport edge.
+ * Crisp Forest-Green top viewport scroll-progress hairline.
  */
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll();
@@ -16,10 +16,10 @@ export function ScrollProgress() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-x-0 top-0 z-50 h-px bg-hairline pointer-events-none"
+      className="fixed inset-x-0 top-0 z-50 h-[2px] bg-forest/10 pointer-events-none"
     >
       <motion.div
-        className="h-full origin-left bg-gold"
+        className="h-full origin-left bg-forest"
         style={{ scaleX }}
       />
     </div>

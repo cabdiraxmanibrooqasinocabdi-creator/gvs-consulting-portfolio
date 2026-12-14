@@ -17,13 +17,12 @@ interface TiltGlarePlateProps {
 }
 
 /**
- * Executive 3D perspective tilt + cursor-tracking champagne-gold specular glare.
- * Strictly gated to fine desktop pointers without reduced-motion preference.
+ * Refined perspective tilt + soft sunlit emerald sheen on desktop fine pointers.
  */
 export function TiltGlarePlate({
   children,
   className = "",
-  maxTilt = 3.5,
+  maxTilt = 3,
 }: TiltGlarePlateProps) {
   const prefersReducedMotion = useReducedMotion();
   const { isDesktopFinePointer } = useMediaCapability();
@@ -44,7 +43,7 @@ export function TiltGlarePlate({
     damping: 26,
   });
 
-  const glareGradient = useMotionTemplate`radial-gradient(circle 280px at ${smoothGlareX}% ${smoothGlareY}%, rgba(229, 200, 120, 0.16), transparent 72%)`;
+  const glareGradient = useMotionTemplate`radial-gradient(circle 280px at ${smoothGlareX}% ${smoothGlareY}%, rgba(255, 255, 255, 0.22), transparent 72%)`;
 
   const enabled = Boolean(isDesktopFinePointer && !prefersReducedMotion);
 
@@ -93,7 +92,7 @@ export function TiltGlarePlate({
             background: glareGradient,
             opacity: smoothGlareOpacity,
           }}
-          className="pointer-events-none absolute inset-0 z-20 mix-blend-screen"
+          className="pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-300"
         />
       </motion.div>
     </div>

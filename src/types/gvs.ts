@@ -1,3 +1,12 @@
+export type Locale = "en" | "sv" | "nl" | "ar";
+
+export interface LocaleConfig {
+  code: Locale;
+  shortLabel: string;
+  nativeName: string;
+  dir: "ltr" | "rtl";
+}
+
 export type ChapterId =
   | "overview"
   | "engagements"
@@ -50,10 +59,10 @@ export type EngagementPublicationMode =
   | "verified_engagement";
 
 export type EngagementPlateType =
-  | "fulfillment"
-  | "offer-architecture"
-  | "marketing-workflows"
-  | "operational-bottlenecks";
+  | "hotel-advisory"
+  | "transport-operations"
+  | "software-systems"
+  | "strategic-growth";
 
 export interface EngagementMetric {
   label: string;
@@ -155,6 +164,9 @@ export interface FounderProfile {
 }
 
 export type BottleneckOption =
+  | "Hotel & hospitality operations"
+  | "Transport & logistics workflows"
+  | "Software, systems, websites or apps"
   | "Demand exceeds current capacity"
   | "Products or services need restructuring"
   | "Operational bottlenecks"
@@ -250,4 +262,67 @@ export interface GvsContent {
     legalLinks: readonly LegalLink[];
   };
   visibility: SectionVisibility;
+}
+
+export interface GvsUiStrings {
+  navCta: string;
+  openMenuLabel: string;
+  closeMenuLabel: string;
+  languageLabel: string;
+  drawer: {
+    closeButton: string;
+    viewCaseStudy: string;
+    theBottleneck: string;
+    approach: string;
+    deliverables: string;
+    outcome: string;
+    metricsLabel: string;
+    previousCase: string;
+    nextCase: string;
+    discussSimilar: string;
+  };
+  principal: {
+    leadershipBadge: string;
+    resumeHeading: string;
+    disciplinesHeading: string;
+    approachHeading: string;
+    inquireWithPrincipal: string;
+  };
+  formFeedback: {
+    validationHeader: string;
+    requiredError: string;
+    nameError: string;
+    emailError: string;
+    orgError: string;
+    bottleneckError: string;
+    messageError: string;
+    privacyError: string;
+    notConfiguredTitle: string;
+    notConfiguredBody: string;
+    successTitle: string;
+    successBody: string;
+    duplicateTitle: string;
+    duplicateBody: string;
+    errorTitle: string;
+    errorFallback: string;
+    sendAnother: string;
+    retry: string;
+    privacyLinkText: string;
+  };
+  footer: {
+    navigationTitle: string;
+    languagesTitle: string;
+    backToTop: string;
+    rightsReserved: string;
+  };
+  privacyPage: {
+    backHome: string;
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    sections: readonly {
+      heading: string;
+      paragraphs: readonly string[];
+    }[];
+  };
 }

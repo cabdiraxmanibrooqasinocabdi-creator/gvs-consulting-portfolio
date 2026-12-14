@@ -6,8 +6,8 @@
 
 @layer base {
   html {
-    background-color: var(--gvs-bg-primary);
-    color: var(--gvs-text-primary);
+    background-color: var(--gvs-bg-canvas);
+    color: var(--gvs-ink);
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -32,58 +32,40 @@
   }
 
   body {
-    background-color: var(--gvs-bg-primary);
-    color: var(--gvs-text-primary);
+    background-color: var(--gvs-bg-canvas);
+    color: var(--gvs-ink);
     font-family: var(--font-sans);
     overflow-x: clip;
     min-height: 100vh;
   }
 
   ::selection {
-    background-color: rgba(229, 200, 120, 0.28);
-    color: #F4F1EA;
+    background-color: rgba(18, 56, 40, 0.16);
+    color: var(--gvs-forest);
   }
 
   :focus-visible {
-    outline: 2px solid var(--gvs-gold-primary);
+    outline: 2px solid var(--gvs-forest);
     outline-offset: 3px;
   }
 
-  /* Surface-adaptive focus outlines over Warm Ivory sections & controls */
-  [data-light-surface="true"] :focus-visible,
-  [data-light-header="true"] :focus-visible,
-  .bg-ivory :focus-visible {
-    outline: 2px solid var(--gvs-ivory-ink);
+  /* High-contrast focus outlines over Deep Forest Green bands */
+  [data-forest-surface="true"] :focus-visible,
+  .bg-forest :focus-visible {
+    outline: 2px solid var(--gvs-bg-canvas);
     outline-offset: 3px;
   }
 }
 
-/* Subtle film grain finish (<= 0.03 opacity, pointer-events none) */
-.gvs-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  opacity: 0.028;
-}
-
-/* Subtle architectural blueprint dot/hairline grid */
+/* Soft botanical architectural grid for light surfaces */
 .gvs-grid-bg {
   background-size: 64px 64px;
   background-image:
-    linear-gradient(to right, rgba(229, 200, 120, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(229, 200, 120, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(18, 56, 40, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 56, 40, 0.04) 1px, transparent 1px);
 }
 
-/* Editorial outline / stroke typography accent */
-.gvs-stroke-text {
-  color: transparent;
-  -webkit-text-stroke: 1.2px rgba(244, 241, 234, 0.34);
-}
-
-.gvs-stroke-gold {
-  color: transparent;
-  -webkit-text-stroke: 1.2px rgba(229, 200, 120, 0.45);
-}
-
-/* CSS-driven per-character 3D cylinder flip (`.gvs-swap`) + legacy fallback */
+/* CSS-driven per-character 3D cylinder flip (`.gvs-swap`) */
 .gvs-swap {
   display: inline-flex;
   align-items: center;
@@ -98,8 +80,8 @@
   display: inline-block;
   position: relative;
   transform-style: preserve-3d;
-  transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: calc(var(--char-i, 0) * 16ms);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--char-i, 0) * 14ms);
   will-change: transform;
 }
 
@@ -113,16 +95,15 @@
   left: 0;
   top: 100%;
   display: inline-block;
-  color: var(--gvs-gold-primary);
+  color: var(--gvs-leaf);
   transform-origin: 50% 0%;
   transform: rotateX(-90deg);
   backface-visibility: hidden;
 }
 
-[data-light-header="true"] .gvs-swap-back,
-[data-light-surface="true"] .gvs-swap-back,
-.bg-ivory .gvs-swap-back {
-  color: currentColor;
+[data-forest-surface="true"] .gvs-swap-back,
+.bg-forest .gvs-swap-back {
+  color: #B4E0C9;
 }
 
 .group:hover .gvs-swap-char,
@@ -134,6 +115,17 @@ a:focus-visible .gvs-swap-char,
 button:hover .gvs-swap-char,
 button:focus-visible .gvs-swap-char {
   transform: rotateX(90deg);
+}
+
+/* RTL typography safeguard: prevent letter-spacing from splitting connected Arabic script */
+html[dir="rtl"] .font-mono,
+html[dir="rtl"] [class*="tracking-"] {
+  letter-spacing: normal !important;
+  font-family: var(--font-arabic) !important;
+}
+
+html[dir="rtl"] .gvs-swap-char {
+  transition: opacity 0.2s ease;
 }
 
 /* Vertical animated scroll-cue hairline */
@@ -157,39 +149,17 @@ button:focus-visible .gvs-swap-char {
 .gvs-scroll-cue-line {
   position: relative;
   width: 1px;
-  height: 36px;
+  height: 34px;
   overflow: hidden;
-  background: rgba(229, 200, 120, 0.22);
+  background: rgba(18, 56, 40, 0.16);
 }
 
 .gvs-scroll-cue-line > i {
   display: block;
   width: 100%;
-  height: 42%;
-  background: var(--gvs-gold-primary);
-  animation: gvs-scroll-cue 1.85s var(--gvs-ease-executive) infinite;
-}
-
-/* Editorial blinking gold caret */
-@keyframes gvs-caret-blink {
-  0%,
-  48% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-
-.gvs-caret {
-  display: inline-block;
-  width: 0.55em;
-  height: 0.9em;
-  margin-left: 0.14em;
-  vertical-align: -0.06em;
-  background: var(--gvs-gold-primary);
-  animation: gvs-caret-blink 1.05s steps(1) infinite;
+  height: 44%;
+  background: var(--gvs-forest);
+  animation: gvs-scroll-cue 1.9s var(--gvs-ease-executive) infinite;
 }
 
 /* Marquee animation */
@@ -214,14 +184,14 @@ button:focus-visible .gvs-swap-char {
 .gvs-marquee-track {
   display: flex;
   width: max-content;
-  animation: gvs-marquee-scroll 40s linear infinite;
+  animation: gvs-marquee-scroll 42s linear infinite;
   will-change: transform;
 }
 
 .gvs-marquee-track-reverse {
   display: flex;
   width: max-content;
-  animation: gvs-marquee-scroll-reverse 44s linear infinite;
+  animation: gvs-marquee-scroll-reverse 46s linear infinite;
   will-change: transform;
 }
 
@@ -263,8 +233,7 @@ button:focus-visible .gvs-swap-char {
     transform: none;
   }
 
-  .gvs-scroll-cue-line > i,
-  .gvs-caret {
+  .gvs-scroll-cue-line > i {
     animation: none;
   }
 

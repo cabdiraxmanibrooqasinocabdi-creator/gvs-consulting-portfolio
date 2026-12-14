@@ -1,6 +1,10 @@
 # GVS Consulting
 
-Private Consulting, Business Advisory & Strategic Consulting web application built with **Next.js 15 App Router**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
+Partner-led business advisory and custom software development website (**White × Forest Green** daylight architecture) built with **Next.js 15 App Router**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, and **Vitest**.
+
+- **Practice Scope:** Hotel & Hospitality Advisory, Transport & Logistics Business, Software Development (Systems, Websites & Apps), and Offer & Growth Strategy.
+- **Leadership:** Partner & Lead Consultant **Zakaria Osman** (`src/data/gvsContent.ts`).
+- **Languages:** Full runtime switching across **English (`EN`)**, **Swedish (`SV`)**, **Dutch (`NL`)**, and **Arabic (`AR`, full RTL layout)**.
 
 ## Quick Start
 

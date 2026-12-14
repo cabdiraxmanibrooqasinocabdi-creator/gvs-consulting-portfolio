@@ -2,6 +2,9 @@ import { z } from "zod";
 import type { BottleneckOption } from "@/types/gvs";
 
 export const BOTTLENECK_OPTIONS = [
+  "Hotel & hospitality operations",
+  "Transport & logistics workflows",
+  "Software, systems, websites or apps",
   "Demand exceeds current capacity",
   "Products or services need restructuring",
   "Operational bottlenecks",
@@ -71,12 +74,12 @@ export const inquiryPayloadSchema = z.object({
     .pipe(
       z
         .string()
-        .min(2, "Please enter your organization or 'Private Individual'.")
+        .min(2, "Please enter your organization or 'Private Client'.")
         .max(160, "Organization must not exceed 160 characters.")
     ),
   bottleneck: z.enum(BOTTLENECK_OPTIONS, {
     errorMap: () => ({
-      message: "Please select the primary bottleneck.",
+      message: "Please select the primary focus area.",
     }),
   }),
   message: z
@@ -87,25 +90,29 @@ export const inquiryPayloadSchema = z.object({
         .string()
         .min(
           20,
-          "Please share a brief overview of at least 20 characters so we can assess your inquiry."
+          "Please share a brief overview of at least 20 characters so we can review your inquiry."
         )
         .max(3000, "Message must not exceed 3,000 characters.")
     ),
   privacyAccepted: z.literal(true, {
     errorMap: () => ({
-      message: "Please acknowledge the Privacy Policy notice before submitting.",
+      message: "Please acknowledge the Privacy Notice before submitting.",
     }),
   }),
-  // Anti-spam honeypot (must stay empty)
   website: z.string().max(200).optional().default(""),
-  // Anti-spam minimum interaction time
-  formStartedAt: z.number().finite().int().positive(),
+  formStartedAt: z.number().int().nonnegative().optional(),
 });
 
 export type InquiryPayload = z.infer<typeof inquiryPayloadSchema>;
 
-export const MIN_FORM_FILL_MS = 2500;
-export const MAX_FORM_AGE_MS = 24 * 60 * 60 * 1000;
+export interface SanitizedInquirySubmission {
+  fullName: string;
+  email: string;
+  organization: string;
+  bottleneck: BottleneckOption;
+  message: string;
+  receivedAtIso: string;
+}
 
 export function validateAntiSpamSignals(
   payload: Pick<InquiryPayload, "website" | "formStartedAt">,
@@ -115,19 +122,14 @@ export function validateAntiSpamSignals(
     return { ok: false, reason: "Automated submission rejected." };
   }
 
-  const elapsed = nowMs - payload.formStartedAt;
-  if (elapsed < MIN_FORM_FILL_MS) {
-    return {
-      ok: false,
-      reason: "Please take a moment to review your inquiry before submitting.",
-    };
-  }
-
-  if (elapsed > MAX_FORM_AGE_MS) {
-    return {
-      ok: false,
-      reason: "Form session expired. Please refresh and submit again.",
-    };
+  if (typeof payload.formStartedAt === "number") {
+    const elapsedMs = nowMs - payload.formStartedAt;
+    if (elapsedMs >= 0 && elapsedMs < 1500) {
+      return {
+        ok: false,
+        reason: "Submission completed too quickly. Please review and try again.",
+      };
+    }
   }
 
   return { ok: true };

@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { useLanguage } from "@/components/LanguageProvider";
 import { MagneticButton } from "@/components/MagneticButton";
 import { TextRoll } from "@/components/TextRoll";
 import type { BottleneckOption, ContactConfiguration } from "@/types/gvs";
@@ -48,6 +49,7 @@ export function InquiryForm({
   isDeliveryConfigured,
 }: InquiryFormProps) {
   const formId = useId();
+  const { ui, getBottleneckLabel } = useLanguage();
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [submission, setSubmission] = useState<SubmissionState>({
@@ -63,25 +65,22 @@ export function InquiryForm({
     const errors: FieldErrors = {};
 
     if (data.fullName.trim().length < 2) {
-      errors.fullName = "Please enter your full name (at least 2 characters).";
+      errors.fullName = ui.formFeedback.nameError;
     }
     if (!EMAIL_REGEX.test(data.email.trim())) {
-      errors.email = "Please enter a valid email address.";
+      errors.email = ui.formFeedback.emailError;
     }
     if (data.organization.trim().length < 2) {
-      errors.organization =
-        "Please enter your organization name or 'Private Individual'.";
+      errors.organization = ui.formFeedback.orgError;
     }
     if (!data.bottleneck) {
-      errors.bottleneck = "Please select your primary bottleneck.";
+      errors.bottleneck = ui.formFeedback.bottleneckError;
     }
     if (data.message.trim().length < 20) {
-      errors.message =
-        "Please share at least 20 characters of context so we can review your inquiry.";
+      errors.message = ui.formFeedback.messageError;
     }
     if (!data.privacyAccepted) {
-      errors.privacyAccepted =
-        "Please acknowledge the Privacy Policy notice before submitting.";
+      errors.privacyAccepted = ui.formFeedback.privacyError;
     }
 
     return errors;
@@ -94,9 +93,9 @@ export function InquiryForm({
     setValues((prev) => ({ ...prev, [field]: nextValue }));
     if (fieldErrors[field]) {
       setFieldErrors((prev) => {
-        const copy = { ...prev };
-        delete copy[field];
-        return copy;
+        const next = { ...prev };
+        delete next[field];
+        return next;
       });
     }
     if (submission.kind === "error") {
@@ -113,12 +112,11 @@ export function InquiryForm({
       setFieldErrors(errors);
       setSubmission({
         kind: "error",
-        message: "Please complete all required fields before submitting.",
+        message: ui.formFeedback.requiredError,
       });
       return;
     }
 
-    setFieldErrors({});
     setSubmission({ kind: "submitting" });
 
     try {
@@ -126,60 +124,56 @@ export function InquiryForm({
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "X-GVS-Inquiry-Request": "1",
         },
         body: JSON.stringify({
-          fullName: values.fullName,
-          email: values.email,
-          organization: values.organization,
+          fullName: values.fullName.trim(),
+          email: values.email.trim(),
+          organization: values.organization.trim(),
           bottleneck: values.bottleneck,
-          message: values.message,
+          message: values.message.trim(),
           privacyAccepted: values.privacyAccepted,
           website: values.website,
-          formStartedAt: formStartedAtRef.current || Date.now(),
+          formStartedAt: formStartedAtRef.current || undefined,
         }),
       });
 
-      let payload: {
+      const payload = (await response.json().catch(() => null)) as {
         ok?: boolean;
-        inquiryId?: string;
+        code?: string;
         message?: string;
-        fieldErrors?: Record<string, string>;
-      } = {};
+        inquiryId?: string;
+        fieldErrors?: Record<string, string[]>;
+      } | null;
 
-      try {
-        payload = (await response.json()) as typeof payload;
-      } catch {
-        payload = {};
-      }
-
-      if (!response.ok || payload.ok !== true) {
-        if (payload.fieldErrors) {
-          setFieldErrors(payload.fieldErrors as FieldErrors);
-        }
+      if (response.ok && payload?.ok) {
         setSubmission({
-          kind: "error",
-          message:
-            payload.message ||
-            "Your inquiry could not be delivered at this time. Please verify your details and try again.",
+          kind: "success",
+          message: payload.message || ui.formFeedback.successBody,
+          inquiryId: payload.inquiryId,
         });
+        setValues(INITIAL_VALUES);
+        setFieldErrors({});
         return;
       }
 
+      if (payload?.fieldErrors) {
+        const nextFieldErrors: FieldErrors = {};
+        for (const [key, messages] of Object.entries(payload.fieldErrors)) {
+          if (messages && messages.length > 0) {
+            nextFieldErrors[key as keyof FormValues] = messages[0];
+          }
+        }
+        setFieldErrors(nextFieldErrors);
+      }
+
       setSubmission({
-        kind: "success",
-        inquiryId: payload.inquiryId,
-        message:
-          payload.message ||
-          "Your private inquiry has been delivered to GVS Consulting.",
+        kind: "error",
+        message: payload?.message || ui.formFeedback.errorFallback,
       });
-      setValues(INITIAL_VALUES);
-      formStartedAtRef.current = Date.now();
     } catch {
       setSubmission({
         kind: "error",
-        message:
-          "A network error interrupted your submission. Please check your connection and try again.",
+        message: ui.formFeedback.errorFallback,
       });
     }
   };
@@ -189,35 +183,36 @@ export function InquiryForm({
       <div
         role="status"
         aria-live="polite"
-        className="border border-gold/50 bg-elevated p-7 sm:p-9"
+        className="rounded-2xl border border-forest/25 bg-pure p-8 sm:p-10 shadow-sm"
       >
         <div className="flex items-start gap-4">
-          <CheckCircle2
-            className="mt-1 h-6 w-6 shrink-0 text-gold"
-            aria-hidden="true"
-          />
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-mint text-forest">
+            <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
+          </div>
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-gold">
-              INQUIRY DELIVERED
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-leaf">
+              {ui.formFeedback.successTitle}
             </p>
-            <h3 className="mt-2 font-serif text-2xl text-ivory sm:text-3xl">
-              Thank you for reaching out.
+            <h3 className="mt-1 font-display text-2xl sm:text-3xl text-ink">
+              {ui.formFeedback.successTitle}
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-stone sm:text-base">
+            <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-sage">
               {submission.message}
             </p>
             {submission.inquiryId && (
-              <p className="mt-4 font-mono text-xs tracking-[0.18em] text-ivory/90">
-                REFERENCE ID:{" "}
-                <span className="text-gold">{submission.inquiryId}</span>
+              <p className="mt-3 font-mono text-xs text-forest">
+                Ref: {submission.inquiryId}
               </p>
             )}
             <button
               type="button"
-              onClick={() => setSubmission({ kind: "idle" })}
-              className="mt-6 inline-flex min-h-[44px] items-center border border-hairline px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-ivory transition-colors hover:border-gold hover:text-gold"
+              onClick={() => {
+                setSubmission({ kind: "idle" });
+                formStartedAtRef.current = Date.now();
+              }}
+              className="mt-6 inline-flex min-h-[44px] items-center rounded-full border border-hairline bg-mist px-5 py-2 text-xs font-semibold text-forest transition-colors hover:bg-forest hover:text-canvas"
             >
-              Submit Another Inquiry
+              {ui.formFeedback.sendAnother}
             </button>
           </div>
         </div>
@@ -229,26 +224,34 @@ export function InquiryForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      aria-label="Private consulting inquiry form"
-      className="border border-hairline bg-elevated p-6 sm:p-9"
+      className="rounded-2xl border border-hairline bg-pure p-6 sm:p-8 lg:p-10 shadow-[0_12px_40px_rgba(18,56,40,0.05)]"
     >
       {!isDeliveryConfigured && (
         <div
           role="note"
-          className="mb-6 border border-gold/30 bg-obsidian px-4 py-3 text-xs leading-relaxed text-stone"
+          className="mb-6 rounded-xl border border-hairline bg-mist px-4 py-3 text-xs leading-relaxed text-slate-sage"
         >
-          <span className="font-mono uppercase tracking-[0.16em] text-gold">
-            Configuration Notice ·{" "}
+          <span className="font-semibold text-forest">
+            {ui.formFeedback.notConfiguredTitle}:{" "}
           </span>
-          Automated mail delivery is awaiting owner mail server credentials in
-          this environment. Submissions are validated server-side and will not
-          falsely report delivery until configured.
+          {ui.formFeedback.notConfiguredBody}
         </div>
       )}
 
-      {/* Anti-spam honeypot hidden from visual and screen-reader users */}
+      {submission.kind === "error" && submission.message && (
+        <div
+          role="alert"
+          aria-live="assertive"
+          className="mb-6 flex items-start gap-3 rounded-xl border border-red-700/25 bg-red-50/80 px-4 py-3.5 text-sm text-red-900"
+        >
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700" aria-hidden="true" />
+          <span>{submission.message}</span>
+        </div>
+      )}
+
+      {/* Hidden Honeypot */}
       <div className="hidden" aria-hidden="true">
-        <label htmlFor={`${formId}-website`}>Leave this field blank</label>
+        <label htmlFor={`${formId}-website`}>Website</label>
         <input
           id={`${formId}-website`}
           name="website"
@@ -260,14 +263,13 @@ export function InquiryForm({
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        {/* Full Name */}
+      <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label
             htmlFor={`${formId}-fullName`}
-            className="mb-2 block font-mono text-[11px] uppercase tracking-[0.2em] text-ivory/90"
+            className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-ink"
           >
-            {formConfig.fullNameLabel} <span className="text-gold">*</span>
+            {formConfig.fullNameLabel}
           </label>
           <input
             id={`${formId}-fullName`}
@@ -279,28 +281,25 @@ export function InquiryForm({
             value={values.fullName}
             onChange={(e) => handleFieldChange("fullName", e.target.value)}
             aria-invalid={Boolean(fieldErrors.fullName)}
-            aria-describedby={
-              fieldErrors.fullName ? `${formId}-fullName-error` : undefined
-            }
-            className="min-h-[46px] w-full border border-hairline bg-obsidian px-4 py-2.5 text-sm text-ivory placeholder:text-stone/60 transition-colors focus:border-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-1 focus-visible:ring-offset-obsidian"
+            aria-describedby={fieldErrors.fullName ? `${formId}-fullName-error` : undefined}
+            className="min-h-[48px] w-full rounded-xl border border-hairline bg-canvas px-4 text-sm text-ink placeholder:text-slate-sage/60 transition-colors focus:border-forest focus:bg-pure focus:outline-none"
           />
           {fieldErrors.fullName && (
             <p
               id={`${formId}-fullName-error`}
-              className="mt-1.5 text-xs text-amber-300"
+              className="mt-1.5 text-xs text-red-700"
             >
               {fieldErrors.fullName}
             </p>
           )}
         </div>
 
-        {/* Email */}
         <div>
           <label
             htmlFor={`${formId}-email`}
-            className="mb-2 block font-mono text-[11px] uppercase tracking-[0.2em] text-ivory/90"
+            className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-ink"
           >
-            {formConfig.emailLabel} <span className="text-gold">*</span>
+            {formConfig.emailLabel}
           </label>
           <input
             id={`${formId}-email`}
@@ -312,28 +311,27 @@ export function InquiryForm({
             value={values.email}
             onChange={(e) => handleFieldChange("email", e.target.value)}
             aria-invalid={Boolean(fieldErrors.email)}
-            aria-describedby={
-              fieldErrors.email ? `${formId}-email-error` : undefined
-            }
-            className="min-h-[46px] w-full border border-hairline bg-obsidian px-4 py-2.5 text-sm text-ivory placeholder:text-stone/60 transition-colors focus:border-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-1 focus-visible:ring-offset-obsidian"
+            aria-describedby={fieldErrors.email ? `${formId}-email-error` : undefined}
+            className="min-h-[48px] w-full rounded-xl border border-hairline bg-canvas px-4 text-sm text-ink placeholder:text-slate-sage/60 transition-colors focus:border-forest focus:bg-pure focus:outline-none"
           />
           {fieldErrors.email && (
             <p
               id={`${formId}-email-error`}
-              className="mt-1.5 text-xs text-amber-300"
+              className="mt-1.5 text-xs text-red-700"
             >
               {fieldErrors.email}
             </p>
           )}
         </div>
+      </div>
 
-        {/* Organization */}
+      <div className="mt-5 grid gap-5 sm:grid-cols-2">
         <div>
           <label
             htmlFor={`${formId}-organization`}
-            className="mb-2 block font-mono text-[11px] uppercase tracking-[0.2em] text-ivory/90"
+            className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-ink"
           >
-            {formConfig.organizationLabel} <span className="text-gold">*</span>
+            {formConfig.organizationLabel}
           </label>
           <input
             id={`${formId}-organization`}
@@ -346,29 +344,26 @@ export function InquiryForm({
             onChange={(e) => handleFieldChange("organization", e.target.value)}
             aria-invalid={Boolean(fieldErrors.organization)}
             aria-describedby={
-              fieldErrors.organization
-                ? `${formId}-organization-error`
-                : undefined
+              fieldErrors.organization ? `${formId}-organization-error` : undefined
             }
-            className="min-h-[46px] w-full border border-hairline bg-obsidian px-4 py-2.5 text-sm text-ivory placeholder:text-stone/60 transition-colors focus:border-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-1 focus-visible:ring-offset-obsidian"
+            className="min-h-[48px] w-full rounded-xl border border-hairline bg-canvas px-4 text-sm text-ink placeholder:text-slate-sage/60 transition-colors focus:border-forest focus:bg-pure focus:outline-none"
           />
           {fieldErrors.organization && (
             <p
               id={`${formId}-organization-error`}
-              className="mt-1.5 text-xs text-amber-300"
+              className="mt-1.5 text-xs text-red-700"
             >
               {fieldErrors.organization}
             </p>
           )}
         </div>
 
-        {/* Primary Bottleneck */}
         <div>
           <label
             htmlFor={`${formId}-bottleneck`}
-            className="mb-2 block font-mono text-[11px] uppercase tracking-[0.2em] text-ivory/90"
+            className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-ink"
           >
-            {formConfig.bottleneckLabel} <span className="text-gold">*</span>
+            {formConfig.bottleneckLabel}
           </label>
           <select
             id={`${formId}-bottleneck`}
@@ -385,21 +380,19 @@ export function InquiryForm({
             aria-describedby={
               fieldErrors.bottleneck ? `${formId}-bottleneck-error` : undefined
             }
-            className="min-h-[46px] w-full border border-hairline bg-obsidian px-4 py-2.5 text-sm text-ivory transition-colors focus:border-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-1 focus-visible:ring-offset-obsidian"
+            className="min-h-[48px] w-full rounded-xl border border-hairline bg-canvas px-4 text-sm text-ink transition-colors focus:border-forest focus:bg-pure focus:outline-none"
           >
-            <option value="" disabled>
-              {formConfig.bottleneckPlaceholder}
-            </option>
+            <option value="">{formConfig.bottleneckPlaceholder}</option>
             {formConfig.bottleneckOptions.map((option) => (
               <option key={option} value={option}>
-                {option}
+                {getBottleneckLabel(option)}
               </option>
             ))}
           </select>
           {fieldErrors.bottleneck && (
             <p
               id={`${formId}-bottleneck-error`}
-              className="mt-1.5 text-xs text-amber-300"
+              className="mt-1.5 text-xs text-red-700"
             >
               {fieldErrors.bottleneck}
             </p>
@@ -407,51 +400,42 @@ export function InquiryForm({
         </div>
       </div>
 
-      {/* Brief Context Message */}
-      <div className="mt-6">
+      <div className="mt-5">
         <label
           htmlFor={`${formId}-message`}
-          className="mb-2 block font-mono text-[11px] uppercase tracking-[0.2em] text-ivory/90"
+          className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-ink"
         >
-          {formConfig.messageLabel} <span className="text-gold">*</span>
+          {formConfig.messageLabel}
         </label>
         <textarea
           id={`${formId}-message`}
           name="message"
-          rows={5}
+          rows={4}
           required
           placeholder={formConfig.messagePlaceholder}
           value={values.message}
           onChange={(e) => handleFieldChange("message", e.target.value)}
           aria-invalid={Boolean(fieldErrors.message)}
-          aria-describedby={
-            fieldErrors.message ? `${formId}-message-error` : undefined
-          }
-          className="w-full border border-hairline bg-obsidian px-4 py-3 text-sm leading-relaxed text-ivory placeholder:text-stone/60 transition-colors focus:border-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-1 focus-visible:ring-offset-obsidian"
+          aria-describedby={fieldErrors.message ? `${formId}-message-error` : undefined}
+          className="w-full rounded-xl border border-hairline bg-canvas p-4 text-sm text-ink placeholder:text-slate-sage/60 transition-colors focus:border-forest focus:bg-pure focus:outline-none"
         />
         {fieldErrors.message && (
           <p
             id={`${formId}-message-error`}
-            className="mt-1.5 text-xs text-amber-300"
+            className="mt-1.5 text-xs text-red-700"
           >
             {fieldErrors.message}
           </p>
         )}
       </div>
 
-      <p className="mt-4 text-xs leading-relaxed text-stone">
+      <p className="mt-4 text-xs leading-relaxed text-slate-sage">
         {sensitiveDataNotice}
       </p>
 
-      {/* Privacy Acknowledgement */}
       <div className="mt-5">
-        <label
-          htmlFor={`${formId}-privacy`}
-          className="flex cursor-pointer items-start gap-3"
-        >
+        <label className="flex items-start gap-3 cursor-pointer">
           <input
-            id={`${formId}-privacy`}
-            name="privacyAccepted"
             type="checkbox"
             checked={values.privacyAccepted}
             onChange={(e) =>
@@ -459,48 +443,30 @@ export function InquiryForm({
             }
             aria-invalid={Boolean(fieldErrors.privacyAccepted)}
             aria-describedby={
-              fieldErrors.privacyAccepted
-                ? `${formId}-privacy-error`
-                : undefined
+              fieldErrors.privacyAccepted ? `${formId}-privacy-error` : undefined
             }
-            className="mt-1 h-4 w-4 shrink-0 accent-[#E5C878]"
+            className="mt-1 h-4 w-4 rounded border-hairline text-forest accent-forest"
           />
-          <span className="text-xs leading-relaxed text-ivory/85">
+          <span className="text-xs sm:text-sm leading-relaxed text-slate-sage">
             {formConfig.privacyLabel}
           </span>
         </label>
         {fieldErrors.privacyAccepted && (
           <p
             id={`${formId}-privacy-error`}
-            className="mt-1.5 text-xs text-amber-300"
+            className="mt-1.5 text-xs text-red-700"
           >
             {fieldErrors.privacyAccepted}
           </p>
         )}
       </div>
 
-      {/* Submission Error Banner */}
-      {submission.kind === "error" && submission.message && (
-        <div
-          role="alert"
-          className="mt-6 flex items-start gap-3 border border-amber-400/40 bg-obsidian p-4 text-sm text-amber-200"
-        >
-          <AlertCircle
-            className="mt-0.5 h-4 w-4 shrink-0 text-amber-300"
-            aria-hidden="true"
-          />
-          <span>{submission.message}</span>
-        </div>
-      )}
-
-      {/* Submit Button */}
       <div className="mt-7">
-        <MagneticButton className="w-full sm:w-auto">
+        <MagneticButton strength={6}>
           <button
             type="submit"
-            data-reticle-box
             disabled={submission.kind === "submitting"}
-            className="group inline-flex min-h-[48px] w-full items-center justify-center gap-3 border border-gold bg-gold px-7 py-3.5 font-mono text-xs uppercase tracking-[0.22em] text-obsidian transition-colors hover:bg-gold-highlight disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
+            className="inline-flex min-h-[52px] items-center justify-center gap-3 rounded-full bg-forest px-8 py-3 text-sm font-semibold text-canvas shadow-sm transition-colors hover:bg-emerald disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submission.kind === "submitting" ? (
               <>

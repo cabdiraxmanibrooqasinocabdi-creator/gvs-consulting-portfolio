@@ -10,22 +10,23 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        obsidian: "rgb(var(--gvs-bg-primary-rgb) / <alpha-value>)",
-        elevated: "rgb(var(--gvs-bg-elevated-rgb) / <alpha-value>)",
-        surface: "rgb(var(--gvs-bg-secondary-rgb) / <alpha-value>)",
-        gold: {
-          DEFAULT: "rgb(var(--gvs-gold-primary-rgb) / <alpha-value>)",
-          highlight: "rgb(var(--gvs-gold-highlight-rgb) / <alpha-value>)",
-          muted: "rgb(var(--gvs-gold-muted-rgb) / <alpha-value>)",
-        },
-        ivory: "rgb(var(--gvs-text-primary-rgb) / <alpha-value>)",
-        stone: "rgb(var(--gvs-text-secondary-rgb) / <alpha-value>)",
+        canvas: "rgb(var(--gvs-bg-canvas-rgb) / <alpha-value>)",
+        pure: "rgb(var(--gvs-bg-pure-rgb) / <alpha-value>)",
+        mist: "rgb(var(--gvs-bg-mist-rgb) / <alpha-value>)",
+        forest: "rgb(var(--gvs-forest-rgb) / <alpha-value>)",
+        emerald: "rgb(var(--gvs-emerald-rgb) / <alpha-value>)",
+        leaf: "rgb(var(--gvs-leaf-rgb) / <alpha-value>)",
+        mint: "rgb(var(--gvs-mint-rgb) / <alpha-value>)",
+        ink: "rgb(var(--gvs-ink-rgb) / <alpha-value>)",
+        "slate-sage": "rgb(var(--gvs-slate-sage-rgb) / <alpha-value>)",
         hairline: "var(--gvs-border)",
-        "hairline-hover": "var(--gvs-border-hover)",
+        "hairline-strong": "var(--gvs-border-strong)",
       },
       fontFamily: {
+        display: ["var(--font-display)", "Georgia", "serif"],
         serif: ["var(--font-serif)", "Georgia", "serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        arabic: ["var(--font-arabic)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       maxWidth: {

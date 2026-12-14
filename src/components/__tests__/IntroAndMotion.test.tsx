@@ -27,7 +27,7 @@ describe("IntroCurtain & Reduced Motion Choreography", () => {
     render(<IntroHarness />);
 
     expect(
-      screen.getByRole("dialog", { name: /GVS Consulting architectural entrance/i })
+      screen.getByRole("dialog", { name: /GVS Consulting welcome transition/i })
     ).toBeInTheDocument();
 
     await user.keyboard("{Escape}");
@@ -44,7 +44,7 @@ describe("IntroCurtain & Reduced Motion Choreography", () => {
 
     expect(screen.getByTestId("intro-phase")).toHaveTextContent("done");
     expect(
-      screen.queryByRole("dialog", { name: /GVS Consulting architectural entrance/i })
+      screen.queryByRole("dialog", { name: /GVS Consulting welcome transition/i })
     ).not.toBeInTheDocument();
   });
 
@@ -66,7 +66,7 @@ describe("IntroCurtain & Reduced Motion Choreography", () => {
     render(<IntroHarness />);
     expect(screen.getByTestId("intro-phase")).toHaveTextContent("done");
     expect(
-      screen.queryByRole("dialog", { name: /GVS Consulting architectural entrance/i })
+      screen.queryByRole("dialog", { name: /GVS Consulting welcome transition/i })
     ).not.toBeInTheDocument();
   });
 });

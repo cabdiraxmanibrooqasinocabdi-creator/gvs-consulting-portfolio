@@ -10,25 +10,22 @@ describe("InquiryForm", () => {
   });
 
   async function fillValidForm(user: ReturnType<typeof userEvent.setup>) {
-    await user.type(
-      screen.getByLabelText(/Full Name/i),
-      "Morgan Sterling"
-    );
+    await user.type(screen.getByLabelText(/Your Name/i), "Alex Andersson");
     await user.type(
       screen.getByLabelText(/Email Address/i),
-      "morgan@sterling.example"
+      "alex@nordichotel.example"
     );
     await user.type(
-      screen.getByLabelText(/Organization \/ Individual/i),
-      "Sterling Group"
+      screen.getByLabelText(/Company or Project/i),
+      "Nordic Hospitality"
     );
     await user.selectOptions(
-      screen.getByLabelText(/Primary Bottleneck/i),
-      "Demand exceeds current capacity"
+      screen.getByLabelText(/How Can We Help/i),
+      "Hotel & hospitality operations"
     );
     await user.type(
-      screen.getByLabelText(/Brief Context/i),
-      "Inbound demand exceeds senior fulfillment capacity and we need offer structuring."
+      screen.getByLabelText(/Project Overview/i),
+      "We need structured front-office workflows and a custom direct booking web portal."
     );
     await user.click(screen.getByRole("checkbox"));
   }
@@ -43,16 +40,12 @@ describe("InquiryForm", () => {
       />
     );
 
-    await user.click(
-      screen.getByRole("button", { name: /Submit Private Inquiry/i })
-    );
+    await user.click(screen.getByRole("button", { name: /Send Inquiry/i }));
 
     expect(
       await screen.findByText(/Please complete all required fields/i)
     ).toBeInTheDocument();
-    expect(
-      screen.getByText(/Please enter your full name/i)
-    ).toBeInTheDocument();
+    expect(screen.getByText(/Please enter your name/i)).toBeInTheDocument();
     expect(
       screen.getByText(/Please enter a valid email address/i)
     ).toBeInTheDocument();
@@ -80,27 +73,25 @@ describe("InquiryForm", () => {
     );
 
     expect(screen.getByRole("note")).toHaveTextContent(
-      /awaiting owner mail server credentials/i
+      /SMTP configuration/i
     );
 
     await fillValidForm(user);
-    await user.click(
-      screen.getByRole("button", { name: /Submit Private Inquiry/i })
-    );
+    await user.click(screen.getByRole("button", { name: /Send Inquiry/i }));
 
     const alert = await screen.findByRole("alert");
     expect(alert).toHaveTextContent(/not yet configured/i);
-    expect(screen.queryByText(/INQUIRY DELIVERED/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Inquiry Received/i)).not.toBeInTheDocument();
   });
 
-  it("shows confirmed delivery state with reference ID only when API returns 200 ok:true", async () => {
+  it("displays real confirmation when API succeeds", async () => {
     const user = userEvent.setup();
     vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
       new Response(
         JSON.stringify({
           ok: true,
-          inquiryId: "GVS-1234ABCD",
-          message: "Your inquiry has been delivered to GVS Consulting.",
+          inquiryId: "GVS-2026-8810",
+          message: "Your inquiry has been delivered successfully.",
         }),
         { status: 200, headers: { "Content-Type": "application/json" } }
       )
@@ -115,13 +106,12 @@ describe("InquiryForm", () => {
     );
 
     await fillValidForm(user);
-    await user.click(
-      screen.getByRole("button", { name: /Submit Private Inquiry/i })
-    );
+    await user.click(screen.getByRole("button", { name: /Send Inquiry/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/INQUIRY DELIVERED/i)).toBeInTheDocument();
+      expect(screen.getByRole("status")).toHaveTextContent(
+        /GVS-2026-8810/i
+      );
     });
-    expect(screen.getByText("GVS-1234ABCD")).toBeInTheDocument();
   });
 });

@@ -1,15 +1,12 @@
 "use client";
 
-import { AmbientGoldStage } from "@/components/AmbientGoldStage";
 import { ChapterHUD } from "@/components/ChapterHUD";
-import { ExecutiveReticle } from "@/components/ExecutiveReticle";
 import { Footer } from "@/components/Footer";
-import { GoldSparkCanvas } from "@/components/GoldSparkCanvas";
 import { IntroCurtain } from "@/components/IntroCurtain";
+import { useLanguage } from "@/components/LanguageProvider";
 import { Navigation } from "@/components/Navigation";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
-import { ViewportFrame } from "@/components/ViewportFrame";
 import { useActiveChapter } from "@/hooks/useActiveChapter";
 import { useIntroChoreography } from "@/hooks/useIntroChoreography";
 import { useSurfaceTheme } from "@/hooks/useSurfaceTheme";
@@ -27,40 +24,30 @@ interface GvsHomePageProps {
 }
 
 function GvsHomeContent({
-  content,
+  content: fallbackContent,
   isDeliveryConfigured,
 }: GvsHomePageProps) {
+  const { content: localizedContent, locale } = useLanguage();
+  const content = locale === "en" ? fallbackContent : localizedContent;
+
   const activeChapter = useActiveChapter(content.chapters);
-  const { isHeaderOverLight, isHudOverLight } = useSurfaceTheme();
+  const { isHeaderOverForest, isHudOverForest } = useSurfaceTheme();
   const intro = useIntroChoreography();
 
   return (
-    <div className="relative min-h-screen bg-obsidian text-ivory">
-      <AmbientGoldStage />
-      <GoldSparkCanvas />
-      <div aria-hidden="true" className="gvs-grain pointer-events-none fixed inset-0 z-[55]" />
+    <div className="relative min-h-screen bg-canvas text-ink">
       <IntroCurtain phase={intro.phase} onSkip={intro.skip} />
-      <ExecutiveReticle />
-      <ViewportFrame
-        isTopLight={isHeaderOverLight}
-        isBottomLight={isHudOverLight}
-      />
       <ScrollProgress />
 
       <Navigation
         brandName={content.brand.fullName}
         chapters={content.chapters}
         activeChapterId={activeChapter.id}
-        isOverLight={isHeaderOverLight}
+        isOverForest={isHeaderOverForest}
       />
 
       <main id="main-content" tabIndex={-1} className="relative z-10 focus:outline-none">
-        <HeroSection
-          hero={content.hero}
-          monochromePortrait={content.principal.portrait}
-          editorialPortrait={content.principal.heroPortrait}
-          principalName={content.principal.fullName}
-        />
+        <HeroSection hero={content.hero} />
 
         {content.visibility.engagements && (
           <EngagementSection
@@ -100,27 +87,18 @@ function GvsHomeContent({
         {content.visibility.contact && (
           <ContactSection
             contact={content.contact}
-            deskPhoto={content.principal.deskPhoto}
-            principalLocation={content.principal.location}
             isDeliveryConfigured={isDeliveryConfigured}
           />
         )}
       </main>
 
-      <Footer
-        wordmark={content.footer.wordmark}
-        subtitle={content.footer.subtitle}
-        copyrightHolder={content.brand.copyrightHolder}
-        socialLinks={content.contact.socialLinks}
-        calendarUrl={content.contact.calendarUrl}
-        calendarLabel={content.contact.calendarLabel}
-        legalLinks={content.footer.legalLinks}
-      />
+      <Footer content={content} chapters={content.chapters} />
 
       <ChapterHUD
         activeChapter={activeChapter}
         totalChapters={content.chapters.length}
-        isOverLight={isHudOverLight}
+        descriptor={content.brand.hudDescriptor}
+        isOverForest={isHudOverForest}
       />
     </div>
   );

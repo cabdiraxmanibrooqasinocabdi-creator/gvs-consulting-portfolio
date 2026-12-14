@@ -18,15 +18,10 @@ interface MaskedSplitHeadlineProps {
 
 const EASE_EXECUTIVE = [0.16, 1, 0.3, 1] as const;
 
-/**
- * Renders editorial display typography with masked vertical reveals at line,
- * word, or per-character granularity. Exposes one clean accessible string via `.sr-only`
- * and observes the untransformed heading element with `useInView`.
- */
 export function MaskedSplitHeadline({
   lines,
   accentWord,
-  accentClassName = "text-gold italic",
+  accentClassName = "text-forest italic",
   as = "h2",
   id,
   className = "",
@@ -42,6 +37,8 @@ export function MaskedSplitHeadline({
   const Tag = as;
 
   const accessibleText = lines.join(" ");
+  const hasArabic = /[\u0600-\u06FF]/.test(accessibleText);
+  const effectiveSplitBy = hasArabic ? "lines" : splitBy;
 
   const renderAccentString = (text: string) => {
     if (!accentWord || !text.includes(accentWord)) {
@@ -79,20 +76,20 @@ export function MaskedSplitHeadline({
           const isAccentedLine =
             Boolean(accentWord) && line === accentWord;
 
-          if (splitBy === "lines") {
+          if (effectiveSplitBy === "lines") {
             const itemDelay = delay + lineIdx * 0.085;
             return (
               <span
                 key={`line-${lineIdx}`}
-                className={`block overflow-hidden ${lineClassName}`}
+                className={`block overflow-hidden pb-[0.06em] ${lineClassName}`}
               >
                 <motion.span
                   className="block will-change-transform"
-                  initial={{ y: "105%", opacity: 0.001 }}
+                  initial={{ y: "105%", opacity: 0.05 }}
                   animate={
                     shouldReveal
                       ? { y: "0%", opacity: 1 }
-                      : { y: "105%", opacity: 0.001 }
+                      : { y: "105%", opacity: 0.05 }
                   }
                   transition={{
                     duration: 0.72,
@@ -106,42 +103,55 @@ export function MaskedSplitHeadline({
             );
           }
 
-          const words = line.split(" ");
-
-          if (splitBy === "words") {
+          if (effectiveSplitBy === "chars") {
+            const words = line.split(" ");
             return (
               <span
-                key={`line-w-${lineIdx}`}
-                className={`block ${lineClassName}`}
+                key={`chars-line-${lineIdx}`}
+                className={`block overflow-hidden pb-[0.04em] ${lineClassName}`}
               >
-                {words.map((word) => {
-                  const idx = runningIndex++;
+                {words.map((word, wordIdx) => {
                   const isAccentWord =
                     isAccentedLine ||
-                    (Boolean(accentWord) && word.includes(accentWord!));
+                    (Boolean(accentWord) && word.includes(accentWord ?? ""));
+                  const chars = Array.from(word);
+
                   return (
                     <span
-                      key={`w-${idx}`}
-                      className="mr-[0.26em] inline-block overflow-hidden align-top last:mr-0"
+                      key={`w-${lineIdx}-${wordIdx}`}
+                      className="inline-block whitespace-nowrap"
                     >
-                      <motion.span
-                        className={`inline-block will-change-transform ${
-                          isAccentWord ? accentClassName : ""
-                        }`}
-                        initial={{ y: "108%", opacity: 0.001 }}
-                        animate={
-                          shouldReveal
-                            ? { y: "0%", opacity: 1 }
-                            : { y: "108%", opacity: 0.001 }
-                        }
-                        transition={{
-                          duration: 0.68,
-                          delay: delay + idx * 0.048,
-                          ease: EASE_EXECUTIVE,
-                        }}
-                      >
-                        {word}
-                      </motion.span>
+                      {chars.map((char, charIdx) => {
+                        const globalIndex = runningIndex++;
+                        const charDelay = delay + Math.min(globalIndex, 28) * 0.016;
+
+                        return (
+                          <span
+                            key={`c-${lineIdx}-${wordIdx}-${charIdx}`}
+                            className="inline-block overflow-hidden align-top"
+                          >
+                            <motion.span
+                              className={`inline-block will-change-transform ${
+                                isAccentWord ? accentClassName : ""
+                              }`}
+                              initial={{ y: "110%", opacity: 0 }}
+                              animate={
+                                shouldReveal
+                                  ? { y: "0%", opacity: 1 }
+                                  : { y: "110%", opacity: 0 }
+                              }
+                              transition={{
+                                duration: 0.62,
+                                delay: charDelay,
+                                ease: EASE_EXECUTIVE,
+                              }}
+                            >
+                              {char}
+                            </motion.span>
+                          </span>
+                        );
+                      })}
+                      {wordIdx < words.length - 1 ? "\u00A0" : null}
                     </span>
                   );
                 })}
@@ -149,47 +159,42 @@ export function MaskedSplitHeadline({
             );
           }
 
-          // Per-character staggered masked reveal
+          const words = line.split(" ");
           return (
             <span
-              key={`line-c-${lineIdx}`}
-              className={`block ${lineClassName}`}
+              key={`words-line-${lineIdx}`}
+              className={`block overflow-hidden pb-[0.04em] ${lineClassName}`}
             >
-              {words.map((word, wIdx) => {
+              {words.map((word, wordIdx) => {
+                const wordDelay = delay + runningIndex++ * 0.04;
                 const isAccentWord =
                   isAccentedLine ||
-                  (Boolean(accentWord) && word.includes(accentWord!));
-                const chars = Array.from(word);
+                  (Boolean(accentWord) && word.includes(accentWord ?? ""));
 
                 return (
                   <span
-                    key={`wc-${lineIdx}-${wIdx}`}
-                    className={`mr-[0.24em] inline-flex overflow-hidden align-top last:mr-0 ${
-                      isAccentWord ? accentClassName : ""
-                    }`}
+                    key={`w-${lineIdx}-${wordIdx}`}
+                    className="inline-block overflow-hidden align-top"
                   >
-                    {chars.map((char, cIdx) => {
-                      const idx = runningIndex++;
-                      return (
-                        <motion.span
-                          key={`c-${idx}-${cIdx}`}
-                          className="inline-block will-change-transform"
-                          initial={{ y: "108%", opacity: 0.001 }}
-                          animate={
-                            shouldReveal
-                              ? { y: "0%", opacity: 1 }
-                              : { y: "108%", opacity: 0.001 }
-                          }
-                          transition={{
-                            duration: 0.66,
-                            delay: delay + idx * 0.022,
-                            ease: EASE_EXECUTIVE,
-                          }}
-                        >
-                          {char}
-                        </motion.span>
-                      );
-                    })}
+                    <motion.span
+                      className={`inline-block will-change-transform ${
+                        isAccentWord ? accentClassName : ""
+                      }`}
+                      initial={{ y: "112%", opacity: 0.05 }}
+                      animate={
+                        shouldReveal
+                          ? { y: "0%", opacity: 1 }
+                          : { y: "112%", opacity: 0.05 }
+                      }
+                      transition={{
+                        duration: 0.68,
+                        delay: wordDelay,
+                        ease: EASE_EXECUTIVE,
+                      }}
+                    >
+                      {word}
+                    </motion.span>
+                    {wordIdx < words.length - 1 ? "\u00A0" : null}
                   </span>
                 );
               })}

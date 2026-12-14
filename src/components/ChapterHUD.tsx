@@ -8,28 +8,27 @@ import {
   useScroll,
   useSpring,
 } from "framer-motion";
-import { StockholmClock } from "@/components/StockholmClock";
 import { useSmoothScroll } from "@/components/SmoothScrollProvider";
 import type { ChapterDefinition } from "@/types/gvs";
 
 interface ChapterHUDProps {
   activeChapter: ChapterDefinition;
   totalChapters: number;
-  isOverLight?: boolean;
+  descriptor?: string;
+  isOverForest?: boolean;
 }
 
 /**
- * Transparent floating bottom-frame HUD integrated with the perimeter drafting border.
- * Uses opacity crossfades for dark/light contrast transitions and mutates the numeric
- * percentage ref inside Framer Motion's spring callback to avoid per-frame React renders.
+ * Clean floating chapter pill at bottom of desktop viewport showing current chapter & depth.
  */
 export function ChapterHUD({
   activeChapter,
   totalChapters,
-  isOverLight = false,
+  descriptor = "GVS CONSULTING",
+  isOverForest = false,
 }: ChapterHUDProps) {
   const { lenis } = useSmoothScroll();
-  const [nearBottom, setNearBottom] = useState(false);
+  const [hidden, setHidden] = useState(true);
   const pctRef = useRef<HTMLSpanElement>(null);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -45,20 +44,21 @@ export function ChapterHUD({
   });
 
   useEffect(() => {
-    const checkBottom = () => {
+    const checkVisibility = () => {
+      const y = window.scrollY;
       const docHeight = document.documentElement.scrollHeight;
-      const scrollBottom = window.scrollY + window.innerHeight;
-      setNearBottom(docHeight - scrollBottom <= 180);
+      const scrollBottom = y + window.innerHeight;
+      setHidden(y < 140 || docHeight - scrollBottom <= 180);
     };
 
-    checkBottom();
-    window.addEventListener("scroll", checkBottom, { passive: true });
-    window.addEventListener("resize", checkBottom, { passive: true });
-    const unsubLenis = lenis?.on("scroll", checkBottom);
+    checkVisibility();
+    window.addEventListener("scroll", checkVisibility, { passive: true });
+    window.addEventListener("resize", checkVisibility, { passive: true });
+    const unsubLenis = lenis?.on("scroll", checkVisibility);
 
     return () => {
-      window.removeEventListener("scroll", checkBottom);
-      window.removeEventListener("resize", checkBottom);
+      window.removeEventListener("scroll", checkVisibility);
+      window.removeEventListener("resize", checkVisibility);
       unsubLenis?.();
     };
   }, [lenis]);
@@ -68,79 +68,57 @@ export function ChapterHUD({
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none fixed inset-x-4 bottom-4 z-30 hidden transition-opacity duration-300 lg:block ${
-        nearBottom ? "opacity-0" : "opacity-100"
+      className={`pointer-events-none fixed inset-x-0 bottom-5 z-30 hidden justify-center px-6 transition-opacity duration-300 lg:flex ${
+        hidden ? "opacity-0" : "opacity-100"
       }`}
     >
       <div
-        className={`relative flex h-9 items-center justify-between overflow-hidden px-4 font-mono text-[10px] uppercase tracking-[0.22em] transition-colors duration-300 ${
-          isOverLight ? "text-obsidian/85" : "text-stone"
+        className={`flex items-center gap-5 rounded-full border px-5 py-2 font-mono text-[10px] uppercase tracking-[0.2em] shadow-sm backdrop-blur-md transition-colors duration-300 ${
+          isOverForest
+            ? "border-canvas/20 bg-forest/90 text-canvas"
+            : "border-hairline bg-pure/90 text-slate-sage"
         }`}
       >
-        {/* Crossfading bottom HUD backdrops */}
-        <div
-          className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/95 via-obsidian/75 to-transparent transition-opacity duration-300 ${
-            isOverLight ? "opacity-0" : "opacity-100"
-          }`}
-        />
-        <div
-          className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-ivory/95 via-ivory/80 to-transparent transition-opacity duration-300 ${
-            isOverLight ? "opacity-100" : "opacity-0"
-          }`}
-        />
-
-        <div className="relative z-10 flex items-center gap-4">
+        <div className="flex items-center gap-2.5">
           <span
-            ref={pctRef}
-            className={`min-w-[2.6rem] tabular-nums ${
-              isOverLight ? "text-obsidian" : "text-ivory/85"
+            className={`font-semibold ${
+              isOverForest ? "text-[#98D4B4]" : "text-forest"
             }`}
           >
-            00%
-          </span>
-          <span className={isOverLight ? "text-obsidian/60" : "text-gold"}>
             {activeChapter.number} / {paddedTotal}
           </span>
-          <span className={isOverLight ? "text-obsidian/40" : "text-stone"}>
-            —
-          </span>
-          <AnimatePresence mode="wait" initial={false}>
+          <span className="opacity-40">—</span>
+          <AnimatePresence mode="wait">
             <motion.span
               key={activeChapter.id}
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
+              initial={{ y: 6, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: -6, opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className={isOverLight ? "text-obsidian" : "text-ivory"}
+              className={`font-medium ${
+                isOverForest ? "text-canvas" : "text-ink"
+              }`}
             >
               {activeChapter.label}
             </motion.span>
           </AnimatePresence>
         </div>
 
-        <div className="relative z-10 flex items-center gap-3">
-          <span>STO 59.33°N 18.07°E</span>
-          <span className={isOverLight ? "text-obsidian/40" : "text-gold/60"}>
-            ·
-          </span>
-          <StockholmClock
-            className={isOverLight ? "text-obsidian" : "text-ivory/90"}
-          />
-        </div>
-      </div>
+        <span className="hidden xl:inline opacity-60">{descriptor}</span>
 
-      {/* Hairline bottom scroll progress bar seated inside frame */}
-      <div
-        className={`h-[2px] w-full ${
-          isOverLight ? "bg-obsidian/15" : "bg-hairline"
-        }`}
-      >
-        <motion.div
-          className={`h-full origin-left ${
-            isOverLight ? "bg-obsidian" : "bg-gold"
-          }`}
-          style={{ scaleX }}
-        />
+        <div className="flex items-center gap-2.5">
+          <span className="inline-block h-[2px] w-12 overflow-hidden rounded-full bg-current/15">
+            <motion.span
+              className={`block h-full w-full origin-left ${
+                isOverForest ? "bg-[#98D4B4]" : "bg-forest"
+              }`}
+              style={{ scaleX }}
+            />
+          </span>
+          <span ref={pctRef} className="w-8 text-end tabular-nums">
+            00%
+          </span>
+        </div>
       </div>
     </div>
   );

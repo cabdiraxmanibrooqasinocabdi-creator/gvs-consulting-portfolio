@@ -39,25 +39,22 @@ export function IntroCurtain({ phase, onSkip }: IntroCurtainProps) {
           className="fixed inset-0 z-[100] flex flex-col justify-between overflow-hidden pointer-events-auto"
           role="dialog"
           aria-modal="true"
-          aria-label="GVS Consulting architectural entrance"
+          aria-label="GVS Consulting welcome transition"
         >
-          {/* 5 architectural slats sweeping upward like an executive shutter */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 grid grid-cols-5"
-          >
+          {/* Bright daylight architectural slats */}
+          <div aria-hidden="true" className="absolute inset-0 grid grid-cols-5">
             {SLAT_INDICES.map((index) => (
               <motion.div
                 key={index}
-                className="relative h-full bg-[#0A0A0A] border-r border-gold/10 last:border-r-0"
+                className="relative h-full bg-canvas border-r border-hairline last:border-r-0"
                 initial={{ y: "0%" }}
                 animate={
                   phase === "reveal"
                     ? {
                         y: "-102%",
                         transition: {
-                          duration: 0.68,
-                          delay: index * 0.05,
+                          duration: 0.56,
+                          delay: index * 0.045,
                           ease: [0.22, 1, 0.36, 1],
                         },
                       }
@@ -67,77 +64,58 @@ export function IntroCurtain({ phase, onSkip }: IntroCurtainProps) {
             ))}
           </div>
 
-          {/* Top classification strip */}
           <motion.div
             className="relative z-10 flex items-center justify-between px-6 sm:px-10 pt-8"
-            initial={{ opacity: 0, y: -8 }}
+            initial={{ opacity: 0, y: -6 }}
             animate={
               phase === "reveal"
-                ? { opacity: 0, y: -12, transition: { duration: 0.28 } }
-                : { opacity: 1, y: 0, transition: { duration: 0.45 } }
+                ? { opacity: 0, y: -10, transition: { duration: 0.24 } }
+                : { opacity: 1, y: 0, transition: { duration: 0.36 } }
             }
           >
-            <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-stone">
-              STOCKHOLM · PRIVATE ADVISORY
+            <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-slate-sage">
+              GVS CONSULTING · ADVISORY &amp; SYSTEMS
             </span>
             <button
               type="button"
               onClick={onSkip}
-              className="min-h-[44px] px-3 font-mono text-[10px] uppercase tracking-[0.24em] text-gold hover:text-gold-highlight transition-colors"
+              className="min-h-[44px] px-3 font-mono text-[11px] uppercase tracking-[0.2em] text-forest hover:text-leaf transition-colors"
             >
-              Skip Intro [ESC]
+              Skip
             </button>
           </motion.div>
 
-          {/* Center GVS monogram presentation */}
           <motion.div
             className="relative z-10 flex flex-col items-center justify-center px-6 text-center"
             initial={{ opacity: 0, scale: 0.96 }}
             animate={
               phase === "reveal"
-                ? {
-                    opacity: 0,
-                    y: -24,
-                    transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
-                  }
+                ? { opacity: 0, y: -20, transition: { duration: 0.28 } }
                 : {
                     opacity: 1,
                     scale: 1,
-                    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+                    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
                   }
             }
           >
-            <GvsLogo variant="monogram" className="w-64 sm:w-80" />
-            <motion.div
-              className="mt-6 h-[1px] bg-gradient-to-r from-transparent via-gold/70 to-transparent"
-              initial={{ width: 0, opacity: 0 }}
-              animate={{
-                width: 200,
-                opacity: 1,
-                transition: { duration: 0.7, delay: 0.18, ease: [0.22, 1, 0.36, 1] },
-              }}
-            />
-            <motion.p
-              className="mt-4 font-mono text-[10px] uppercase tracking-[0.3em] text-stone"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1, transition: { duration: 0.45, delay: 0.28 } }}
-            >
-              Traditional Judgment · Modern Systems
-            </motion.p>
+            <GvsLogo variant="full" tone="dark" className="w-[260px] sm:w-[320px] h-auto" decorative />
           </motion.div>
 
-          {/* Bottom hairline baseline */}
           <motion.div
-            className="relative z-10 flex items-center justify-between px-6 sm:px-10 pb-8 font-mono text-[10px] uppercase tracking-[0.24em] text-stone/80"
+            className="relative z-10 flex items-center justify-between px-6 sm:px-10 pb-8"
             initial={{ opacity: 0 }}
             animate={
               phase === "reveal"
-                ? { opacity: 0, transition: { duration: 0.25 } }
-                : { opacity: 1, transition: { duration: 0.45, delay: 0.15 } }
+                ? { opacity: 0, transition: { duration: 0.2 } }
+                : { opacity: 1, transition: { duration: 0.4, delay: 0.1 } }
             }
           >
-            <span>01 / 06</span>
-            <span>DISCREET CONSULTING</span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-slate-sage">
+              HOTEL · TRANSPORT · SOFTWARE
+            </span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-forest">
+              EN · SV · NL · AR
+            </span>
           </motion.div>
         </motion.div>
       ) : null}

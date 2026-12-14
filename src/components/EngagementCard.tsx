@@ -1,180 +1,72 @@
 "use client";
 
-import { useRef } from "react";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { CurtainImage } from "@/components/CurtainImage";
 import { EngagementPlate } from "@/components/EngagementPlate";
-import { MagneticButton } from "@/components/MagneticButton";
-import { TextRoll } from "@/components/TextRoll";
-import { useMediaCapability } from "@/hooks/useMediaCapability";
+import { useLanguage } from "@/components/LanguageProvider";
+import { TiltGlarePlate } from "@/components/TiltGlarePlate";
 import type { Engagement } from "@/types/gvs";
 
 interface EngagementCardProps {
   engagement: Engagement;
   index: number;
-  totalCount: number;
-  onSelect: (engagementId: string) => void;
+  onSelect: (engagement: Engagement) => void;
 }
 
 export function EngagementCard({
   engagement,
   index,
-  totalCount,
   onSelect,
 }: EngagementCardProps) {
-  const prefersReducedMotion = useReducedMotion();
-  const { isTallTabletPlus } = useMediaCapability();
-  const trackRef = useRef<HTMLDivElement>(null);
-
-  const isReversed = index % 2 === 1;
-  const isLast = index === totalCount - 1;
-  const enableStickyStack = Boolean(
-    isTallTabletPlus && !prefersReducedMotion && !isLast
-  );
-  const isIllustrative =
-    engagement.publicationMode === "illustrative_scenario";
-  const plateIndex = String(index + 1).padStart(2, "0");
-
-  const { scrollYProgress } = useScroll({
-    target: trackRef,
-    offset: ["start start", "end start"],
-  });
-
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.94]);
-  const dimOpacity = useTransform(scrollYProgress, [0.15, 0.95], [0, 0.45]);
+  const { ui } = useLanguage();
 
   return (
-    <div
-      id={`engagement-${engagement.id}`}
-      ref={trackRef}
-      className={
-        enableStickyStack
-          ? "relative min-h-[108svh] scroll-mt-20"
-          : "relative scroll-mt-20"
-      }
-    >
-      <motion.article
-        style={enableStickyStack ? { scale } : undefined}
-        className={`relative border-t border-hairline bg-obsidian ${
-          enableStickyStack
-            ? "sticky top-[72px] flex min-h-[calc(100svh-72px)] items-center py-8 will-change-transform"
-            : "py-12 lg:py-16"
-        }`}
-      >
-        {/* Subtle depth veil as next card climbs over the current sticky card */}
-        {enableStickyStack && (
-          <motion.div
-            aria-hidden="true"
-            style={{ opacity: dimOpacity }}
-            className="pointer-events-none absolute inset-0 z-20 bg-[#0A0A0A]"
-          />
-        )}
-
-        <div className="relative z-10 grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-          {/* Visual Plate (60/40 alternating spread on desktop) */}
-          <div
-            className={`lg:col-span-7 ${isReversed ? "lg:order-2" : "lg:order-1"}`}
+    <article className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-hairline bg-pure p-5 sm:p-6 shadow-[0_8px_30px_rgba(18,56,40,0.04)] transition-all duration-300 hover:border-forest/35 hover:shadow-[0_18px_40px_rgba(18,56,40,0.08)]">
+      <div>
+        <TiltGlarePlate maxTilt={2.5} className="mb-5">
+          <CurtainImage
+            delay={Math.min(index * 0.08, 0.24)}
+            className="aspect-[4/3] w-full rounded-xl border border-hairline"
           >
-            <button
-              type="button"
-              onClick={() => onSelect(engagement.id)}
-              aria-label={`Inspect ${engagement.caseNumber}: ${engagement.headline}`}
-              className="group/plate block w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-obsidian"
-            >
-              <EngagementPlate engagement={engagement} />
-            </button>
-          </div>
+            <EngagementPlate
+              plateType={engagement.plateType}
+              coverImage={engagement.coverImage}
+              label={engagement.sector}
+            />
+          </CurtainImage>
+        </TiltGlarePlate>
 
-          {/* Editorial Metadata & Summary */}
-          <div
-            className={`lg:col-span-5 ${isReversed ? "lg:order-1" : "lg:order-2"}`}
-          >
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.22em]">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="text-gold">{engagement.caseNumber}</span>
-                <span className="text-stone" aria-hidden="true">
-                  ·
-                </span>
-                <span className="border border-hairline bg-elevated px-2.5 py-0.5 text-[10px] text-stone">
-                  {isIllustrative
-                    ? "ILLUSTRATIVE SCENARIO"
-                    : "VERIFIED ENGAGEMENT"}
-                </span>
-              </div>
-
-              <span
-                aria-hidden="true"
-                className="font-mono text-xs tracking-[0.2em] text-gold/55"
-              >
-                {plateIndex}
-              </span>
-            </div>
-
-            <h3 className="font-serif text-3xl font-normal leading-[1.12] text-ivory sm:text-[2.25rem] xl:text-[2.5rem]">
-              {engagement.headline}
-            </h3>
-
-            <dl className="mt-5 grid grid-cols-1 gap-4 border-y border-hairline py-4 sm:grid-cols-2">
-              <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-stone">
-                  Sector
-                </dt>
-                <dd className="mt-1 text-sm text-ivory">{engagement.sector}</dd>
-              </div>
-              <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-stone">
-                  Mandate Focus
-                </dt>
-                <dd className="mt-1 text-sm text-ivory">{engagement.category}</dd>
-              </div>
-            </dl>
-
-            <p className="mt-5 text-sm leading-relaxed text-stone sm:text-base">
-              {engagement.summary}
-            </p>
-
-            {engagement.publicationMode === "verified_engagement" &&
-              engagement.metrics.some((m) => m.verified) && (
-                <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-hairline pt-4">
-                  {engagement.metrics
-                    .filter((m) => m.verified)
-                    .map((metric) => (
-                      <div key={metric.label}>
-                        <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-stone">
-                          {metric.label}
-                        </dt>
-                        <dd className="mt-1 font-serif text-2xl text-gold">
-                          {metric.value}
-                        </dd>
-                      </div>
-                    ))}
-                </dl>
-              )}
-
-            <div className="mt-7">
-              <MagneticButton>
-                <button
-                  type="button"
-                  data-reticle-box
-                  onClick={() => onSelect(engagement.id)}
-                  className="group/cta inline-flex min-h-[46px] items-center gap-3 border border-hairline bg-elevated/60 px-6 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-ivory transition-colors hover:border-gold hover:bg-gold hover:text-obsidian"
-                >
-                  <TextRoll text="Inspect Mandate Brief" />
-                  <ArrowRight
-                    className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </button>
-              </MagneticButton>
-            </div>
-          </div>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <span className="inline-flex items-center rounded-full bg-mint px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-forest">
+            {engagement.sector}
+          </span>
+          <span className="font-mono text-[11px] text-slate-sage">
+            {engagement.caseNumber}
+          </span>
         </div>
-      </motion.article>
-    </div>
+
+        <h3 className="font-display text-2xl sm:text-[1.75rem] leading-[1.15] text-ink transition-colors group-hover:text-forest">
+          {engagement.headline}
+        </h3>
+
+        <p className="mt-3 text-sm leading-relaxed text-slate-sage">
+          {engagement.summary}
+        </p>
+      </div>
+
+      <div className="mt-6 flex items-center justify-between border-t border-hairline pt-4">
+        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-sage">
+          {engagement.engagementType}
+        </span>
+        <button
+          type="button"
+          onClick={() => onSelect(engagement)}
+          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-mist px-4 py-1.5 text-xs font-semibold text-forest transition-colors hover:bg-forest hover:text-canvas"
+        >
+          <span>{ui.drawer.viewCaseStudy}</span>
+          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
+      </div>
+    </article>
   );
 }

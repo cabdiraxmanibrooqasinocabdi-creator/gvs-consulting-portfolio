@@ -1,27 +1,30 @@
 import { MotionConfig } from "framer-motion";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { AmbientGoldStage } from "@/components/AmbientGoldStage";
 import { CurtainImage } from "@/components/CurtainImage";
-import { GoldSparkCanvas } from "@/components/GoldSparkCanvas";
+import { DotMatrixWordmark } from "@/components/DotMatrixWordmark";
 import { KineticMarquee } from "@/components/KineticMarquee";
 import { MagneticButton } from "@/components/MagneticButton";
 import { MaskedSplitHeadline } from "@/components/MaskedSplitHeadline";
 import { TextRoll } from "@/components/TextRoll";
 import { TiltGlarePlate } from "@/components/TiltGlarePlate";
 
-describe("v5 Kinetic Motion & 3D Primitives", () => {
-  it("renders TextRoll with a single screen-reader string and aria-hidden split-flap glyphs", () => {
-    const { container } = render(<TextRoll text="Private Inquiry" />);
-    expect(screen.getByText("Private Inquiry")).toHaveClass("sr-only");
+describe("v6 Kinetic Motion & Multilingual Safeguards", () => {
+  it("renders TextRoll with split-flap characters on Latin text and unbroken ligatures on Arabic text", () => {
+    const { container } = render(<TextRoll text="Get in Touch" />);
+    expect(screen.getByText("Get in Touch")).toHaveClass("sr-only");
     const swap = container.querySelector(".gvs-swap");
     expect(swap).toHaveAttribute("aria-hidden", "true");
     expect(swap?.querySelectorAll(".gvs-swap-char").length).toBe(
-      "Private Inquiry".length
+      "Get in Touch".length
     );
+
+    const arabic = render(<TextRoll text="تواصل معنا" />);
+    expect(arabic.container.querySelector(".gvs-swap-char")).toBeNull();
+    expect(arabic.getByText("تواصل معنا")).toBeInTheDocument();
   });
 
-  it("renders MaskedSplitHeadline with splitBy='chars' while exposing one clean accessible heading", () => {
+  it("renders MaskedSplitHeadline cleanly in jsdom", () => {
     const { container } = render(
       <MaskedSplitHeadline
         as="h1"
@@ -40,27 +43,27 @@ describe("v5 Kinetic Motion & 3D Primitives", () => {
     );
   });
 
-  it("mounts magnetic buttons, 3D tilt glare, curtain image, marquee, and canvas layers safely in jsdom and reduced motion", () => {
+  it("mounts magnetic buttons, tilt plate, curtain image, marquee, and dot-matrix wordmark cleanly", () => {
     render(
       <MotionConfig reducedMotion="always">
-        <AmbientGoldStage />
-        <GoldSparkCanvas />
         <MagneticButton>
-          <button type="button">Request Consultation</button>
+          <button type="button">Start Conversation</button>
         </MagneticButton>
         <TiltGlarePlate>
           <CurtainImage>
-            <div>Mandate Plate</div>
+            <div>Focus Plate</div>
           </CurtainImage>
         </TiltGlarePlate>
-        <KineticMarquee items={["CAPACITY", "DISCRETION"]} />
+        <KineticMarquee items={["HOTEL ADVISORY", "SOFTWARE SYSTEMS"]} />
+        <DotMatrixWordmark text="GVS CONSULTING" />
       </MotionConfig>
     );
 
     expect(
-      screen.getByRole("button", { name: "Request Consultation" })
+      screen.getByRole("button", { name: "Start Conversation" })
     ).toBeInTheDocument();
-    expect(screen.getByText("Mandate Plate")).toBeInTheDocument();
-    expect(screen.getAllByText("CAPACITY").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText("Focus Plate")).toBeInTheDocument();
+    expect(screen.getAllByText("HOTEL ADVISORY").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText("GVS CONSULTING")).toHaveClass("sr-only");
   });
 });

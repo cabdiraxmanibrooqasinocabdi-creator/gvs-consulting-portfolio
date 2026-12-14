@@ -1,97 +1,75 @@
 # GVS Consulting — Owner Content & Configuration Guide
 
-This guide explains how to update all editable copy, founder/principal credentials, engagement case studies, contact channels, and external email delivery for the GVS Consulting website.
+This guide explains how to update all copy, languages, practice focus areas, contact channels, and inquiry email forwarding for the GVS Consulting website.
 
 ---
 
 ## 1. Where Content Lives
 
-All website text, section visibility settings, and profile records are centralized in a single typed file:
+All website text and translations are centralized in typed configuration files:
 
-- `src/data/gvsContent.ts`
+- **Default English configuration & domain model:** `src/data/gvsContent.ts`
+- **Multilingual editions (`EN`, `SV`, `NL`, `AR` with RTL):** `src/data/gvsTranslations.ts`
 
-Every field awaiting exact institution/company names or verified business channels is marked in `src/data/gvsContent.ts` with:
+Fields awaiting verified real-world contact channels are marked with:
 
 ```ts
-// REPLACE WITH EXACT NAME
 // REPLACE WITH VERIFIED CLIENT DATA
 ```
 
-### Quick 1-Click Updates for Your Resume Entries
-Search `// REPLACE WITH EXACT NAME` in `src/data/gvsContent.ts` to fill in the exact names for:
-1. `[Previous Company — Sweden]` (Operations & Commercial Specialist)
-2. `[University / Field of Study]` (University Degree)
-3. `[Institution / Specialization]` (Professional Diploma)
-
-> **Important Authenticity Rule:** Never publish unverified client metrics, NDA claims, academic degrees, employer history, or placeholder email addresses as real facts.
+> **Authenticity Rule:** Never publish unverified client metrics, invented company histories, or placeholder email addresses as real facts.
 
 ---
 
-## 2. Content the Owner Can Update Directly (`src/data/gvsContent.ts`)
+## 2. Content the Owner Can Update Directly
 
-### A. Principal Advisor Profile (`principal`)
-1. **Name & Location**:
-   - Set `isVerified: true`.
-   - Uncomment and fill `fullName` (e.g., `"Your Verified Name"`) and `location` (optional).
-2. **Portrait**:
-   - Save a high-resolution `3:4` aspect-ratio portrait into `public/images/principal-portrait.jpg` (or `.webp`).
-   - Uncomment `portrait` in `gvsContent.ts` and set `src`, `alt`, `width`, and `height`.
-   - When `portrait` is omitted, the site renders the bespoke GVS Monogram architectural plate automatically.
-3. **Biography & Philosophy**:
-   - Edit `headline`, `biography` paragraphs, and `advisoryPhilosophy`.
-4. **Chronological Resume (`resumeEntries`)**:
-   - Add 4–5 chronological objects matching `{ startYear, endYear, role, organizationOrSector, summary, verifiedImpact? }`.
-   - Leave `resumeEntries: []` to show the discreet fallback notice (`resumeUnavailableNotice`).
-5. **Credentials & Core Disciplines**:
-   - Add only verified degrees, certifications, or board affiliations in `credentials: []`.
-   - Adjust `disciplines` tags to match your actual practice areas.
+### A. Principal & Practice Profile (`principal` in `src/data/gvsContent.ts` & `src/data/gvsTranslations.ts`)
+1. **Name & Role**:
+   - Currently configured as **`Zakaria Osman`** — **`Partner & Lead Consultant`** across all 4 languages.
+   - Portrait photography and personal bio/credential blocks are intentionally omitted per client direction.
+2. **Practice & Capability Resumé (`resumeEntries`)**:
+   - Four core blocks covering **Hotel & Hospitality Advisory**, **Transport & Logistics Business**, **Software Development — Systems, Websites & Apps**, and **Business Strategy**.
+   - Adjust `disciplines` tags and `methodology` items as services evolve.
 
-### B. Engagements & Case Studies (`engagementsSection.items`)
-Currently all four cases (`CASE 01 / 04` – `CASE 04 / 04`) are marked:
-- `publicationMode: "illustrative_scenario"`
-- `metrics: []`
+### B. Practice Focus Areas / Showcase (`engagementsSection.items`)
+Currently all four showcase records (`01 / 04` – `04 / 04`) highlight core domains (**Hotel Advisory**, **Transport Business**, **Systems, Websites & Apps**, **Growth Advisory**) with `publicationMode: "illustrative_scenario"` and `metrics: []`.
 
-To publish a real, client-approved case study:
+To publish a verified client engagement in any slot:
 1. Change `publicationMode` to `"verified_engagement"`.
-2. Update `sector`, `category`, `engagementType`, `confidentialityStatus`, `headline`, `summary`, `bottleneck`, `traditionalModernApproach`, `deliverables`, and `outcome`.
-3. Optionally add verified metrics:
+2. Update `sector`, `category`, `engagementType`, `headline`, `summary`, `bottleneck`, `traditionalModernApproach`, `deliverables`, and `outcome` in `gvsContent.ts` and `gvsTranslations.ts`.
+3. Optionally attach verified outcomes:
    ```ts
    metrics: [
      { label: "Verified Outcome", value: "Your Verified Figure", verified: true },
    ]
    ```
-4. Optionally hide an engagement temporarily by setting `isPublished: false`.
 
 ### C. Contact Channels (`contact`)
 1. **Direct Click-to-Copy Email**:
-   - Uncomment `contact.email` and supply your real business email with `isVerifiedBusinessEmail: true`.
-   - Leave `contact.email` commented out to keep the click-to-copy block hidden until ready.
-2. **Scheduling / Calendar Link**:
-   - Uncomment `calendarUrl` and `calendarLabel` when you have an active scheduling link.
-3. **Social Profiles (`socialLinks`)**:
-   - Add only real, active profiles with `isVerified: true` (e.g., LinkedIn).
-4. **NDA Wording**:
-   - Set `ndaAvailableUponRequest: true` and provide `ndaNotice: "NDA AVAILABLE UPON REQUEST"` only after confirming this with legal counsel.
+   - Provide your live business email in `contact.email` with `isVerifiedBusinessEmail: true`.
+   - Leave `contact.email: undefined` to keep click-to-copy hidden until verified.
+2. **Scheduling / Social Links**:
+   - Add verified `calendarUrl` or `socialLinks` entries (`isVerified: true`) when active.
 
-### D. Advisory Services & Section Visibility
-- Edit `advisorySection.services` and `advisorySection.processSteps`.
-- Toggle any chapter on or off under `visibility` (`engagements`, `philosophy`, `advisory`, `principal`, `contact`, `marquee`).
+### D. Languages & Section Visibility
+- Supported runtime locales in `src/data/gvsTranslations.ts`: **`en`**, **`sv`**, **`nl`**, **`ar`** (automatic `dir="rtl"` + `IBM Plex Sans Arabic`).
+- Toggle any section on or off via `visibility` (`engagements`, `philosophy`, `advisory`, `principal`, `contact`, `marquee`).
 
 ---
 
 ## 3. Configuration Requiring a Developer
 
-- Structural layout, typography scale, or design token adjustments (`src/styles/tokens.css`, `tailwind.config.ts`).
-- Adding new routes, custom SVG plates (`src/components/EngagementPlate.tsx`), or modifying inquiry API validation rules (`src/lib/inquiry/schema.ts`).
-- Updating Content Security Policy or HTTP headers (`next.config.ts`).
+- Design tokens, colors, or font scales (`src/styles/tokens.css`, `tailwind.config.ts`).
+- Visual brand assets (`src/components/GvsLogo.tsx`, `public/favicon.svg`, `public/images/*`, `public/videos/*`).
+- Inquiry schema options (`BOTTLENECK_OPTIONS` in `src/lib/inquiry/schema.ts`) and CSP headers (`next.config.ts`).
 
 ---
 
 ## 4. External Services Requiring Owner Credentials (`.env.local` / Hosting Env Vars)
 
-The Private Inquiry form submits to `POST /api/inquiry`. Until real mail/webhook credentials are configured, the backend honestly returns HTTP `503` rather than faking delivery.
+The inquiry form submits to `POST /api/inquiry`. Until real mail or webhook credentials are set in `.env.local` or Vercel Environment Variables, the API returns HTTP `503` instead of faking delivery.
 
-Choose **one** delivery provider in your hosting environment (never commit `.env.local`):
+Choose **one** delivery provider:
 
 ### Option A — SMTP (Standard Business Mailbox)
 ```env
@@ -122,9 +100,6 @@ INQUIRY_WEBHOOK_SECRET=your-hmac-signing-secret
 
 ---
 
-## 5. Legal & Business Statements Requiring Owner Approval
+## 5. Legal Review Before Public Launch
 
-Before public launch, have qualified legal counsel review:
-- [Privacy Policy (`src/app/privacy/page.tsx`)](file:///c:/Users/Administrator/Documents/portfolio/src/app/privacy/page.tsx) — entity name, jurisdiction, data controller address, and inquiry retention rules.
-- `contact.ndaAvailableUponRequest` and `contact.confidentialityLabel` in `src/data/gvsContent.ts`.
-- All case-study confidentiality descriptions (`confidentialityStatus`) against signed client agreements.
+- Review [Privacy Policy (`src/app/privacy/page.tsx`)](file:///c:/Users/Administrator/Documents/portfolio/src/app/privacy/page.tsx) and localized notices in `src/data/gvsTranslations.ts` with legal counsel.

@@ -5,7 +5,7 @@ import { useReducedMotion } from "framer-motion";
 
 export type IntroPhase = "pending" | "curtain" | "reveal" | "done";
 
-export const INTRO_STORAGE_KEY = "gvs-intro-seen-v4";
+export const INTRO_STORAGE_KEY = "gvs-intro-seen-v6";
 export const INTRO_REPLAY_EVENT = "gvs:replay-intro";
 
 interface UseIntroChoreographyResult {
@@ -15,11 +15,6 @@ interface UseIntroChoreographyResult {
   replay: () => void;
 }
 
-/**
- * Coordinates the architectural first-visit curtain choreography.
- * Immediately bypasses on reduced-motion preferences or repeat visits in the same session,
- * and supports manual replay from the footer.
- */
 export function useIntroChoreography(): UseIntroChoreographyResult {
   const prefersReducedMotion = useReducedMotion();
   const [phase, setPhase] = useState<IntroPhase>("pending");
@@ -55,7 +50,7 @@ export function useIntroChoreography(): UseIntroChoreographyResult {
     try {
       window.sessionStorage.setItem(INTRO_STORAGE_KEY, "1");
     } catch {
-      // Ignore storage access errors in hardened browsing contexts
+      // Ignore storage access errors in restricted contexts
     }
     setPhase("done");
   }, []);
@@ -64,14 +59,14 @@ export function useIntroChoreography(): UseIntroChoreographyResult {
     if (phase === "curtain") {
       const revealTimer = window.setTimeout(() => {
         setPhase("reveal");
-      }, 1050);
+      }, 780);
       return () => window.clearTimeout(revealTimer);
     }
 
     if (phase === "reveal") {
       const doneTimer = window.setTimeout(() => {
         completeIntro();
-      }, 720);
+      }, 580);
       return () => window.clearTimeout(doneTimer);
     }
   }, [phase, completeIntro]);
@@ -90,25 +85,27 @@ export function useIntroChoreography(): UseIntroChoreographyResult {
   }, [phase, completeIntro]);
 
   const replay = useCallback(() => {
-    if (prefersReducedMotion) {
-      setPhase("done");
+    const mediaReduced =
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion || mediaReduced) {
       return;
     }
+
     try {
       window.sessionStorage.removeItem(INTRO_STORAGE_KEY);
     } catch {
-      // Ignore storage failures
+      // Ignore storage access failures
     }
     setPhase("curtain");
   }, [prefersReducedMotion]);
 
   useEffect(() => {
-    const handleReplayEvent = () => {
-      replay();
-    };
-    window.addEventListener(INTRO_REPLAY_EVENT, handleReplayEvent);
-    return () =>
-      window.removeEventListener(INTRO_REPLAY_EVENT, handleReplayEvent);
+    const handleReplay = () => replay();
+    window.addEventListener(INTRO_REPLAY_EVENT, handleReplay);
+    return () => window.removeEventListener(INTRO_REPLAY_EVENT, handleReplay);
   }, [replay]);
 
   return {

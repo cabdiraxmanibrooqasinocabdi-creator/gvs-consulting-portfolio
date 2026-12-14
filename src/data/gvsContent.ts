@@ -1,588 +1,521 @@
 import type { GvsContent } from "@/types/gvs";
+import { validateGvsContent } from "@/lib/validateContent";
 
 /**
- * CENTRALIZED GVS CONSULTING CONTENT CONFIGURATION
- * ---------------------------------------------------------------------------
- * All editable website copy, engagement scenarios, advisory services,
- * principal profile details, contact settings, and section visibility flags
- * live in this single typed module.
+ * CENTRALIZED CONTENT CONFIGURATION — GVS CONSULTING
  *
- * Fields marked with `// REPLACE WITH EXACT NAME` or `// REPLACE WITH VERIFIED CLIENT DATA`
- * can be updated directly by the practice owner in one edit.
+ * Owner edits verified domain details, email, and social URLs here (and localized variants in
+ * `src/data/gvsTranslations.ts`). Never put API keys, SMTP credentials, or secrets in this file.
  */
 export const gvsContent: GvsContent = {
   brand: {
     shortName: "GVS",
     fullName: "GVS Consulting",
-    tagline: "Traditional & Modern Solutions",
-    hudDescriptor: "PRIVATE ADVISORY · STOCKHOLM",
-    // REPLACE WITH VERIFIED CLIENT DATA (override in production via NEXT_PUBLIC_SITE_URL)
+    tagline: "Hotel Advisory · Transport Business · Software Systems",
+    hudDescriptor: "ADVISORY · OPERATIONS · DIGITAL SYSTEMS",
     siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://gvsconsulting.com",
     copyrightHolder: "GVS Consulting",
   },
-
   chapters: [
     {
       id: "overview",
       number: "01",
-      label: "OVERVIEW",
+      label: "Overview",
       navLabel: "Overview",
       includeInTopNav: false,
     },
     {
       id: "engagements",
       number: "02",
-      label: "ENGAGEMENTS",
-      navLabel: "Engagements",
+      label: "Solutions",
+      navLabel: "Solutions",
       includeInTopNav: true,
     },
     {
       id: "philosophy",
       number: "03",
-      label: "PHILOSOPHY",
-      navLabel: "Philosophy",
+      label: "Approach",
+      navLabel: "Approach",
       includeInTopNav: true,
     },
     {
       id: "advisory",
       number: "04",
-      label: "ADVISORY",
-      navLabel: "Advisory",
+      label: "Services",
+      navLabel: "Services",
       includeInTopNav: true,
     },
     {
       id: "principal",
       number: "05",
-      label: "PRINCIPAL",
-      navLabel: "Principal",
+      label: "Practice",
+      navLabel: "Practice",
       includeInTopNav: true,
     },
     {
       id: "contact",
       number: "06",
-      label: "CONTACT",
+      label: "Contact",
       navLabel: "Contact",
       includeInTopNav: true,
     },
   ],
-
   hero: {
-    eyebrow: "PRIVATE CONSULTING & EXECUTIVE ADVISORY",
-    headlinePrimary: "When Demand Outpaces Capacity,",
-    headlineAccent: "We Build the Path Forward.",
+    eyebrow: "PARTNER-LED BUSINESS ADVISORY & DIGITAL SYSTEMS",
+    headlinePrimary: "Clarity for Complex Operations.",
+    headlineAccent: "Software Built to Scale.",
     subheadline:
-      "Project-based consulting for entrepreneurs, business owners, and private individuals facing complex growth and operational challenges. Combining time-tested strategic problem-solving with modern marketing workflows and practical execution.",
-    primaryCtaLabel: "Request a Private Consultation",
-    secondaryCtaLabel: "Explore Engagements",
+      "We help ambitious businesses across hospitality, transport, and service sectors turn operational complexity into smooth daily workflows — pairing hands-on advisory with custom systems, websites, and applications.",
+    primaryCtaLabel: "Start a Conversation",
+    secondaryCtaLabel: "Explore Practice Areas",
     focusOptions: [
       {
-        id: "capacity",
-        label: "CAPACITY ARCHITECTURE",
-        detail: "Aligning operational delivery when demand outpaces bandwidth.",
+        id: "hotel",
+        label: "Hotel & Hospitality",
+        detail:
+          "Guest journeys, reservation workflows, team capacity, and service standards designed to run smoothly at peak demand.",
       },
       {
-        id: "offer",
-        label: "OFFER STRUCTURING",
-        detail: "Converting unstructured market interest into scalable offers.",
+        id: "transport",
+        label: "Transport & Logistics",
+        detail:
+          "Dispatch coordination, fleet scheduling clarity, commercial pricing structures, and predictable operational delivery.",
       },
       {
-        id: "advisory",
-        label: "EXECUTIVE ADVISORY",
-        detail: "Project-based private counsel grounded in discretion.",
+        id: "software",
+        label: "Systems, Websites & Apps",
+        detail:
+          "Custom internal platforms, high-trust websites, and tailored web & mobile applications built directly around how your business operates.",
       },
     ],
     pillars: [
       {
-        label: "Project-Based Advisory",
-        detail: "Defined milestones focused on resolving core constraints.",
+        label: "Hotel & Hospitality",
+        detail: "Structured operations & guest delivery",
       },
       {
-        label: "Private & Confidential (NDA)",
-        detail: "Discreet senior counsel tailored to high-trust mandates.",
+        label: "Transport Business",
+        detail: "Dispatch & commercial workflow clarity",
       },
       {
-        label: "Traditional × Modern Execution",
-        detail: "Sound fundamentals paired with contemporary systems.",
+        label: "Software Development",
+        detail: "Custom systems, websites & apps",
       },
     ],
   },
-
   engagementsSection: {
-    title: "Selected Engagements",
+    title: "Where Strategy Meets Execution",
     intro:
-      "GVS Consulting partners with founders, business owners, and private principals when customer demand strains existing products, services, or operational bandwidth.",
+      "Every business reaches a point where informal spreadsheets and disconnected tools slow down great teams. Select a focus area below to see how we structure operations and build supporting software.",
     illustrativeDisclosure:
-      "Authenticity Notice: The four frameworks below represent illustrative problem-solving scenarios demonstrating how GVS Consulting structures engagements. Specific client identities and verified case metrics are published only upon explicit client authorization.",
+      "Representative practice focus areas showing how GVS Consulting approaches business operations and custom software delivery.",
     items: [
-      // REPLACE WITH VERIFIED CLIENT DATA — Update `publicationMode: "verified_engagement"` and supply approved metrics only when verified.
       {
-        id: "boutique-service-fulfillment",
-        caseNumber: "CASE 01 / 04",
-        shortLabel: "SCALING FULFILLMENT",
-        sector: "Boutique Service Firm",
-        category: "Scaling Fulfillment",
-        engagementType: "Illustrative Scenario · Capacity & Delivery Architecture",
-        confidentialityStatus: "Illustrative Problem-Solving Framework",
+        id: "hotel-advisory",
+        caseNumber: "01 / 04",
+        shortLabel: "Hotel Advisory",
+        sector: "Hospitality & Hotels",
+        category: "Hospitality Operations & Guest Experience",
+        engagementType: "Project-Based Advisory",
+        confidentialityStatus: "PRACTICE FOCUS",
         publicationMode: "illustrative_scenario",
         isPublished: true,
-        plateType: "fulfillment",
+        plateType: "hotel-advisory",
         coverImage: {
-          src: "/images/engagement-01-fulfillment.jpg",
-          alt: "Ascending obsidian architectural pillars inlaid with fine champagne-gold structural grid lines",
-          width: 1024,
-          height: 768,
+          src: "/images/domain-hotel.jpg",
+          alt: "Sunlit Nordic hotel lobby architecture with fluted oak reception desk and deep green seating",
+          width: 800,
+          height: 600,
         },
         headline:
-          "Restructuring Bespoke Delivery When Client Demand Exceeds Bandwidth",
+          "Hospitality operations structured for smooth guest flow and confident daily delivery.",
         summary:
-          "How a high-touch service practice resolves recurring delivery bottlenecks by separating high-judgment advisory work from repeatable execution tiers.",
+          "Helping hotel properties and hospitality groups organize front-desk, housekeeping, and booking workflows so guest satisfaction stays effortless even at high occupancy.",
         bottleneck:
-          "Inbound client demand grows faster than senior practitioners can deliver. Custom scoping on every mandate creates scheduling delays, inconsistent handoffs, and founder overextension.",
+          "Peak-season demand often exposes gaps between reservation channels, staff handover routines, and supplier coordination — leaving leadership fighting daily fires.",
         traditionalModernApproach:
-          "Combines classical service standardization and margin discipline with modern client-onboarding automation, modular scope documentation, and structured fulfillment checkpoints.",
+          "We pair timeless hospitality standards and clear departmental roles with integrated booking coordination and straightforward digital dashboards tailored to property staff.",
         deliverables: [
-          "Fulfillment capacity audit and delivery constraint mapping",
-          "Tiered service architecture separating core judgment from execution",
-          "Standardized scoping and onboarding workflow documentation",
-          "Practical 90-day transition roadmap for leadership",
+          "Hospitality service & front-office workflow map",
+          "Seasonal demand & staffing capacity framework",
+          "Direct-booking & digital guest communication flow",
+          "Clear handover playbooks for property managers",
         ],
         outcome:
-          "Establishes a clear operational path allowing the firm to absorb demand through structured delivery tiers without diluting partner-level quality.",
+          "A calmer, better-organized property where staff know exact priorities and guests feel cared for from first inquiry through checkout.",
         metrics: [],
       },
-      // REPLACE WITH VERIFIED CLIENT DATA
       {
-        id: "founder-led-offer-architecture",
-        caseNumber: "CASE 02 / 04",
-        shortLabel: "OFFER ARCHITECTURE",
-        sector: "Founder-Led Brand",
-        category: "Offer Architecture",
-        engagementType: "Illustrative Scenario · Product & Offer Structuring",
-        confidentialityStatus: "Illustrative Problem-Solving Framework",
+        id: "transport-business",
+        caseNumber: "02 / 04",
+        shortLabel: "Transport Business",
+        sector: "Transport & Logistics",
+        category: "Fleet Workflows & Commercial Structure",
+        engagementType: "Operational Advisory",
+        confidentialityStatus: "PRACTICE FOCUS",
         publicationMode: "illustrative_scenario",
         isPublished: true,
-        plateType: "offer-architecture",
+        plateType: "transport-operations",
         coverImage: {
-          src: "/images/engagement-02-offer-architecture.jpg",
-          alt: "Precision interlocking matte black stone monoliths enclosing a brushed champagne-gold core block",
-          width: 1024,
-          height: 768,
+          src: "/images/domain-transport.jpg",
+          alt: "Minimalist white concrete mobility and transport pavilion with forest-green architectural steel beams",
+          width: 800,
+          height: 600,
         },
         headline:
-          "Converting Unstructured Demand Into Scalable Product & Service Offers",
+          "Reliable dispatch rhythm and clearer margins for growing transport operations.",
         summary:
-          "How a founder-led business with strong reputation and waitlists designs clear commercial offers aligned with actual operational capacity.",
+          "Structuring route coordination, client booking intake, and driver-to-office communication so transport companies can accept more contracts with confidence.",
         bottleneck:
-          "Strong market interest arrives faster than the product catalog can absorb. Prospects request ad-hoc variations, diluting focus and stalling commercial conversion.",
+          "When dispatchers rely on scattered messages, manual sheets, and ad-hoc quoting, growing customer volume leads to delays, empty mileage, and admin overload.",
         traditionalModernApproach:
-          "Applies disciplined commercial positioning and clear pricing logic alongside contemporary digital presentation, qualification flows, and structured offer ladders.",
+          "We refine the underlying commercial agreements and scheduling logic first, then back it with clean operational tools so dispatch and billing stay aligned.",
         deliverables: [
-          "Demand-to-offer gap assessment across current buyer segments",
-          "Redesigned product and service hierarchy with clear boundaries",
-          "Qualification criteria to route inquiries to the right tier",
-          "Executable commercial rollout sequence",
+          "Order intake, dispatch & scheduling architecture",
+          "Clear rate-card and service-tier structuring",
+          "Driver, fleet & office reporting workflow design",
+          "Customer status & communication standards",
         ],
         outcome:
-          "Replaces ad-hoc custom negotiations with coherent offers that match real operational capacity and preserve founder time.",
+          "Predictable daily scheduling, fewer dispatch bottlenecks, and clear operational visibility for ownership.",
         metrics: [],
       },
-      // REPLACE WITH VERIFIED CLIENT DATA
       {
-        id: "family-enterprise-marketing-workflows",
-        caseNumber: "CASE 03 / 04",
-        shortLabel: "MARKETING WORKFLOWS",
-        sector: "Private Family Enterprise",
-        category: "Modernizing Marketing Workflows",
-        engagementType: "Illustrative Scenario · Positioning & Marketing Systems",
-        confidentialityStatus: "Illustrative Problem-Solving Framework",
+        id: "software-development",
+        caseNumber: "03 / 04",
+        shortLabel: "Systems, Websites & Apps",
+        sector: "Software Development",
+        category: "Custom Systems, Websites & Applications",
+        engagementType: "Architecture & Build",
+        confidentialityStatus: "PRACTICE FOCUS",
         publicationMode: "illustrative_scenario",
         isPublished: true,
-        plateType: "marketing-workflows",
+        plateType: "software-systems",
         coverImage: {
-          src: "/images/engagement-03-marketing-workflows.jpg",
-          alt: "Classical fluted stone column intersected by a modern smoked-gold architectural glass prism",
-          width: 1024,
-          height: 768,
+          src: "/images/domain-software.jpg",
+          alt: "Bright Scandinavian studio desk with pale oak wood, glass partition, and deep green architectural object",
+          width: 800,
+          height: 600,
         },
         headline:
-          "Modernizing Acquisition & Communication Systems Without Compromising Heritage",
+          "Custom business systems, modern websites, and dedicated applications built around your workflow.",
         summary:
-          "How an established private enterprise updates fragmented marketing workflows while preserving long-earned market discretion and authority.",
+          "End-to-end engineering for companies outgrowing generic templates — from high-converting company websites to internal portals, booking engines, and mobile apps.",
         bottleneck:
-          "Word-of-mouth reputation remains strong, yet internal marketing and inquiry workflows are fragmented, manual, and misaligned with how modern buyers evaluate high-trust partners.",
+          "Off-the-shelf software often forces teams to change how they work well, creating double data entry across websites, customer inquiries, and internal operations.",
         traditionalModernApproach:
-          "Honors the enterprise's understated voice and relationship standards while introducing contemporary digital infrastructure, clear positioning, and repeatable pipeline governance.",
+          "We design software around the real business rules we establish with you — delivering clean interfaces, maintainable codebases, and fast, dependable hosting.",
         deliverables: [
-          "Audit of existing brand communication and inquiry handling",
-          "Modernized editorial positioning and digital workflow blueprint",
-          "Structured lead-triage and response governance",
-          "Internal handover playbook for ongoing team execution",
+          "Custom operational systems & internal admin portals",
+          "Responsive brand websites built for clarity and conversion",
+          "Tailored web & mobile applications (iOS / Android / PWA)",
+          "API integrations connecting bookings, CRM & notifications",
         ],
         outcome:
-          "Aligns heritage credibility with dependable modern workflows so incoming demand is captured, qualified, and routed cleanly.",
+          "Cohesive digital infrastructure that saves hours every week and presents your company with confidence online.",
         metrics: [],
       },
-      // REPLACE WITH VERIFIED CLIENT DATA
       {
-        id: "high-demand-advisory-bottlenecks",
-        caseNumber: "CASE 04 / 04",
-        shortLabel: "OPERATIONAL BOTTLENECKS",
-        sector: "High-Demand Advisory Practice",
-        category: "Operational Bottlenecks",
-        engagementType: "Illustrative Scenario · Operational Organization",
-        confidentialityStatus: "Illustrative Problem-Solving Framework",
+        id: "growth-advisory",
+        caseNumber: "04 / 04",
+        shortLabel: "Growth Advisory",
+        sector: "Commercial & Operations",
+        category: "Offer Architecture & Execution",
+        engagementType: "Milestone Consulting",
+        confidentialityStatus: "PRACTICE FOCUS",
         publicationMode: "illustrative_scenario",
         isPublished: true,
-        plateType: "operational-bottlenecks",
+        plateType: "strategic-growth",
         coverImage: {
-          src: "/images/engagement-04-operational-bottlenecks.jpg",
-          alt: "Minimalist dark architectural concrete and walnut corridor illuminated by a sharp shaft of warm golden light",
-          width: 1024,
-          height: 768,
+          src: "/images/domain-advisory.jpg",
+          alt: "Sunlit warm-white advisory boardroom with travertine oak table and deep forest-green seating",
+          width: 800,
+          height: 600,
         },
         headline:
-          "Eliminating Internal Coordination Friction During Rapid Client Growth",
+          "Clear commercial positioning and practical roadmaps when demand outpaces structure.",
         summary:
-          "How a growing advisory practice resolves cross-functional handoff delays and executive decision bottlenecks through disciplined operating cadence.",
+          "Focused partner-level guidance to package your core services, streamline client onboarding, and bridge commercial growth with day-to-day execution.",
         bottleneck:
-          "Client commitments expand faster than internal systems. Critical decisions, approvals, and deliverables bottle up around one or two senior principals.",
+          "Custom one-off deals and informal processes make it hard to delegate, price consistently, or scale marketing without overwhelming the delivery team.",
         traditionalModernApproach:
-          "Pairs classic executive governance—clear ownership, decision rights, and escalation thresholds—with lightweight modern operational tooling and documentation.",
+          "We combine direct commercial thinking with streamlined digital intake and client communication workflows — without endless retainers.",
         deliverables: [
-          "End-to-end operational bottleneck diagnostic",
-          "Decision-rights matrix and milestone accountability structure",
-          "Streamlined project-handover and client-reporting cadence",
-          "Practical implementation guide for immediate team adoption",
+          "Service tier & offer packaging blueprint",
+          "Structured client onboarding & inquiry pipeline",
+          "Prioritized 90-day operational & digital roadmap",
+          "Direct decision support through key milestones",
         ],
         outcome:
-          "Clears senior leadership from routine operational friction while restoring predictable delivery timelines across active mandates.",
+          "A clear path forward that owners and teams can execute immediately with full ownership.",
         metrics: [],
       },
     ],
   },
-
   philosophySection: {
-    title: "Strategic Philosophy",
+    title: "How We Think",
     statements: [
       {
         id: "fundamentals",
-        lead: "Markets shift every quarter.",
-        emphasis: "Fundamentals don't.",
+        lead: "Markets move fast.",
+        emphasis: "Clear operations last.",
       },
       {
-        id: "excess-demand",
-        lead: "Excess demand shouldn't break your business.",
-        emphasis: "It should scale it.",
+        id: "scale",
+        lead: "Strong demand shouldn't stall your team —",
+        emphasis: "the right structure lets it grow.",
       },
       {
-        id: "permanence",
-        lead: "Modern workflows create speed.",
-        emphasis: "Time-tested strategy creates permanence.",
+        id: "software",
+        lead: "Advisory sets the direction.",
+        emphasis: "Custom systems, websites & apps carry it forward.",
       },
       {
-        id: "engagement-model",
-        lead: "We don't sell endless retainers.",
-        emphasis: "We stay until the path is clear.",
+        id: "purpose",
+        lead: "No endless retainers.",
+        emphasis: "We work alongside you until the path is built.",
       },
     ],
     marqueeItems: [
-      "CAPACITY ARCHITECTURE",
-      "STRICT DISCRETION",
-      "MODERN WORKFLOWS",
-      "PROJECT-BASED ADVISORY",
-      "OFFER SCALING",
+      "HOTEL & HOSPITALITY ADVISORY",
+      "TRANSPORT & LOGISTICS WORKFLOWS",
+      "CUSTOM SOFTWARE SYSTEMS",
+      "MODERN WEBSITES & APPS",
+      "PRACTICAL EXECUTION",
     ],
   },
-
   advisorySection: {
-    title: "Core Advisory",
+    title: "What We Deliver",
     intro:
-      "Every mandate is structured around a defined operational or commercial problem—executed through direct senior counsel and practical implementation.",
+      "Clear, milestone-based support spanning business operations and custom software development — tailored to owners and leadership teams.",
     services: [
       {
         number: "01",
-        title: "Capacity & Offer Architecture",
+        title: "Hotel & Hospitality Advisory",
         description:
-          "Restructuring products, services, offers, and fulfillment systems when customer demand exceeds existing capacity.",
+          "Hands-on guidance to refine guest workflows, property coordination, booking organization, and service delivery so hotels run calmly at full occupancy.",
         triggers:
-          "Ideal when waitlists, custom-scope fatigue, or delivery strain signal that your commercial model must evolve.",
+          "Helpful when seasonal volume creates operational friction or fragmented guest communication.",
         focusAreas: [
-          "Offer & Tier Structuring",
-          "Fulfillment Capacity Mapping",
-          "Scope Boundary Governance",
+          "Property & guest workflow structure",
+          "Booking & front-office alignment",
+          "Service capacity planning",
         ],
       },
       {
         number: "02",
-        title: "Project-Based Strategic Consulting",
+        title: "Transport & Logistics Business",
         description:
-          "Focused, milestone-driven consulting engagements that address a defined challenge or establish an executable strategic roadmap.",
+          "Practical structuring for transport and mobility companies covering dispatch rhythm, scheduling systems, client intake, and commercial clarity.",
         triggers:
-          "Structured around clear deliverables and resolution milestones—never open-ended dependency.",
+          "Helpful when fleet demand is strong but coordination, quoting, or daily dispatch feels manual.",
         focusAreas: [
-          "Bottleneck Diagnostics",
-          "Prioritized Execution Roadmaps",
-          "Operational Realignment",
+          "Dispatch & route coordination",
+          "Client booking & quoting flow",
+          "Operational visibility",
         ],
       },
       {
         number: "03",
-        title: "Modern Marketing Workflows",
+        title: "Software Development — Systems, Websites & Apps",
         description:
-          "Improving contemporary acquisition, positioning, marketing workflows, and operational systems without sacrificing brand prestige.",
+          "Bespoke digital systems designed and built in-house: operational dashboards, modern brand websites, booking platforms, and dedicated web or mobile apps.",
         triggers:
-          "Built for established businesses modernizing how they communicate, capture demand, and qualify opportunities.",
+          "Helpful when off-the-shelf software falls short or your business needs a reliable, custom digital presence.",
         focusAreas: [
-          "Executive Positioning",
-          "Modern Inquiry Pipelines",
-          "Workflow Automation & Systems",
+          "Internal business systems & portals",
+          "Modern websites & multilingual UI",
+          "Web & mobile applications",
         ],
       },
       {
         number: "04",
-        title: "Private Executive & Individual Advisory",
+        title: "Offer Architecture & Growth Advisory",
         description:
-          "Discreet strategic guidance for founders, business owners, and private individuals navigating significant growth and business decisions.",
+          "Milestone-driven advisory with Partner & Lead Consultant Zakaria Osman to clarify service offerings, remove growth bottlenecks, and turn strategy into action.",
         triggers:
-          "Confidential sounding-board counsel when structural decisions carry long-term commercial or personal consequence.",
+          "Helpful when business owners want a direct, practical partner to align strategy and execution.",
         focusAreas: [
-          "Founder Decision Counsel",
-          "Transition & Restructuring",
-          "Private Strategic Planning",
+          "Offer & pricing architecture",
+          "Cross-team execution roadmaps",
+          "Partner-level advisory",
         ],
       },
     ],
-    processHeading: "How We Work",
+    processHeading: "Three Clear Steps",
     processIntro:
-      "A deliberate three-stage structure designed to diagnose accurately, architect practically, and hand over cleanly.",
+      "Approachable, structured collaboration with transparent milestones from our first conversation to handover.",
     processSteps: [
       {
-        stepNumber: "01 — CONFIDENTIAL AUDIT",
-        title: "Diagnose the Real Constraint",
+        stepNumber: "01",
+        title: "Listen & Map",
         description:
-          "Understanding the challenge, identifying constraints, and clarifying the actual problem.",
+          "We start with a straightforward conversation about where operations, customer flow, or software fall short today.",
       },
       {
-        stepNumber: "02 — STRATEGIC ARCHITECTURE",
-        title: "Design the Practical Path",
+        stepNumber: "02",
+        title: "Architect & Build",
         description:
-          "Building a practical solution, defining priorities, and establishing a realistic execution path.",
+          "We structure the operational solution and — where needed — design and build the systems, website, or application to power it.",
       },
       {
-        stepNumber: "03 — RESOLUTION & HANDOVER",
-        title: "Execute & Transfer Ownership",
+        stepNumber: "03",
+        title: "Launch & Handover",
         description:
-          "Working toward the agreed outcome and providing a clear handover or execution roadmap.",
+          "We refine alongside your team until everything works smoothly in daily practice and belongs completely to you.",
       },
     ],
   },
-
   principal: {
     isVerified: true,
-    fullName: "Zakaria Mahamud Osman",
-    roleTitle: "Founder & Principal Advisor · GVS Consulting",
-    location: "Spånga, Stockholm, Sweden",
-    portrait: {
-      src: "/images/principal-monochrome.jpg",
-      alt: "Monochrome tailored studio portrait of the Principal Advisor at GVS Consulting adjusting a jacket cuff",
-      width: 768,
-      height: 1024,
-    },
-    heroPortrait: {
-      src: "/images/principal-editorial.jpg",
-      alt: "Rear editorial silhouette of the Principal Advisor at GVS Consulting looking out over Stockholm rooftops",
-      width: 768,
-      height: 1024,
-    },
-    deskPhoto: {
-      src: "/images/principal-desk.jpg",
-      alt: "Principal Advisor's hands seated at a dark walnut advisory desk with a matte black notebook, champagne-gold pen, and espresso cup",
-      width: 768,
-      height: 1024,
-    },
-    portraitCaption: "PRINCIPAL ADVISOR · GVS CONSULTING",
+    fullName: "Zakaria Osman",
+    roleTitle: "Partner & Lead Consultant",
+    portraitCaption: "ZAKARIA OSMAN · PARTNER & LEAD CONSULTANT",
     headline:
-      "I’m Zakaria Mahamud Osman — advising founders when demand outpaces structure.",
+      "Bridging real-world business operations with custom software and clear strategic structure.",
     focusStack: [
-      "CAPACITY SYSTEMS",
-      "OFFER ARCHITECTURE",
-      "MODERN WORKFLOWS",
+      "Hotel & Hospitality Advisory",
+      "Transport Business Operations",
+      "Software Systems, Websites & Apps",
     ],
     highlightedBiography: [
+      { text: "Led by Partner & Lead Consultant " },
+      { text: "Zakaria Osman", highlighted: true },
       {
-        text: "Based in Spånga, Stockholm, I founded GVS Consulting around a straightforward observation: ",
+        text: ", GVS Consulting brings together practical industry advisory across ",
       },
       {
-        text: "excess demand should scale a business, not break it.",
+        text: "Hotel Operations and Transport Businesses",
         highlighted: true,
       },
       {
-        text: " Many capable entrepreneurs and private operators arrive at an inflection point where client demand exceeds existing products, service bandwidth, or internal systems. ",
+        text: " with dedicated software engineering for ",
       },
       {
-        text: "I combine time-tested strategic judgment",
+        text: "custom systems, websites, and applications",
         highlighted: true,
       },
-      {
-        text: " with ",
-      },
-      {
-        text: "modern marketing workflows and operational execution",
-        highlighted: true,
-      },
-      {
-        text: " — working on focused project mandates ",
-      },
-      {
-        text: "until the path forward is clear.",
-        highlighted: true,
-      },
+      { text: "." },
     ],
     biography: [
-      "GVS Consulting operates as a private advisory practice dedicated to entrepreneurs, business owners, and individuals confronting inflection points where demand outstrips operational structure.",
-      "Rather than prescribing generic agency templates or perpetual retainers, the practice concentrates on clear diagnosis, commercially sound offer design, and modern execution frameworks that endure beyond the engagement.",
+      "Many growing companies operate between two worlds: physical service excellence on the ground and the digital systems required to coordinate customers, teams, and daily execution.",
+      "GVS Consulting bridges that gap directly — advising leadership on service workflows and commercial structure while building dependable software tools tailored to how each business actually works.",
     ],
     advisoryPhilosophy:
-      "Sound advisory respects both permanence and speed: time-tested business fundamentals govern every decision, while contemporary systems remove friction from execution.",
+      "Keep recommendations practical, build software people genuinely enjoy using, and stay focused on measurable clarity rather than unnecessary complexity.",
     resumeEntries: [
       {
-        startYear: "Present",
-        endYear: "",
-        role: "Founder & Principal Advisor",
-        organizationOrSector: "GVS Consulting",
+        startYear: "Practice",
+        endYear: "Hotels",
+        role: "Hotel & Hospitality Advisory",
+        organizationOrSector: "Hospitality & Guest Operations",
         summary:
-          "Project-based private advisory solving capacity and offer bottlenecks when demand outpaces supply.",
+          "Front-office coordination, seasonal capacity structure, direct booking experiences, and operational workflows built around attentive service.",
       },
       {
-        startYear: "Prior",
-        endYear: "",
-        role: "Operations & Commercial Specialist",
-        organizationOrSector: "Commercial & Operations Practice — Sweden", // REPLACE WITH EXACT NAME
+        startYear: "Practice",
+        endYear: "Transport",
+        role: "Transport & Logistics Business",
+        organizationOrSector: "Fleet & Commercial Mobility",
         summary:
-          "Led client delivery optimization, operational workflows, and structured business problem-solving.",
+          "Dispatch organization, client order pipelines, route-scheduling structure, and operational frameworks for growing transport providers.",
       },
       {
-        startYear: "Degree",
-        endYear: "",
-        role: "University Degree",
-        organizationOrSector: "Business Strategy & Operations (University Degree)", // REPLACE WITH EXACT NAME
+        startYear: "Engineering",
+        endYear: "Digital",
+        role: "Software Development — Systems, Websites & Apps",
+        organizationOrSector: "Custom Digital Architecture",
         summary:
-          "Formal academic foundation in business strategy, operations, and analytical decision-making.",
+          "Designing and developing tailored operational software systems, fast multilingual company websites, client portals, and web & mobile apps.",
       },
       {
-        startYear: "Diploma",
-        endYear: "",
-        role: "Professional Diploma",
-        organizationOrSector: "Applied Marketing & Advisory Systems (Diploma)", // REPLACE WITH EXACT NAME
+        startYear: "Advisory",
+        endYear: "Partner",
+        role: "Partner & Lead Consultant — Business Strategy",
+        organizationOrSector: "GVS Consulting · Zakaria Osman",
         summary:
-          "Specialized practical training in modern marketing workflows and applied advisory systems.",
+          "Project-based strategic consulting aligning offer structure, modern workflows, and hands-on digital implementation until goals are delivered.",
       },
     ],
-    resumeUnavailableNotice:
-      "Verified principal biography, chronology, and direct credentials are shared privately during initial consultation.",
-    credentials: [
-      "University Degree",
-      "Professional Diploma",
-      "Private & Confidential Advisory (NDA)",
-      "Traditional × Modern Methodology",
-    ],
+    resumeUnavailableNotice: "",
+    credentials: [],
     disciplines: [
-      "Strategic Business Advisory",
-      "Capacity Planning",
-      "Offer Architecture",
+      "Hotel & Hospitality Advisory",
+      "Transport & Logistics Workflows",
+      "Custom Software Systems",
+      "Websites & Web Portals",
+      "Web & Mobile Applications",
       "Operational Structuring",
-      "Marketing Systems",
-      "Business Positioning",
-      "Growth Strategy",
-      "Process Improvement",
+      "Offer & Service Design",
+      "Digital Workflow Integration",
     ],
     methodology: {
       traditional: {
-        eyebrow: "PART I · ENDURING DISCIPLINE",
-        title: "TIME-TESTED FOUNDATIONS",
+        eyebrow: "Business Clarity",
+        title: "Operational Advisory",
         items: [
-          "Strategic judgment",
-          "Business fundamentals",
-          "Structured thinking",
-          "Professional discretion",
-          "Practical problem-solving",
-          "Long-term orientation",
+          "Hospitality & guest experience structure",
+          "Transport & dispatch workflow planning",
+          "Practical service & pricing architecture",
+          "Clear team accountability & handovers",
         ],
       },
       modern: {
-        eyebrow: "PART II · EXECUTION INFRASTRUCTURE",
-        title: "CONTEMPORARY SYSTEMS",
+        eyebrow: "Engineering & Build",
+        title: "Software & Digital Systems",
         items: [
-          "Modern marketing workflows",
-          "Digital operations",
-          "Process optimization",
-          "Scalable systems",
-          "Contemporary communication",
-          "Technology-enabled execution",
+          "Custom operational & booking systems",
+          "Modern, responsive multilingual websites",
+          "Dedicated web & mobile applications",
+          "Clean automation & API integrations",
         ],
       },
     },
   },
-
   contact: {
-    headline: "Next chapter: yours.",
+    headline: "Let’s build your next step together.",
     supportingCopy:
-      "If customer demand, operational bottlenecks, or fragmented workflows are constraining your next stage of growth, outline your situation below to explore whether a project-based mandate is the right fit.",
-    confidentialityLabel: "PRIVATE INQUIRIES",
-    ndaAvailableUponRequest: true,
-    ndaNotice: "NDA AVAILABLE UPON REQUEST",
+      "Tell us what your business is working through — whether in hospitality, transport, operational growth, or a custom system, website, or app you need built.",
+    confidentialityLabel: "DIRECT PARTNER INQUIRY",
+    ndaAvailableUponRequest: false,
     sensitiveDataNotice:
-      "Please share only high-level context here. Avoid submitting confidential financials, trade secrets, or personally sensitive records through an initial inquiry.",
-    // REPLACE WITH VERIFIED CLIENT DATA — Uncomment and add your real email to activate the giant click-to-copy email block.
-    // email: {
-    //   address: "zakaria@your-verified-domain.com",
-    //   isVerifiedBusinessEmail: true,
-    //   label: "Direct Correspondence",
-    // },
-    // REPLACE WITH VERIFIED CLIENT DATA — Optional scheduling link.
-    // calendarUrl: "https://cal.com/your-verified-handle",
-    // calendarLabel: "Schedule an Introductory Call",
-    // REPLACE WITH VERIFIED CLIENT DATA — Add only genuine verified social profiles (LinkedIn, X, etc.).
+      "Please share a general overview of your goals or challenge rather than confidential passwords, financial records, or personal identity documents.",
+    // REPLACE WITH VERIFIED CLIENT DATA before enabling click-to-copy email:
+    email: undefined,
+    calendarUrl: undefined,
     socialLinks: [],
     form: {
-      fullNameLabel: "Full Name",
-      fullNamePlaceholder: "Your full name",
+      fullNameLabel: "Your Name",
+      fullNamePlaceholder: "Full name",
       emailLabel: "Email Address",
-      emailPlaceholder: "name@company.com",
-      organizationLabel: "Organization / Individual",
-      organizationPlaceholder: "Company name or Private Individual",
-      bottleneckLabel: "Primary Bottleneck",
-      bottleneckPlaceholder: "Select the primary challenge",
+      emailPlaceholder: "you@company.com",
+      organizationLabel: "Company or Project",
+      organizationPlaceholder: "Company name or Private Client",
+      bottleneckLabel: "How Can We Help?",
+      bottleneckPlaceholder: "Select focus area",
       bottleneckOptions: [
+        "Hotel & hospitality operations",
+        "Transport & logistics workflows",
+        "Software, systems, websites or apps",
         "Demand exceeds current capacity",
         "Products or services need restructuring",
         "Operational bottlenecks",
-        "Marketing workflow improvements",
         "Strategic business direction",
-        "Private individual advisory",
         "Other",
       ],
-      messageLabel: "Brief Context",
+      messageLabel: "Project Overview",
       messagePlaceholder:
-        "Briefly describe the current demand, operational constraint, or strategic objective...",
-      privacyLabel:
-        "I acknowledge the Privacy Policy and understand this initial inquiry should not include highly confidential records.",
-      submitLabel: "Submit Private Inquiry",
-      submittingLabel: "Sending Inquiry...",
+        "Briefly describe your business, current challenge, or what you would like to build...",
+      privacyLabel: "I acknowledge the Privacy Notice for handling my inquiry.",
+      submitLabel: "Send Inquiry",
+      submittingLabel: "Sending...",
     },
   },
-
   footer: {
     wordmark: "GVS CONSULTING",
-    subtitle: "Private Consulting · Traditional × Modern Solutions",
-    legalLinks: [
-      {
-        label: "Privacy Policy",
-        href: "/privacy",
-      },
-    ],
+    subtitle: "Hotel Advisory · Transport Business · Software Systems, Websites & Apps",
+    legalLinks: [{ label: "Privacy Policy", href: "/privacy" }],
   },
-
   visibility: {
     engagements: true,
     philosophy: true,
@@ -592,3 +525,8 @@ export const gvsContent: GvsContent = {
     marquee: true,
   },
 };
+
+const check = validateGvsContent(gvsContent);
+if (process.env.NODE_ENV !== "production" && !check.valid) {
+  throw new Error(`Invalid gvsContent configuration:\n${check.errors.join("\n")}`);
+}

@@ -2,7 +2,8 @@ import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
 
-export const alt = "GVS Consulting — Private Consulting & Executive Advisory";
+export const alt =
+  "GVS Consulting — Hotel, Transport & Software Systems Advisory";
 export const size = {
   width: 1200,
   height: 630,
@@ -19,10 +20,10 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#0A0A0A",
-          color: "#F4F1EA",
+          backgroundColor: "#FAFBF9",
+          color: "#111C17",
           padding: "64px 72px",
-          border: "1px solid rgba(229, 200, 120, 0.25)",
+          border: "1px solid rgba(18, 56, 40, 0.14)",
           fontFamily: "Georgia, serif",
         }}
       >
@@ -36,24 +37,30 @@ export default function OpenGraphImage() {
         >
           <div
             style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "16px",
               fontSize: 28,
-              letterSpacing: "0.24em",
-              color: "#E5C878",
-              border: "1px solid rgba(229, 200, 120, 0.4)",
-              padding: "10px 22px",
+              letterSpacing: "0.18em",
+              color: "#123828",
+              backgroundColor: "#E4EFE9",
+              border: "1px solid rgba(18, 56, 40, 0.22)",
+              borderRadius: "999px",
+              padding: "10px 26px",
+              fontWeight: 600,
             }}
           >
-            GVS
+            GVS CONSULTING
           </div>
           <div
             style={{
               fontSize: 16,
-              letterSpacing: "0.26em",
-              color: "#9A968E",
+              letterSpacing: "0.22em",
+              color: "#4B5D53",
               fontFamily: "monospace",
             }}
           >
-            PRIVATE CONSULTING · EXECUTIVE ADVISORY
+            HOTEL · TRANSPORT · SOFTWARE SYSTEMS
           </div>
         </div>
 
@@ -62,30 +69,30 @@ export default function OpenGraphImage() {
             display: "flex",
             flexDirection: "column",
             gap: "24px",
-            maxWidth: "940px",
+            maxWidth: "960px",
           }}
         >
           <div
             style={{
               fontSize: 64,
               lineHeight: 1.08,
-              color: "#F4F1EA",
+              color: "#111C17",
               fontWeight: 500,
             }}
           >
-            When Demand Outpaces Capacity,{" "}
-            <span style={{ color: "#E5C878" }}>We Build the Path Forward.</span>
+            Clear paths to growth —{" "}
+            <span style={{ color: "#123828" }}>built for real operations.</span>
           </div>
           <div
             style={{
-              fontSize: 22,
+              fontSize: 24,
               lineHeight: 1.45,
-              color: "#9A968E",
+              color: "#4B5D53",
               fontFamily: "sans-serif",
             }}
           >
-            Project-based consulting and strategic advisory. Traditional judgment paired with
-            modern workflows.
+            Partner &amp; Lead Consultant Zakaria Osman. Strategic advisory and
+            custom systems, websites, and apps across EN · SV · NL · AR.
           </div>
         </div>
 
@@ -94,16 +101,16 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "1px solid rgba(229, 200, 120, 0.2)",
+            borderTop: "1px solid rgba(18, 56, 40, 0.16)",
             paddingTop: "24px",
-            fontSize: 15,
-            letterSpacing: "0.24em",
-            color: "#E5C878",
+            fontSize: 16,
+            letterSpacing: "0.2em",
+            color: "#1D563E",
             fontFamily: "monospace",
           }}
         >
           <span>GVS CONSULTING</span>
-          <span style={{ color: "#9A968E" }}>TRADITIONAL × MODERN SOLUTIONS</span>
+          <span>EN · SV · NL · AR</span>
         </div>
       </div>
     ),
