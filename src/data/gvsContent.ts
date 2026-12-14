@@ -384,19 +384,19 @@ export const gvsContent: GvsContent = {
     location: "Spånga, Stockholm, Sweden",
     portrait: {
       src: "/images/principal-monochrome.jpg",
-      alt: "Monochrome portrait of Zakaria Mahamud Osman, Founder & Principal Advisor at GVS Consulting",
+      alt: "Monochrome tailored studio portrait of the Principal Advisor at GVS Consulting adjusting a jacket cuff",
       width: 768,
       height: 1024,
     },
     heroPortrait: {
       src: "/images/principal-editorial.jpg",
-      alt: "Zakaria Mahamud Osman, Founder and Principal Advisor of GVS Consulting, in Stockholm",
+      alt: "Rear editorial silhouette of the Principal Advisor at GVS Consulting looking out over Stockholm rooftops",
       width: 768,
       height: 1024,
     },
     deskPhoto: {
       src: "/images/principal-desk.jpg",
-      alt: "Zakaria Mahamud Osman seated at the GVS Consulting advisory desk",
+      alt: "Principal Advisor's hands seated at a dark walnut advisory desk with a matte black notebook, champagne-gold pen, and espresso cup",
       width: 768,
       height: 1024,
     },
