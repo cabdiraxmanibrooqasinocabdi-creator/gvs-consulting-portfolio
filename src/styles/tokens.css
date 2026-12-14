@@ -1,0 +1,50 @@
+:root {
+  /* Core Brand Surfaces — Matte Black × Champagne Gold × Warm Ivory */
+  --gvs-bg-primary: #0A0A0A;
+  --gvs-bg-primary-rgb: 10 10 10;
+  --gvs-bg-elevated: #121214;
+  --gvs-bg-elevated-rgb: 18 18 20;
+  --gvs-bg-secondary: #18181B;
+  --gvs-bg-secondary-rgb: 24 24 27;
+
+  /* Light Contrast Surfaces */
+  --gvs-ivory-bg: #F4F1EA;
+  --gvs-ivory-ink: #0A0A0A;
+  --gvs-ivory-muted: #4A4741;
+
+  /* Champagne Gold Accents */
+  --gvs-gold-primary: #E5C878;
+  --gvs-gold-primary-rgb: 229 200 120;
+  --gvs-gold-highlight: #F0DC9E;
+  --gvs-gold-highlight-rgb: 240 220 158;
+  --gvs-gold-muted: #B89B4D;
+  --gvs-gold-muted-rgb: 184 155 77;
+
+  /* Editorial Ink */
+  --gvs-text-primary: #F4F1EA;
+  --gvs-text-primary-rgb: 244 241 234;
+  --gvs-text-secondary: #9A968E;
+  --gvs-text-secondary-rgb: 154 150 142;
+
+  /* Architectural Borders */
+  --gvs-border: rgba(229, 200, 120, 0.16);
+  --gvs-border-subtle: rgba(229, 200, 120, 0.16);
+  --gvs-border-hover: rgba(229, 200, 120, 0.45);
+
+  /* Typography Families */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Typography Scale */
+  --gvs-display-hero: clamp(2.85rem, 6.2vw, 6.2rem);
+  --gvs-display-section: clamp(2.15rem, 5.2vw, 4.9rem);
+  --gvs-display-statement: clamp(2.1rem, 4.4vw, 4.25rem);
+  --gvs-body-editorial: clamp(1rem, 1.15vw, 1.125rem);
+  --gvs-hud-label: 0.6875rem;
+
+  /* Motion Curves & Durations */
+  --gvs-ease-executive: cubic-bezier(0.22, 1, 0.36, 1);
+  --gvs-duration-roll: 0.36s;
+  --gvs-duration-drawer: 0.62s;
+}
