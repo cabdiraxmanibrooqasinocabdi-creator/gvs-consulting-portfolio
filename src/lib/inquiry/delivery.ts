@@ -51,7 +51,8 @@ export function getInquiryDeliveryConfig(): InquiryDeliveryConfig | null {
   const provider = process.env.INQUIRY_DELIVERY_PROVIDER?.trim().toLowerCase();
 
   if (provider === "smtp") {
-    const toEmail = process.env.INQUIRY_TO_EMAIL?.trim();
+    const toEmail =
+      process.env.INQUIRY_TO_EMAIL?.trim() || "Grandvisionstrategy@gmail.com";
     const fromEmail = process.env.INQUIRY_FROM_EMAIL?.trim();
     const host = process.env.SMTP_HOST?.trim();
     const portRaw = process.env.SMTP_PORT?.trim() || "587";
@@ -84,7 +85,8 @@ export function getInquiryDeliveryConfig(): InquiryDeliveryConfig | null {
   }
 
   if (provider === "resend") {
-    const toEmail = process.env.INQUIRY_TO_EMAIL?.trim();
+    const toEmail =
+      process.env.INQUIRY_TO_EMAIL?.trim() || "Grandvisionstrategy@gmail.com";
     const fromEmail = process.env.INQUIRY_FROM_EMAIL?.trim();
     const apiKey = process.env.RESEND_API_KEY?.trim();
 

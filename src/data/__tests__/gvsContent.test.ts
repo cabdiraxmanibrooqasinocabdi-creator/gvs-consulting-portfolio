@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { gvsContent } from "@/data/gvsContent";
 import { LOCALIZED_CONTENT } from "@/data/gvsTranslations";
+import { buildStructuredData } from "@/lib/seo";
 import { validateGvsContent } from "@/lib/validateContent";
 
 describe("gvsContent & multilingual institutional configuration", () => {
@@ -50,12 +51,28 @@ describe("gvsContent & multilingual institutional configuration", () => {
     expect(gvsContent.contact.welcomedClients).toHaveLength(8);
   });
 
-  it("presents Zakaria Osman (Founder & CEO) and Ayub Mumin (Co-Founder & COO) with transparency", () => {
+  it("presents verified leadership and official contact email across locales and structured data", () => {
     expect(gvsContent.leadershipSection.executives).toEqual([
       expect.objectContaining({ name: "Zakaria Osman", role: "Founder & CEO" }),
       expect.objectContaining({ name: "Ayub Mumin", role: "Co-Founder & COO" }),
     ]);
-    expect(gvsContent.contact.email).toBeUndefined();
+
+    for (const locale of ["en", "sv", "nl", "ar"] as const) {
+      expect(LOCALIZED_CONTENT[locale].contact.email).toEqual(
+        expect.objectContaining({
+          address: "Grandvisionstrategy@gmail.com",
+          isVerifiedBusinessEmail: true,
+        })
+      );
+    }
+
+    const structured = buildStructuredData(gvsContent) as {
+      "@graph": Array<Record<string, unknown>>;
+    };
+    const orgNode = structured["@graph"].find(
+      (n) => n["@type"] === "Organization"
+    );
+    expect(orgNode?.email).toBe("Grandvisionstrategy@gmail.com");
     expect(gvsContent.contact.socialLinks).toEqual([]);
   });
 });

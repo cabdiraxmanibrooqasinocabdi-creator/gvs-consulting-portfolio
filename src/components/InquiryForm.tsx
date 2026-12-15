@@ -10,6 +10,7 @@ interface InquiryFormProps {
   formConfig: ContactConfiguration["form"];
   sensitiveDataNotice: string;
   isDeliveryConfigured: boolean;
+  directEmail?: string;
 }
 
 interface FormValues {
@@ -50,6 +51,7 @@ export function InquiryForm({
   formConfig,
   sensitiveDataNotice,
   isDeliveryConfigured,
+  directEmail,
 }: InquiryFormProps) {
   const formId = useId();
   const { ui, getBottleneckLabel } = useLanguage();
@@ -239,6 +241,27 @@ export function InquiryForm({
             {ui.formFeedback.notConfiguredTitle}:{" "}
           </span>
           {ui.formFeedback.notConfiguredBody}
+          {directEmail && (
+            <a
+              href={`mailto:${directEmail}?subject=${encodeURIComponent(
+                values.bottleneck
+                  ? `[GVS Consulting] ${values.bottleneck}`
+                  : "GVS Consulting — Private Inquiry"
+              )}&body=${encodeURIComponent(
+                [
+                  values.fullName && `Name: ${values.fullName}`,
+                  values.organization && `Organization: ${values.organization}`,
+                  values.message && `\n${values.message}`,
+                ]
+                  .filter(Boolean)
+                  .join("\n")
+              )}`}
+              dir="ltr"
+              className="mt-2 inline-block font-mono text-[11px] font-semibold text-forest underline underline-offset-4 hover:text-emerald"
+            >
+              {directEmail} →
+            </a>
+          )}
         </div>
       )}
 

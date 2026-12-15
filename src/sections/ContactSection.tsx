@@ -98,6 +98,11 @@ export function ContactSection({
               formConfig={contact.form}
               sensitiveDataNotice={contact.sensitiveDataNotice}
               isDeliveryConfigured={isDeliveryConfigured}
+              directEmail={
+                contact.email?.isVerifiedBusinessEmail
+                  ? contact.email.address
+                  : undefined
+              }
             />
           </ScrollReveal>
         </div>

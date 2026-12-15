@@ -506,6 +506,11 @@ const SV_CONTENT: GvsContent = {
     supportingCopy:
       "Oavsett om er organisation står inför en affärsutmaning, planerar expansion eller söker operativa förbättringar välkomnar GVS Consulting ett samtal om hur vi kan arbeta tillsammans.",
     confidentialityLabel: "PRIVAT FÖRFRÅGAN",
+    email: {
+      address: "Grandvisionstrategy@gmail.com",
+      isVerifiedBusinessEmail: true,
+      label: "Direkt e-post",
+    },
     sensitiveDataNotice:
       "Beskriv ert ärende översiktligt — skicka inte lösenord, kontouppgifter eller känsliga personhandlingar.",
     clientTypesHeading: "Kunder & organisationer vi arbetar med",
@@ -910,6 +915,11 @@ const NL_CONTENT: GvsContent = {
     supportingCopy:
       "Of uw organisatie nu voor een zakelijke uitdaging staat, uitbreiding verkent of operationele verbeteringen zoekt — GVS Consulting gaat graag het gesprek aan.",
     confidentialityLabel: "VERTROUWELIJKE AANVRAAG",
+    email: {
+      address: "Grandvisionstrategy@gmail.com",
+      isVerifiedBusinessEmail: true,
+      label: "Direct e-mailadres",
+    },
     sensitiveDataNotice:
       "Omschrijf uw vraagstuk algemeen — stuur geen wachtwoorden of vertrouwelijke documenten mee.",
     clientTypesHeading: "Organisaties & opdrachtgevers",
@@ -1264,6 +1274,11 @@ const AR_CONTENT: GvsContent = {
     supportingCopy:
       "سواء كانت مؤسستك تواجه تحدياً تجارياً، أو تستكشف التوسع، أو تسعى لتحسين العمليات، ترحب GVS Consulting بالحوار حول فرص العمل المشترك.",
     confidentialityLabel: "استفسار خاص",
+    email: {
+      address: "Grandvisionstrategy@gmail.com",
+      isVerifiedBusinessEmail: true,
+      label: "البريد الإلكتروني المباشر",
+    },
     sensitiveDataNotice:
       "يرجى تقديم نبذة عامة عن احتياجك دون إرسال كلمات مرور أو بيانات مالية سرية أو وثائق هوية.",
     clientTypesHeading: "نرحب بالتواصل مع",

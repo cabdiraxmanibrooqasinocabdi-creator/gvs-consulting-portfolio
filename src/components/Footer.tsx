@@ -41,6 +41,17 @@ export function Footer({ content, chapters }: FooterProps) {
                 </p>
               ))}
             </div>
+            {content.contact.email?.isVerifiedBusinessEmail && (
+              <div className="mt-4">
+                <a
+                  href={`mailto:${content.contact.email.address}`}
+                  dir="ltr"
+                  className="inline-block border-b border-canvas/30 pb-0.5 font-mono text-xs text-canvas transition-colors hover:border-canvas hover:text-[#D4D6D2]"
+                >
+                  {content.contact.email.address}
+                </a>
+              </div>
+            )}
           </div>
 
           {/* Center: 7-Chapter Navigation */}

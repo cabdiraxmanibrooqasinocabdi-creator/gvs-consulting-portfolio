@@ -467,8 +467,11 @@ export const gvsContent: GvsContent = {
       "Investment firms",
       "Businesses seeking operational improvements or expansion opportunities",
     ],
-    // REPLACE WITH VERIFIED CLIENT DATA before enabling click-to-copy email:
-    email: undefined,
+    email: {
+      address: "Grandvisionstrategy@gmail.com",
+      isVerifiedBusinessEmail: true,
+      label: "Direct Email",
+    },
     calendarUrl: undefined,
     socialLinks: [],
     form: {
