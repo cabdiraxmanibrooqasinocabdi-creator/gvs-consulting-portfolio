@@ -55,7 +55,7 @@ function GvsHomeContent({
       <main
         id="main-content"
         tabIndex={-1}
-        className="relative z-10 focus:outline-none"
+        className="relative focus:outline-none"
       >
         <HeroSection
           hero={content.hero}
