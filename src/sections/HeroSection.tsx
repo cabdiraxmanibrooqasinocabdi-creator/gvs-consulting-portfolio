@@ -10,22 +10,24 @@ import {
   useTransform,
 } from "framer-motion";
 import { MaskedSplitHeadline } from "@/components/MaskedSplitHeadline";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { useSmoothScroll } from "@/components/SmoothScrollProvider";
 import { TextRoll } from "@/components/TextRoll";
 import type { HeroContent } from "@/types/gvs";
 
 interface HeroSectionProps {
   hero: HeroContent;
+  hasDesktopVideo?: boolean;
   hasPortraitVideo?: boolean;
 }
 
 /**
- * Phone-first editorial hero with monumental serif masthead, 1px ledger bar,
- * asymmetric headline + summary columns, and scroll-linked cinema strip
- * (using portrait framing on narrow phones when available, widescreen on desktop).
+ * Chapter 01 — Overview: Industry-agnostic institutional hero with positioning bar,
+ * monumental typography, scroll-revealed narrative, and scroll-parallax architectural film.
  */
 export function HeroSection({
   hero,
+  hasDesktopVideo = false,
   hasPortraitVideo = false,
 }: HeroSectionProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -63,6 +65,10 @@ export function HeroSection({
     }
   };
 
+  const showVideo =
+    !prefersReducedMotion &&
+    ((isMobileViewport && hasPortraitVideo) || (!isMobileViewport && hasDesktopVideo));
+
   const activeVideoSrc =
     isMobileViewport && hasPortraitVideo
       ? "/videos/hero-portrait.mp4"
@@ -72,86 +78,98 @@ export function HeroSection({
     <section
       id="overview"
       aria-labelledby="hero-headline"
-      className="bg-canvas pt-[76px] pb-10 sm:pt-24 sm:pb-20 lg:pt-24 lg:pb-24"
+      className="bg-canvas pb-12 pt-[78px] sm:pb-20 sm:pt-24 lg:pb-24 lg:pt-24"
     >
       <div className="mx-auto max-w-editorial px-4 sm:px-10 lg:px-12 xl:px-14">
-        {/* Monumental Typographic Masthead */}
+        {/* Institutional Masthead */}
         <p
           dir="ltr"
           aria-hidden="true"
           style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
-          className="text-[clamp(2.9rem,10.2vw,8.9rem)] font-normal leading-[0.88] tracking-[-0.03em] text-forest select-none"
+          className="select-none text-[clamp(2.9rem,9.8vw,8.5rem)] font-normal leading-[0.88] tracking-[-0.03em] text-forest"
         >
           GVS Consulting
         </p>
 
-        {/* Crisp 1px Index Rule */}
-        <div className="mt-3 sm:mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-b border-hairline py-2 sm:py-3 font-mono text-[9.5px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-slate-sage">
+        {/* Positioning Ledger Rule */}
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-y border-hairline py-2.5 font-mono text-[9.5px] uppercase tracking-[0.16em] text-slate-sage sm:mt-5 sm:py-3 sm:text-[11px] sm:tracking-[0.18em]">
           <span className="font-semibold text-forest">{hero.eyebrow}</span>
-          <span className="hidden sm:inline">
-            {hero.pillars.map((p) => p.label).join(" · ")}
-          </span>
         </div>
 
-        {/* Asymmetric 12-Column Editorial Composition — compact mobile vertical cadence */}
-        <div className="mt-5 sm:mt-10 grid gap-5 sm:gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
-          <div className="lg:col-span-8">
+        {/* Asymmetric Headline + Advisory Positioning Grid */}
+        <div className="mt-8 grid gap-8 lg:mt-14 lg:grid-cols-12 lg:items-end lg:gap-12">
+          <div className="lg:col-span-7">
             <MaskedSplitHeadline
               as="h1"
               id="hero-headline"
               immediate
-              splitBy="words"
               lines={[hero.headlinePrimary, hero.headlineAccent]}
               accentWord={hero.headlineAccent}
-              accentClassName="text-forest italic"
-              className="font-display text-[clamp(1.95rem,4.3vw,3.95rem)] font-normal leading-[1.06] tracking-[-0.015em] text-ink"
+              accentClassName="text-ink italic"
+              className="font-display text-[clamp(2.25rem,4.6vw,4.35rem)] font-normal leading-[1.03] tracking-[-0.02em] text-ink"
             />
           </div>
 
-          <div className="lg:col-span-4">
-            <p className="text-sm sm:text-base leading-relaxed text-slate-sage">
-              {hero.subheadline}
-            </p>
+          <ScrollReveal delay={0.12} className="space-y-5 lg:col-span-5">
+            <div className="space-y-3.5 text-[15px] leading-relaxed text-slate-sage sm:text-[17px]">
+              {hero.paragraphs.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            </div>
 
-            <div className="mt-4 sm:mt-6 flex flex-wrap items-center gap-4 sm:gap-5">
+            <div className="flex flex-wrap items-center gap-4 pt-1">
               <a
                 href="#contact"
                 onClick={(e) => handleAnchor(e, "#contact")}
-                className="inline-flex min-h-[44px] sm:min-h-[46px] items-center gap-2.5 bg-forest px-5 sm:px-6 py-2.5 font-mono text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-canvas transition-colors hover:bg-emerald"
+                className="inline-flex min-h-[46px] items-center gap-2.5 bg-forest px-6 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-canvas transition-colors hover:bg-emerald"
               >
                 <TextRoll text={hero.primaryCtaLabel} />
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
 
               <a
-                href="#engagements"
-                onClick={(e) => handleAnchor(e, "#engagements")}
-                className="inline-flex min-h-[42px] items-center gap-2 border-b border-forest/35 pb-0.5 font-mono text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:border-forest hover:text-forest"
+                href="#solutions"
+                onClick={(e) => handleAnchor(e, "#solutions")}
+                className="inline-flex min-h-[46px] items-center gap-2 border border-hairline bg-pure px-5 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:border-forest hover:text-forest"
               >
-                <span>{hero.secondaryCtaLabel}</span>
-                <ArrowDown className="h-3.5 w-3.5 text-leaf" aria-hidden="true" />
+                <TextRoll text={hero.secondaryCtaLabel} />
+                <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
 
-        {/* Full-Width Sharp-Edged Cinema Strip — visible in first mobile viewport */}
+        {/* 4 Core Positioning Pillars Strip */}
+        <ScrollReveal
+          delay={0.18}
+          className="mt-10 grid grid-cols-2 border border-hairline bg-pure sm:grid-cols-4 sm:divide-x sm:divide-hairline"
+        >
+          {hero.pillars.map((pillar, idx) => (
+            <div
+              key={pillar.label}
+              className="border-b border-hairline p-4 odd:border-e sm:border-b-0 sm:odd:border-e-0 sm:p-5"
+            >
+              <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-leaf">
+                {String(idx + 1).padStart(2, "0")}
+              </span>
+              <p className="mt-1.5 font-display text-lg text-ink sm:text-xl">
+                {pillar.label}
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-slate-sage">
+                {pillar.detail}
+              </p>
+            </div>
+          ))}
+        </ScrollReveal>
+
+        {/* Scroll-Linked Architectural Atrium Frame */}
         <motion.div
           ref={cinemaRef}
           style={prefersReducedMotion ? undefined : { scale: frameScale }}
-          className="mt-6 sm:mt-12 overflow-hidden border border-hairline bg-mist will-change-transform"
+          className="mt-8 overflow-hidden border border-hairline bg-mist will-change-transform sm:mt-12"
         >
-          <div className="relative aspect-[4/3] sm:aspect-[21/9] w-full overflow-hidden">
-            {prefersReducedMotion ? (
-              <Image
-                src="/images/hero-atrium.jpg"
-                alt="Sunlit Scandinavian travertine boutique hotel arrival with deep forest-green mullions and electric executive shuttle"
-                width={1280}
-                height={720}
-                priority
-                className="h-full w-full object-cover"
-              />
-            ) : (
+          <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[21/9]">
+            {showVideo ? (
               <motion.div
                 style={{ y: innerY }}
                 className="h-[108%] w-full -translate-y-[4%] will-change-transform"
@@ -164,11 +182,25 @@ export function HeroSection({
                   playsInline
                   preload="metadata"
                   poster="/images/hero-atrium.jpg"
-                  aria-label="Morning Nordic sunlight across a travertine boutique hotel entrance and deep forest-green electric shuttle"
+                  aria-label="Sunlit corporate advisory headquarters atrium in travertine limestone and blackened steel"
                   className="h-full w-full object-cover"
                 >
                   <source src={activeVideoSrc} type="video/mp4" />
                 </video>
+              </motion.div>
+            ) : (
+              <motion.div
+                style={prefersReducedMotion ? undefined : { y: innerY }}
+                className="h-[108%] w-full -translate-y-[4%] will-change-transform"
+              >
+                <Image
+                  src="/images/hero-atrium.jpg"
+                  alt="Sunlit corporate advisory headquarters atrium in travertine limestone and blackened steel"
+                  width={1280}
+                  height={720}
+                  priority
+                  className="h-full w-full object-cover"
+                />
               </motion.div>
             )}
           </div>

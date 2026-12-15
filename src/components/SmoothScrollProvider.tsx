@@ -10,8 +10,6 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { useReducedMotion } from "framer-motion";
 
@@ -73,8 +71,6 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    gsap.registerPlugin(ScrollTrigger);
-
     if (prefersReducedMotion) {
       document.documentElement.classList.remove("lenis", "lenis-smooth");
       lenisRef.current = null;
@@ -90,23 +86,13 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       smoothWheel: true,
       wheelMultiplier: 0.95,
       touchMultiplier: 1.4,
-      autoRaf: false,
+      autoRaf: true,
     });
 
     lenisRef.current = lenis;
     setLenisInstance(lenis);
 
-    lenis.on("scroll", ScrollTrigger.update);
-
-    const handleGsapTick = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-
-    gsap.ticker.add(handleGsapTick);
-    gsap.ticker.lagSmoothing(0);
-
     return () => {
-      gsap.ticker.remove(handleGsapTick);
       lenis.destroy();
       lenisRef.current = null;
       setLenisInstance(null);

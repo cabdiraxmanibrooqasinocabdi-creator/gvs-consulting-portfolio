@@ -15,56 +15,51 @@ export const SUPPORTED_LOCALES: readonly LocaleConfig[] = [
 ];
 
 export const EN_UI: GvsUiStrings = {
-  navCta: "Get in Touch",
+  navCta: "Inquire",
   openMenuLabel: "Open navigation menu",
   closeMenuLabel: "Close navigation menu",
   languageLabel: "Language",
   drawer: {
     closeButton: "Close",
-    viewCaseStudy: "Explore Scope",
-    theBottleneck: "The Challenge",
-    approach: "How We Address It",
-    deliverables: "Typical Deliverables",
-    outcome: "Practical Outcome",
-    metricsLabel: "Key Outcomes",
-    previousCase: "Previous",
-    nextCase: "Next Focus",
-    discussSimilar: "Discuss This Focus",
+    exploreScope: "Analytical Scope & Challenges",
+    challengesHeading: "Types of Challenges Addressed",
+    methodologyHeading: "Analytical & Operational Approach",
+    deliverablesHeading: "Structured Project Deliverables",
+    previousItem: "Previous",
+    nextItem: "Next Practice",
+    discussFocus: "Discuss This Advisory Area",
   },
-  principal: {
-    leadershipBadge: "Partner & Lead Consultant",
-    resumeHeading: "Practice & Capability Resumé",
-    disciplinesHeading: "Core Practice Areas",
-    approachHeading: "Combined Strengths",
-    inquireWithPrincipal: "Connect with Zakaria Osman",
+  leadership: {
+    cardEyebrow: "GVS LEADERSHIP",
+    inquireLabel: "Connect with Leadership",
   },
   formFeedback: {
     validationHeader: "Please review the highlighted fields:",
     requiredError: "Please complete all required fields.",
     nameError: "Please enter your name (at least 2 characters).",
     emailError: "Please enter a valid email address.",
-    orgError: "Please enter your company name or 'Private Client'.",
-    bottleneckError: "Please select how we can help.",
-    messageError: "Please write a short overview (at least 20 characters).",
+    orgError: "Please enter your organization or 'Private Client'.",
+    bottleneckError: "Please select an inquiry area.",
+    messageError: "Please write a brief outline (at least 20 characters).",
     privacyError: "Please acknowledge the Privacy Notice before submitting.",
     notConfiguredTitle: "Direct Mail Delivery Not Yet Active",
     notConfiguredBody:
       "Your inquiry was validated successfully, but live email forwarding awaits server SMTP configuration by the practice owner.",
     successTitle: "Inquiry Received",
     successBody:
-      "Thank you for reaching out. Zakaria Osman will review your note and reply shortly.",
+      "Thank you for reaching out. Your inquiry has been received by GVS Consulting leadership.",
     duplicateTitle: "Already Submitted",
     duplicateBody:
-      "Your message has already been received. Please give us a moment before sending another copy.",
+      "Your message has already been received. Please allow a moment before submitting again.",
     errorTitle: "Submission Error",
     errorFallback:
-      "We could not complete your request right now. Please try again in a moment.",
-    sendAnother: "Send another message",
+      "We could not complete your request right now. Please try again shortly.",
+    sendAnother: "Send another inquiry",
     retry: "Try again",
     privacyLinkText: "Privacy Notice",
   },
   footer: {
-    navigationTitle: "Explore",
+    navigationTitle: "Navigation",
     languagesTitle: "Languages",
     backToTop: "Back to top",
     rightsReserved: "All rights reserved.",
@@ -74,32 +69,32 @@ export const EN_UI: GvsUiStrings = {
     eyebrow: "PRIVACY NOTICE",
     title: "Privacy & Inquiry Handling",
     subtitle:
-      "How GVS Consulting handles messages submitted through our website contact form.",
+      "How GVS Consulting handles messages submitted through our website inquiry desk.",
     sections: [
       {
         heading: "1. What We Collect",
         paragraphs: [
-          "When you submit an inquiry, we collect only the details you type into the form: your name, email address, company or project reference, focus area, and project overview.",
-          "This website does not deploy invasive advertising trackers or third-party behavioral profiles.",
+          "When you submit an inquiry, we collect only the details you enter into the form: your name, email address, organization or client designation, inquiry area, and brief context.",
+          "This website does not deploy invasive advertising trackers or behavioral profiling.",
         ],
       },
       {
-        heading: "2. Why We Use This Information",
+        heading: "2. Purpose of Collection",
         paragraphs: [
-          "Your inquiry details are used strictly to read your message, prepare a relevant response, and explore whether GVS Consulting is the right fit for your project.",
+          "Your inquiry details are used strictly to evaluate your message, assess alignment with GVS Consulting's advisory scope, and respond directly.",
         ],
       },
       {
-        heading: "3. Protection & Security",
+        heading: "3. Protection & Discretion",
         paragraphs: [
-          "Form inputs are validated and sanitized on the server, rate-limited against automated abuse, and protected during transport over HTTPS.",
-          "Please avoid sending confidential passwords, payment details, or private identity numbers through initial contact forms.",
+          "Form inputs are validated and sanitized server-side, protected by rate limiting, and transmitted over HTTPS.",
+          "Please avoid sharing sensitive financial credentials, passwords, or private identity documents via initial contact forms.",
         ],
       },
       {
         heading: "4. Your Choices",
         paragraphs: [
-          "You can switch display languages locally in your browser at any time and request correction or deletion of an inquiry you previously sent.",
+          "You may change language settings locally in your browser at any time or request deletion of an inquiry you previously submitted.",
         ],
       },
     ],
@@ -108,52 +103,40 @@ export const EN_UI: GvsUiStrings = {
 
 export const BOTTLENECK_LABELS: Record<Locale, Record<BottleneckOption, string>> = {
   en: {
-    "Hotel & hospitality operations": "Hotel & hospitality operations",
-    "Transport & logistics workflows": "Transport & logistics workflows",
-    "Software, systems, websites or apps": "Software, systems, websites or apps",
-    "Demand exceeds current capacity": "Demand exceeds current capacity",
-    "Products or services need restructuring": "Products or services need restructuring",
-    "Operational bottlenecks": "Operational bottlenecks",
-    "Marketing workflow improvements": "Marketing workflow improvements",
-    "Strategic business direction": "Strategic business direction",
-    "Private individual advisory": "Private individual advisory",
-    Other: "Other",
+    "Business & expansion strategy": "Business & expansion strategy",
+    "Systems & operational development": "Systems & operational development",
+    "Business problem solving & efficiency": "Business problem solving & efficiency",
+    "Private client or portfolio advisory": "Private client or portfolio advisory",
+    "Market analysis & new opportunities": "Market analysis & new opportunities",
+    "Workflow & digital transformation": "Workflow & digital transformation",
+    "General advisory inquiry": "General advisory inquiry",
   },
   sv: {
-    "Hotel & hospitality operations": "Hotell- & besöksnäring",
-    "Transport & logistics workflows": "Transport- & logistikflöden",
-    "Software, systems, websites or apps": "Mjukvara, system, webbplatser eller appar",
-    "Demand exceeds current capacity": "Efterfrågan överstiger kapaciteten",
-    "Products or services need restructuring": "Tjänster eller erbjudanden behöver ses över",
-    "Operational bottlenecks": "Operativa flaskhalsar",
-    "Marketing workflow improvements": "Modernisering av marknadsflöden",
-    "Strategic business direction": "Strategisk affärsrådgivning",
-    "Private individual advisory": "Privat rådgivning",
-    Other: "Annat",
+    "Business & expansion strategy": "Affärs- & expansionsstrategi",
+    "Systems & operational development": "System- & verksamhetsutveckling",
+    "Business problem solving & efficiency": "Problemlösning & effektivisering",
+    "Private client or portfolio advisory": "Privata klienter & portföljrådgivning",
+    "Market analysis & new opportunities": "Marknadsanalys & nya affärsmöjligheter",
+    "Workflow & digital transformation": "Arbetsflöden & digital transformation",
+    "General advisory inquiry": "Allmän rådgivningsförfrågan",
   },
   nl: {
-    "Hotel & hospitality operations": "Hotel- & hospitality-operatie",
-    "Transport & logistics workflows": "Transport- & logistieke processen",
-    "Software, systems, websites or apps": "Software, systemen, websites of apps",
-    "Demand exceeds current capacity": "Vraag overstijgt huidige capaciteit",
-    "Products or services need restructuring": "Herstructurering van diensten of aanbod",
-    "Operational bottlenecks": "Operationele knelpunten",
-    "Marketing workflow improvements": "Verbetering van marketingworkflows",
-    "Strategic business direction": "Strategische koers & groei",
-    "Private individual advisory": "Persoonlijk zakelijk advies",
-    Other: "Anders",
+    "Business & expansion strategy": "Bedrijfs- & expansiestrategie",
+    "Systems & operational development": "Systemen & operationele ontwikkeling",
+    "Business problem solving & efficiency": "Zakelijke probleemoplossing & efficiëntie",
+    "Private client or portfolio advisory": "Privékliënten & portefeuille-advies",
+    "Market analysis & new opportunities": "Marktanalyse & nieuwe kansen",
+    "Workflow & digital transformation": "Workflows & digitale transformatie",
+    "General advisory inquiry": "Algemene adviesaanvraag",
   },
   ar: {
-    "Hotel & hospitality operations": "إدارة وتشغيل الفنادق والضيافة",
-    "Transport & logistics workflows": "عمليات النقل والخدمات اللوجستية",
-    "Software, systems, websites or apps": "تطوير البرمجيات والأنظمة والمواقع والتطبيقات",
-    "Demand exceeds current capacity": "الطلب يفوق القدرة التشغيلية الحالية",
-    "Products or services need restructuring": "إعادة هيكلة الخدمات أو العروض",
-    "Operational bottlenecks": "عوائق واختناقات تشغيلية",
-    "Marketing workflow improvements": "تطوير مسارات التسويق والعمل الرقمي",
-    "Strategic business direction": "التوجيه الاستراتيجي للأعمال",
-    "Private individual advisory": "استشارات خاصة للأفراد والقيادة",
-    Other: "أخرى",
+    "Business & expansion strategy": "استراتيجية الأعمال والتوسع",
+    "Systems & operational development": "تطوير الأنظمة والعمليات التشغيلية",
+    "Business problem solving & efficiency": "حل مشكلات الأعمال ورفع الكفاءة",
+    "Private client or portfolio advisory": "استشارات العملاء الخاصين والمحافظ",
+    "Market analysis & new opportunities": "تحليل السوق واستكشاف الفرص",
+    "Workflow & digital transformation": "تحسين سير العمل والتحول الرقمي",
+    "General advisory inquiry": "استفسار استشاري عام",
   },
 };
 
@@ -161,335 +144,393 @@ const SV_CONTENT: GvsContent = {
   ...gvsContent,
   brand: {
     ...gvsContent.brand,
-    tagline: "Hotellrådgivning · Transportaffärer · Mjukvarusystem",
-    hudDescriptor: "RÅDGIVNING · OPERATIONELL STRUKTUR · DIGITALA SYSTEM",
+    tagline:
+      "Affärsrådgivning · Strategisk tillväxt · Verksamhetsutveckling · Problemlösning",
+    hudDescriptor: "AFFÄRSRÅDGIVNING · STRATEGI · DRIFT",
   },
   chapters: [
-    { id: "overview", number: "01", label: "Översikt", navLabel: "Översikt", includeInTopNav: false },
-    { id: "engagements", number: "02", label: "Lösningar", navLabel: "Lösningar", includeInTopNav: true },
-    { id: "philosophy", number: "03", label: "Synsätt", navLabel: "Synsätt", includeInTopNav: true },
-    { id: "advisory", number: "04", label: "Tjänster", navLabel: "Tjänster", includeInTopNav: true },
-    { id: "principal", number: "05", label: "Verksamhet", navLabel: "Verksamhet", includeInTopNav: true },
-    { id: "contact", number: "06", label: "Kontakt", navLabel: "Kontakt", includeInTopNav: true },
+    { id: "overview", number: "01", label: "Översikt", navLabel: "Översikt", includeInTopNav: true },
+    { id: "about", number: "02", label: "Om GVS", navLabel: "Om GVS", includeInTopNav: true },
+    { id: "solutions", number: "03", label: "Lösningar", navLabel: "Lösningar", includeInTopNav: true },
+    { id: "approach", number: "04", label: "Vårt arbetssätt", navLabel: "Arbetssätt", includeInTopNav: true },
+    { id: "industries", number: "05", label: "Branschtillämpning", navLabel: "Branscher", includeInTopNav: true },
+    { id: "leadership", number: "06", label: "Ledarskap", navLabel: "Ledarskap", includeInTopNav: true },
+    { id: "contact", number: "07", label: "Kontakt", navLabel: "Kontakt", includeInTopNav: true },
   ],
   hero: {
-    eyebrow: "RÅDGIVNING, DRIFT & SKRÄDDARSYDD MJUKVARA",
-    headlinePrimary: "Drift organiserad med omsorg.",
-    headlineAccent: "System, webbplatser och appar byggda internt.",
-    subheadline:
-      "GVS Consulting samarbetar med hotellägare, transportbolag och växande företag för att reda ut vardagliga flöden och bygga de digitala verktyg som bär dem.",
-    primaryCtaLabel: "Inled ett samtal",
-    secondaryCtaLabel: "Verksamhetsområden",
-    focusOptions: [
-      {
-        id: "hotel",
-        label: "Hotell & Besöksnäring",
-        detail:
-          "Gästflöden, bokningsrutiner, teamkapacitet och servicestandarder som fungerar smidigt även under högsäsong.",
-      },
-      {
-        id: "transport",
-        label: "Transport & Logistik",
-        detail:
-          "Tydligare trafikledning, ruttplanering, affärsvillkor och förutsägbara leveranser varje dag.",
-      },
-      {
-        id: "software",
-        label: "System, Webbplatser & Appar",
-        detail:
-          "Skräddarsydda interna plattformar, moderna webbplatser och webb- eller mobilappar byggda efter er verkliga drift.",
-      },
+    eyebrow:
+      "AFFÄRSRÅDGIVNING · STRATEGISK TILLVÄXT · VERKSAMHETSUTVECKLING · PROBLEMLÖSNING",
+    headlinePrimary: "Strategiskt tänkande. Praktiska lösningar.",
+    headlineAccent: "Hållbar tillväxt.",
+    paragraphs: [
+      "GVS Consulting samarbetar med företag, grundare och beslutsfattare för att identifiera utmaningar, upptäcka nya möjligheter och utveckla praktiska lösningar som för verksamheter framåt.",
+      "Vi kombinerar strategisk affärsrådgivning, verksamhetsutveckling och systemtänkande för att hjälpa organisationer att stärka sin prestation och ta tillvara nya affärsmöjligheter.",
     ],
+    primaryCtaLabel: "Låt oss identifiera er nästa möjlighet",
+    secondaryCtaLabel: "Utforska kärntjänster",
     pillars: [
-      { label: "Hotellrådgivning", detail: "Strukturerad gästupplevelse & drift" },
-      { label: "Transportverksamhet", detail: "Tydlig logistik & planering" },
-      { label: "Mjukvaruutveckling", detail: "Egna system, webb & appar" },
+      { label: "Affärsrådgivning", detail: "Oberoende råd för ledning och ägare" },
+      { label: "Strategisk tillväxt", detail: "Kommersiell riktning och expansion" },
+      { label: "Verksamhetsutveckling", detail: "Processförbättring och integrerade system" },
+      { label: "Problemlösning", detail: "Strukturerad analys av affärsutmaningar" },
     ],
   },
-  engagementsSection: {
-    title: "Utvalda verksamhetsområden",
+  aboutSection: {
+    eyebrow: "Om GVS Consulting",
+    title: "Utformad för tydlig analys och praktiskt genomförande.",
+    paragraphs: [
+      "GVS Consulting är ett oberoende rådgivningsföretag med fokus på strategisk utveckling, operativ förbättring och praktisk problemlösning.",
+      "Vårt mål är att hjälpa företag att se nya möjligheter, hantera komplexa utmaningar och bygga starkare grunder för framtida tillväxt.",
+      "Vi är övertygade om att effektiv rådgivning kräver mer än att bara peka ut problem. Det kräver att man förstår verksamheten på djupet, tar fram rätt strategi och omsätter planen i praktisk handling.",
+    ],
+    mandateHeading: "Vad som definierar GVS Consulting",
+    mandateItems: [
+      "Förstå verksamheter",
+      "Identifiera problem",
+      "Upptäcka möjligheter",
+      "Utveckla strategier",
+      "Förbättra verksamhet och drift",
+      "Stödja genomförande",
+      "Skapa vägar för hållbar tillväxt",
+    ],
+    unifyingMessage:
+      "GVS Consulting identifierar affärsutmaningar, synliggör möjligheter och utvecklar praktiska strategier och lösningar som hjälper organisationer framåt.",
+    boardroomImage: {
+      ...gvsContent.aboutSection.boardroomImage,
+      alt: "Minimalistiskt styrelserum i kalksten, ljus ek och svarta fåtöljer med utsikt över stadssiluett",
+    },
+  },
+  solutionsSection: {
+    eyebrow: "Våra kärntjänster",
+    title: "Fyra discipliner strukturerade kring affärsnytta.",
     intro:
-      "Från reception och trafikledning till egna webbplattformar och mobilappar — vi fokuserar på lösningar som ert team använder varje dag.",
-    illustrativeDisclosure:
-      "Exempel på verksamhetsområden som visar hur GVS Consulting förenar affärsrådgivning med skräddarsydd systemutveckling.",
-    items: [
+      "Vår rådgivning är indelad i fyra huvudområden utformade för företag, grundare, ledningsgrupper, privatkunder och investeringsrelaterade organisationer.",
+    transparencyNote:
+      "Av respekt för transparens presenterar vi här vår analytiska metodik och de typer av utmaningar vi adresserar — utan fiktiva kundcase eller överdrivna siffror.",
+    categories: [
       {
-        ...gvsContent.engagementsSection.items[0]!,
-        shortLabel: "Hotellrådgivning",
-        sector: "Hotell & Besöksnäring",
-        category: "Hotelldrift & Gästflöden",
-        engagementType: "Projektbaserad rådgivning",
-        confidentialityStatus: "FOKUSOMRÅDE",
-        headline: "Hotelldrift organiserad för smidiga gästflöden och trygg leverans.",
+        ...gvsContent.solutionsSection.categories[0]!,
+        title: "Affärs- & expansionsstrategi",
         summary:
-          "Vi hjälper hotell och gästverksamheter att samordna reception, städning och bokningar så att kvaliteten håller vid full beläggning.",
-        bottleneck:
-          "Hög efterfrågan skapar lätt glapp mellan bokningskanaler, skiftbyten och leverantörer — vilket stjäl ledningens fokus.",
-        traditionalModernApproach:
-          "Vi förenar beprövad servicekultur och tydliga roller med samordnade bokningsflöden och lättanvända digitala översikter.",
-        deliverables: [
-          "Flödeskarta för reception, drift och gästservice",
-          "Säsongsanpassad bemannings- och kapacitetsmodell",
-          "Digitala boknings- och gästkommunikationsflöden",
-          "Tydliga rutiner för hotelledningen",
+          "Oberoende strategisk rådgivning för kommersiell utveckling, marknadsexpansion och långsiktigt bärkraftiga intäktsmodeller.",
+        capabilities: [
+          "Affärsutveckling.",
+          "Marknadsexpansionsstrategier.",
+          "Marknads- och konkurrentanalys.",
+          "Identifiera nya intäktsmöjligheter.",
+          "Strategisk tillväxtplanering.",
+          "Identifiera nya affärsmodeller och möjligheter.",
         ],
-        outcome: "En lugnare och bättre koordinerad verksamhet med nöjdare gäster och personal.",
+        challengesAddressed:
+          "Företag inför viktiga vägval möter ofta avstannad tillväxt, otydlig marknadspositionering eller oprövade expansionsbeslut.",
+        analyticalMethod:
+          "Vi analyserar marknadsdynamik, intäktsstruktur och konkurrensfördelar utifrån både kund- och ledningsperspektiv före expansion.",
+        typicalDeliverables: [
+          "Marknads- & konkurrentgenomgång",
+          "Analys av intäktsmodell & affärsmöjligheter",
+          "Prioriterad expansionsplan",
+          "Tillväxtmilstolpar & resursplanering",
+        ],
       },
       {
-        ...gvsContent.engagementsSection.items[1]!,
-        shortLabel: "Transportaffärer",
-        sector: "Transport & Logistik",
-        category: "Trafikledning & Affärsstruktur",
-        engagementType: "Operativ rådgivning",
-        confidentialityStatus: "FOKUSOMRÅDE",
-        headline: "Pålitlig planeringsrytm och tydligare marginaler för transportföretag.",
+        ...gvsContent.solutionsSection.categories[1]!,
+        title: "System- & verksamhetsutveckling",
         summary:
-          "Struktur för ordermottagning, ruttplanering och kommunikation mellan kontor och förare så att fler uppdrag kan tas emot tryggt.",
-        bottleneck:
-          "När planering bygger på utspridda meddelanden och manuella listor leder ökad efterfrågan snabbt till stress och tomkörning.",
-        traditionalModernApproach:
-          "Vi skärper prissättning och planeringslogik först och stöttar sedan flödet med tydliga operativa verktyg.",
-        deliverables: [
-          "Struktur för orderflöde, trafikledning och schema",
-          "Tydliga prislistor och servicenivåer",
-          "Samordnad rapportering mellan förare och kontor",
-          "Standardiserad kunduppföljning",
+          "Strukturell förbättring av interna processer, styrning, digitala arbetsflöden och stödjande systemarkitektur.",
+        capabilities: [
+          "Förbättring av affärsprocesser.",
+          "Verksamhetsutveckling.",
+          "Digital transformation.",
+          "Optimering av arbetsflöden.",
+          "Systemutveckling.",
+          "Teknikintegration.",
         ],
-        outcome: "Förutsägbar daglig planering, färre avbrott och bättre överblick för ägarna.",
+        challengesAddressed:
+          "Växande bolag växer ofta ur informella arbetssätt och spridda verktyg, vilket skapar operativ friktion och sämre överblick.",
+        analyticalMethod:
+          "Vi förenklar först processer, ansvar och överlämningar och integrerar därefter system som bär upp det faktiska arbetet.",
+        typicalDeliverables: [
+          "Processkarta & flödesarkitektur",
+          "Struktur för ansvarsfördelning och drift",
+          "Teknisk specifikation & integrationsplan",
+          "Stöd vid införande i organisationen",
+        ],
       },
       {
-        ...gvsContent.engagementsSection.items[2]!,
-        shortLabel: "System, Webb & Appar",
-        sector: "Mjukvaruutveckling",
-        category: "Egna System, Webbplatser & Appar",
-        engagementType: "Arkitektur & Utveckling",
-        confidentialityStatus: "FOKUSOMRÅDE",
-        headline: "Skräddarsydda system, moderna webbplatser och appar byggda för er drift.",
+        ...gvsContent.solutionsSection.categories[2]!,
+        title: "Affärsproblemlösning",
         summary:
-          "Helhetsutveckling när färdiga mallar inte räcker till — från förtroendeingivande webbplatser till interna portaler och mobilappar.",
-        bottleneck:
-          "Standardprogram tvingar ofta företag att anpassa bra arbetssätt, vilket leder till dubbelarbete mellan hemsida och drift.",
-        traditionalModernApproach:
-          "Vi utformar mjukvaran efter era faktiska affärsregler med snabb design, stabil kod och smidiga integrationer.",
-        deliverables: [
-          "Skräddarsydda affärssystem och administrationsportaler",
-          "Snabba, mobilanpassade webbplatser på flera språk",
-          "Webb- och mobilapplikationer anpassade för användarna",
-          "API-kopplingar mot bokning, CRM och notiser",
+          "Riktad analys för att lokalisera strukturella svagheter, lösa kommersiella flaskhalsar, minska onödiga kostnader och höja genomförandekraften.",
+        capabilities: [
+          "Identifiera affärsutmaningar.",
+          "Analysera operativa svagheter.",
+          "Hitta lösningar på kommersiella problem.",
+          "Öka effektiviteten.",
+          "Identifiera onödiga kostnader och ineffektivitet.",
+          "Utveckla praktiska genomförandeplaner.",
         ],
-        outcome: "Sammanhållna digitala verktyg som sparar tid varje vecka.",
+        challengesAddressed:
+          "Pressade marginaler och återkommande samordningsproblem har ofta sin rot i strukturella hinder som döljs i vardagen.",
+        analyticalMethod:
+          "Med dubbla perspektiv spårar vi var friktion uppstår mellan kundupplevelse och intern styrning och tar fram en tydlig åtgärdsplan.",
+        typicalDeliverables: [
+          "Rotorsaksanalys av kommersiella & operativa hinder",
+          "Kostnads- och effektivitetsgenomgång",
+          "Prioriterade lösningsalternativ",
+          "Tidsatt genomförandeplan med ansvar",
+        ],
       },
       {
-        ...gvsContent.engagementsSection.items[3]!,
-        shortLabel: "Tillväxtrådgivning",
-        sector: "Affärs- & Driftutveckling",
-        category: "Erbjudandestruktur & Genomförande",
-        engagementType: "Milstolpsrådgivning",
-        confidentialityStatus: "FOKUSOMRÅDE",
-        headline: "Tydlig kommersiell riktning när efterfrågan växer snabbare än strukturen.",
+        ...gvsContent.solutionsSection.categories[3]!,
+        title: "Rådgivning för privatkunder & investeringsrelaterade verksamheter",
         summary:
-          "Partnerstöd för att paketera kärntjänster, förenkla kundresor och knyta samman strategi med praktiskt genomförande.",
-        bottleneck:
-          "Specialavtal och informella arbetssätt gör det svårt att delegera, prissätta konsekvent eller skala upp försäljningen.",
-        traditionalModernApproach:
-          "Direkt affärsmässigt tänkande kombinerat med moderna digitala intags- och kommunikationsflöden.",
-        deliverables: [
-          "Struktur för tjänsteutbud och paketering",
-          "Tydligt flöde från första förfrågan till start",
-          "Prioriterad 90-dagars färdplan för team och teknik",
-          "Direkt beslutsstöd genom viktiga vägval",
+          "Diskret strategisk och operativ rådgivning för privatkunder, ägargrupper, family offices och investeringsorganisationer.",
+        capabilities: [
+          "Affärsrelaterad problemlösning för privatkunder.",
+          "Identifiera möjligheter inom verksamheter.",
+          "Stödja utveckling av portföljbolag.",
+          "Strategisk affärsförbättring.",
+          "Verksamhetsutveckling.",
+          "Identifiera möjligheter till affärsexpansion.",
         ],
-        outcome: "En konkret handlingsplan som ägare och team kan driva vidare direkt.",
+        challengesAddressed:
+          "Privata ägare och investeringsorganisationer behöver ofta en oberoende operativ partner som stärker bolagets utveckling och struktur.",
+        analyticalMethod:
+          "Vi arbetar förtroligt nära ägare och ledning för att synliggöra utvecklingspotential och operativa förbättringar i berörda verksamheter.",
+        typicalDeliverables: [
+          "Operativ & kommersiell möjlighetsbedömning",
+          "Prioriterad utvecklingsplan för portföljbolag",
+          "Utvärdering av expansionsvägar",
+          "Uppföljning av definierade milstolpar",
+        ],
+        regulatoryNote:
+          "Upplysning: GVS Consulting erbjuder enbart affärs-, drifts- och strategisk rådgivning. Vi är inte en reglerad finansiell rådgivare och förvaltar inte kapital.",
       },
     ],
   },
-  philosophySection: {
-    title: "Vårt arbetssätt",
-    statements: [
-      { id: "fundamentals", lead: "Marknader skiftar snabbt.", emphasis: "Tydlig struktur består." },
-      { id: "scale", lead: "Hög efterfrågan ska inte bromsa er —", emphasis: "rätt system gör att den skalar." },
-      { id: "software", lead: "Rådgivning visar vägen.", emphasis: "Egna system, webb och appar bär den framåt." },
-      { id: "purpose", lead: "Inga eviga avtal.", emphasis: "Vi arbetar tills vägen framåt är tydlig." },
-    ],
-    marqueeItems: [
-      "HOTELLRÅDGIVNING",
-      "TRANSPORT & LOGISTIK",
-      "SKRÄDDARSYDDA SYSTEM",
-      "WEBBPLATSER & APPAR",
-      "PRAKTISKT GENOMFÖRANDE",
-    ],
-  },
-  advisorySection: {
-    title: "Vad vi levererar",
+  approachSection: {
+    eyebrow: "Vårt arbetssätt",
+    title: "Fem strukturerade steg från analys till mätbar utveckling.",
     intro:
-      "Tydligt, milstolpsbaserat stöd som förenar affärsrådgivning och skräddarsydd mjukvaruutveckling.",
-    services: [
+      "Varje uppdrag följer en disciplinerad arbetsordning byggd för klarhet, samsyn och praktiskt genomförande.",
+    stages: [
       {
         number: "01",
-        title: "Hotell- & Besöksnäringsrådgivning",
+        name: "FÖRSTÅ",
         description:
-          "Praktisk vägledning för gästflöden, bokningsrutiner och samordning så att hotellverksamheten flyter tryggt även under hög beläggning.",
-        triggers: "Passar när hög efterfrågan skapar friktion i drift eller gästkontakt.",
-        focusAreas: ["Gäst- och driftsflöden", "Bokning & reception", "Kapacitetsplanering"],
+          "Förstå verksamheten, dess mål, aktuella utmaningar och marknadsposition.",
       },
       {
         number: "02",
-        title: "Transport- & Logistikverksamhet",
+        name: "ANALYSERA",
         description:
-          "Struktur för transportbolag kring trafikledning, schemaläggning, kundmottagning och tydligare affärsmodeller.",
-        triggers: "Passar när uppdragen ökar men planering och offertarbete tar för mycket tid.",
-        focusAreas: ["Trafikledning & rutter", "Order- & bokningsflöden", "Operativ överblick"],
+          "Identifiera operativa svagheter, kommersiella möjligheter och förbättringsområden.",
       },
       {
         number: "03",
-        title: "Mjukvaruutveckling — System, Webbplatser & Appar",
+        name: "STRATEGI",
         description:
-          "Egenutvecklade digitala lösningar: affärssystem, moderna webbplatser, bokningsplattformar samt webb- och mobilappar.",
-        triggers: "Passar när standardverktyg inte räcker till för ert sätt att arbeta.",
-        focusAreas: ["Affärssystem & portaler", "Flerspråkiga webbplatser", "Webb- & mobilappar"],
+          "Utveckla strukturerade strategier med tydliga prioriteringar, mål och mätbara milstolpar.",
       },
       {
         number: "04",
-        title: "Erbjudande & Tillväxtrådgivning",
+        name: "GENOMFÖRA",
         description:
-          "Direkt samarbete med Partner & Lead Consultant Zakaria Osman för att paketera tjänster, ta bort flaskhalsar och driva projekt i mål.",
-        triggers: "Passar när ägare önskar en tydlig, lösningsorienterad partner.",
-        focusAreas: ["Tjänste- & prisstruktur", "Genomförandeplaner", "Partnerstöd"],
+          "Stödja införandet av beslutade strategier och praktiska lösningar.",
+      },
+      {
+        number: "05",
+        name: "UTVÄRDERA & UTVECKLA",
+        description:
+          "Mäta framsteg, utvärdera resultat och identifiera ytterligare utvecklingsmöjligheter.",
       },
     ],
-    processHeading: "Tre tydliga steg",
-    processIntro: "Nära samarbete med klara milstolpar från första samtal till färdig leverans.",
-    processSteps: [
+    philosophyEyebrow: "Två perspektiv",
+    philosophyLead:
+      "Vi tror att varje verksamhet bör utvärderas ur två perspektiv: kundperspektivet och ledningsperspektivet.",
+    philosophyFollow:
+      "Att förstå båda gör att vi kan se var problemen uppstår, var möjligheterna finns och vad som kan förbättras.",
+    commercialModel: {
+      eyebrow: "Kommersiell modell",
+      title: "Projektbaserad & värdeorienterad rådgivning",
+      description:
+        "Våra uppdrag struktureras utifrån arbetsomfattning, komplexitet och förväntat affärsvärde. Varje projekt inleds med tydligt definierade mål, milstolpar och leveranser. Den kommersiella modellen fastställs innan uppdraget startar.",
+      pillarsLabel: "Varje projekt byggs kring",
+      pillars: [
+        "Arbetsomfattning",
+        "Affärsmål",
+        "Förväntat värde",
+        "Projektmilstolpar",
+        "Leveranser",
+        "Genomförandeplaner",
+      ],
+    },
+  },
+  industriesSection: {
+    eyebrow: "Branschtillämpning",
+    title: "Branschoberoende metodik tillämpad i olika sektorer.",
+    intro:
+      "GVS Consulting definieras av affärsanalys, verksamhetsutveckling och problemlösning — inte av en enskild bransch. Nedan följer exempel på branscher där vår metodik kan tillämpas.",
+    disclaimer:
+      "Följande sektorer är exempel på potentiella tillämpningsområden — inte en branschspecialisering eller påstående om genomförda kunduppdrag.",
+    items: [
       {
-        stepNumber: "01",
-        title: "Lyssna & Kartlägga",
-        description: "Ett rakt samtal om var vardagens drift, kundflöden eller system bromsar er idag.",
+        ...gvsContent.industriesSection.items[0]!,
+        name: "Kommersiella verksamheter",
+        summary:
+          "Stärkt intäktsmodell, samordning mellan försäljning och leverans samt högre operativ effektivitet för växande och etablerade bolag.",
+        illustrativeChallenges:
+          "Fragmenterade säljflöden, stigande kostnader eller flaskhalsar när kundintresset ökar.",
+        methodologyApplication: [
+          "Genomgång av affärserbjudande & prismodell",
+          "Kostnads- och processanalys",
+          "Praktisk plan för marknadsexpansion",
+        ],
       },
       {
-        stepNumber: "02",
-        title: "Strukturera & Bygga",
-        description: "Vi utformar den operativa lösningen och bygger de system, webbplatser eller appar som krävs.",
+        ...gvsContent.industriesSection.items[1]!,
+        name: "Teknik- & digitala bolag",
+        summary:
+          "Samordning av produktstrategi, intern styrning och skalbar kommersiell struktur när teknikbolag växer.",
+        illustrativeChallenges:
+          "Ostrukturerade interna flöden och friktion mellan teknikteam, marknad och kundleverans.",
+        methodologyApplication: [
+          "Affärsmodell & expansionsstrategi",
+          "Optimering av arbetsflöden & system",
+          "Tydligare styrning för grundare och ledning",
+        ],
       },
       {
-        stepNumber: "03",
-        title: "Lansera & Överlämna",
-        description: "Vi finjusterar tillsammans med ert team tills allt fungerar sömlöst och ägs helt av er.",
+        ...gvsContent.industriesSection.items[2]!,
+        name: "Professionella tjänster",
+        summary:
+          "Kapacitetsstruktur, tydliga projektavgränsningar och hållbara leveransprocesser för konsult- och tjänsteföretag.",
+        illustrativeChallenges:
+          "Flaskhalsar i nyckelpersoners tid och manuella rutiner mellan uppdrag.",
+        methodologyApplication: [
+          "Tydlig paketering och värdestruktur",
+          "Digitala verktyg och processflöden",
+          "Kapacitets- och kostnadskontroll",
+        ],
+      },
+      {
+        ...gvsContent.industriesSection.items[3]!,
+        name: "Fastigheter",
+        summary:
+          "Förbättrad operativ uppföljning, leverantörssamordning och kommersiell utveckling i fastighetsrelaterade verksamheter.",
+        illustrativeChallenges:
+          "Utspridd rapportering och långsamma administrativa processer.",
+        methodologyApplication: [
+          "Standardiserade processer och rapportering",
+          "Digital integration och systemstöd",
+          "Analys av kommersiella möjligheter",
+        ],
+      },
+      {
+        ...gvsContent.industriesSection.items[4]!,
+        name: "Investeringsrelaterade verksamheter",
+        summary:
+          "Operativ genomlysning och stöd för portföljbolagsutveckling åt ägargrupper och family offices (ej reglerad kapitalrådgivning).",
+        illustrativeChallenges:
+          "Ineffektivitet efter förvärv eller outnyttjad kommersiell potential i portföljbolag.",
+        methodologyApplication: [
+          "Analys av operativa svagheter & kostnadsdrivare",
+          "Milstolpsbaserade utvecklingsplaner",
+          "Bedömning av expansionsmöjligheter",
+        ],
+      },
+      {
+        ...gvsContent.industriesSection.items[5]!,
+        name: "Hotell & besöksnäring",
+        summary:
+          "Ett exempel på en bransch där kund- och ledningsperspektivet, tydliga arbetsflöden och system kan stärka kvalitet och lönsamhet.",
+        illustrativeChallenges:
+          "Glapp mellan bokningsflöden, intern samordning och daglig kostnadskontroll.",
+        methodologyApplication: [
+          "Utvärdering ur gäst- & ledningsperspektiv",
+          "Processförbättring i daglig drift",
+          "Samordnade digitala system",
+        ],
+      },
+      {
+        ...gvsContent.industriesSection.items[6]!,
+        name: "Transport & logistik",
+        summary:
+          "Ett exempel på en sektor där analytisk processdesign, resursplanering och tydlig affärsstruktur skapar stabilitet.",
+        illustrativeChallenges:
+          "Splittrade planeringsrutiner och onödig administrativ friktion.",
+        methodologyApplication: [
+          "Effektivisering av planerings- och orderflöden",
+          "Kommersiell pris- och avtalsgenomgång",
+          "System- och teknikintegration",
+        ],
       },
     ],
   },
-  principal: {
-    ...gvsContent.principal,
-    roleTitle: "Partner & Lead Consultant",
-    portraitCaption: "ZAKARIA OSMAN · PARTNER & LEAD CONSULTANT",
-    headline: "Förenar verklig affärsdrift med skräddarsydd mjukvara och tydlig struktur.",
-    focusStack: [
-      "Hotell- & Besöksnäringsrådgivning",
-      "Transport & Logistik",
-      "Mjukvarusystem, Webbplatser & Appar",
-    ],
-    highlightedBiography: [
-      { text: "Under ledning av Partner & Lead Consultant " },
-      { text: "Zakaria Osman", highlighted: true },
-      { text: " kombinerar GVS Consulting praktisk rådgivning inom " },
-      { text: "hotellverksamhet och transportaffärer", highlighted: true },
-      { text: " med egen utveckling av " },
-      { text: "skräddarsydda system, webbplatser och appar", highlighted: true },
-      { text: "." },
-    ],
-    biography: [
-      "Många växande företag lever mitt emellan fysisk servicekvalitet och de digitala verktyg som krävs för att hålla ihop kunder, personal och planering.",
-      "GVS Consulting stänger det glappet — genom tydlig affärsstruktur och pålitlig mjukvara anpassad efter hur verksamheten faktiskt arbetar.",
-    ],
-    advisoryPhilosophy:
-      "Håll råden praktiska, bygg mjukvara som team verkligen gillar att använda och fokusera på tydliga resultat utan onödigt krångel.",
-    resumeEntries: [
+  leadershipSection: {
+    eyebrow: "Ledarskap",
+    title: "Entreprenöriellt ledarskap byggt på analys och långsiktig vision.",
+    intro:
+      "GVS Consulting leds av sina grundare med ett gemensamt engagemang för att bygga ett oberoende och respekterat rådgivningsföretag.",
+    principlesNote:
+      "Ledarskapet präglas av direkt ägaransvar, affärsmässighet och långsiktigt tänkande.",
+    executives: [
       {
-        startYear: "Område",
-        endYear: "Hotell",
-        role: "Hotell- & Besöksnäringsrådgivning",
-        organizationOrSector: "Hotell & Gästupplevelse",
-        summary:
-          "Samordning av reception, bokningsflöden, säsongskapacitet och tydliga arbetsrutiner för trygg gästservice.",
+        name: "Zakaria Osman",
+        role: "Founder & CEO",
+        mandate:
+          "Leder strategisk riktning, affärsutveckling, kundmandat och långsiktig tillväxt på GVS Consulting — med fokus på att identifiera möjligheter och omsätta komplexa utmaningar i tydliga strategier.",
+        focusAreas: ["Strategisk riktning", "Affärsutveckling", "Kommersiell strategi"],
       },
       {
-        startYear: "Område",
-        endYear: "Transport",
-        role: "Transport- & Logistikaffärer",
-        organizationOrSector: "Flotta & Mobilitet",
-        summary:
-          "Uppbyggnad av trafikledning, orderintag, ruttplanering och affärsstruktur för växande transportföretag.",
-      },
-      {
-        startYear: "Teknik",
-        endYear: "Digitalt",
-        role: "Mjukvaruutveckling — System, Webbplatser & Appar",
-        organizationOrSector: "Digital Arkitektur",
-        summary:
-          "Design och utveckling av skräddarsydda affärssystem, moderna webbplatser, kundportaler samt webb- och mobilappar.",
-      },
-      {
-        startYear: "Rådgivning",
-        endYear: "Partner",
-        role: "Partner & Lead Consultant — Affärsstrategi",
-        organizationOrSector: "GVS Consulting · Zakaria Osman",
-        summary:
-          "Projektbaserad rådgivning som binder samman erbjudandestruktur, moderna arbetsflöden och tekniskt genomförande.",
+        name: "Ayub Mumin",
+        role: "Co-Founder & COO",
+        mandate:
+          "Ansvarar för verksamhetsutveckling, analytiska system, leveransdisciplin och genomförandestruktur — och säkerställer att beslutade strategier leder till hållbara resultat i driften.",
+        focusAreas: ["Verksamhetsutveckling", "System & genomförande", "Processarkitektur"],
       },
     ],
-    disciplines: [
-      "Hotellrådgivning",
-      "Transport & Logistik",
-      "Egna Affärssystem",
-      "Webbplatser & Portaler",
-      "Webb- & Mobilappar",
-      "Operativ Struktur",
-      "Tjänstedesign",
-      "Digitala Arbetsflöden",
+    commitmentsHeading: "Grundprinciper",
+    commitments: [
+      "Branschoberoende objektivitet förankrad i sunda affärsprinciper",
+      "Utvärdering ur både kund- och ledningsperspektiv i varje uppdrag",
+      "Diskret rådgivning med tydlig omfattning och fastställda milstolpar",
+      "Full transparens mellan metodik och verifierad erfarenhet",
     ],
-    methodology: {
-      traditional: {
-        eyebrow: "Affärstydlighet",
-        title: "Operativ Rådgivning",
-        items: [
-          "Struktur för hotell & gästservice",
-          "Planering för transport & logistik",
-          "Tydliga tjänstepaket & prissättning",
-          "Klara ansvarsområden i teamet",
-        ],
-      },
-      modern: {
-        eyebrow: "Teknik & Utveckling",
-        title: "Mjukvara & Digitala System",
-        items: [
-          "Skräddarsydda drift- & bokningssystem",
-          "Moderna flerspråkiga webbplatser",
-          "Egna webb- & mobilapplikationer",
-          "Rena integrationer & automatisering",
-        ],
-      },
-    },
+    disclosureNote:
+      "I linje med vår transparens publicerar GVS Consulting inga påhittade kundlistor, referenser eller obekräftade resultat.",
   },
   contact: {
     ...gvsContent.contact,
-    headline: "Låt oss ta nästa steg tillsammans.",
+    headline: "Låt oss identifiera er nästa möjlighet.",
     supportingCopy:
-      "Berätta vad ni arbetar med — vare sig det gäller hotellverksamhet, transport, tillväxt eller ett eget system, en webbplats eller en app.",
-    confidentialityLabel: "DIREKT PARTNERKONTAKT",
+      "Oavsett om er organisation står inför en affärsutmaning, planerar expansion eller söker operativa förbättringar välkomnar GVS Consulting ett samtal om hur vi kan arbeta tillsammans.",
+    confidentialityLabel: "PRIVAT FÖRFRÅGAN",
     sensitiveDataNotice:
-      "Dela gärna en övergripande beskrivning av era mål — skicka inte lösenord, kontouppgifter eller personnummer i formuläret.",
+      "Beskriv ert ärende översiktligt — skicka inte lösenord, kontouppgifter eller känsliga personhandlingar.",
+    clientTypesHeading: "Kunder & organisationer vi arbetar med",
+    welcomedClients: [
+      "Etablerade företag",
+      "Växande bolag",
+      "Startups",
+      "Grundare & ledningsgrupper",
+      "Privatkunder",
+      "Family Offices",
+      "Investeringsföretag",
+      "Verksamheter som söker drift- eller expansionsstöd",
+    ],
     form: {
-      ...gvsContent.contact.form,
-      fullNameLabel: "Ditt namn",
-      fullNamePlaceholder: "För- och efternamn",
+      fullNameLabel: "Fullständigt namn",
+      fullNamePlaceholder: "Ditt namn",
       emailLabel: "E-postadress",
-      emailPlaceholder: "namn@foretag.se",
-      organizationLabel: "Företag eller projekt",
-      organizationPlaceholder: "Företagsnamn eller privatperson",
-      bottleneckLabel: "Hur kan vi hjälpa?",
-      bottleneckPlaceholder: "Välj fokusområde",
-      messageLabel: "Kort beskrivning",
-      messagePlaceholder:
-        "Beskriv kort er verksamhet, nuvarande utmaning eller vad ni vill utveckla...",
+      emailPlaceholder: "namn@organisation.se",
+      organizationLabel: "Organisation / Klienttyp",
+      organizationPlaceholder: "Företag, Family Office, Investeringsbolag eller Privatkund",
+      bottleneckLabel: "Primärt område",
+      bottleneckPlaceholder: "Välj inriktning",
+      bottleneckOptions: gvsContent.contact.form.bottleneckOptions,
+      messageLabel: "Kort sammanfattning",
+      messagePlaceholder: "Beskriv kort era mål, utmaningar eller frågor...",
       privacyLabel: "Jag bekräftar integritetspolicyn för hantering av min förfrågan.",
       submitLabel: "Skicka förfrågan",
       submittingLabel: "Skickar...",
@@ -497,7 +538,8 @@ const SV_CONTENT: GvsContent = {
   },
   footer: {
     ...gvsContent.footer,
-    subtitle: "Hotellrådgivning · Transportaffärer · Mjukvarusystem, Webbplatser & Appar",
+    subtitle:
+      "Affärsrådgivning · Strategisk tillväxt · Verksamhetsutveckling · Problemlösning",
     legalLinks: [{ label: "Integritetspolicy", href: "/privacy" }],
   },
 };
@@ -506,343 +548,402 @@ const NL_CONTENT: GvsContent = {
   ...gvsContent,
   brand: {
     ...gvsContent.brand,
-    tagline: "Hoteladvies · Transportbedrijf · Softwaresystemen",
-    hudDescriptor: "ADVIES · OPERATIE · DIGITALE SYSTEMEN",
+    tagline:
+      "Bedrijfsadvies · Strategische groei · Operationele ontwikkeling · Probleemoplossing",
+    hudDescriptor: "BEDRIJFSADVIES · STRATEGIE · OPERATIE",
   },
   chapters: [
-    { id: "overview", number: "01", label: "Overzicht", navLabel: "Overzicht", includeInTopNav: false },
-    { id: "engagements", number: "02", label: "Oplossingen", navLabel: "Oplossingen", includeInTopNav: true },
-    { id: "philosophy", number: "03", label: "Visie", navLabel: "Visie", includeInTopNav: true },
-    { id: "advisory", number: "04", label: "Diensten", navLabel: "Diensten", includeInTopNav: true },
-    { id: "principal", number: "05", label: "Praktijk", navLabel: "Praktijk", includeInTopNav: true },
-    { id: "contact", number: "06", label: "Contact", navLabel: "Contact", includeInTopNav: true },
+    { id: "overview", number: "01", label: "Overzicht", navLabel: "Overzicht", includeInTopNav: true },
+    { id: "about", number: "02", label: "Over GVS", navLabel: "Over GVS", includeInTopNav: true },
+    { id: "solutions", number: "03", label: "Oplossingen", navLabel: "Oplossingen", includeInTopNav: true },
+    { id: "approach", number: "04", label: "Onze aanpak", navLabel: "Aanpak", includeInTopNav: true },
+    { id: "industries", number: "05", label: "Sectortoepassingen", navLabel: "Sectoren", includeInTopNav: true },
+    { id: "leadership", number: "06", label: "Leiderschap", navLabel: "Leiderschap", includeInTopNav: true },
+    { id: "contact", number: "07", label: "Contact", navLabel: "Contact", includeInTopNav: true },
   ],
   hero: {
-    eyebrow: "ADVIES, OPERATIE & MAATWERK SOFTWARE",
-    headlinePrimary: "Operaties met zorg ingericht.",
-    headlineAccent: "Systemen, websites en apps in eigen huis gebouwd.",
-    subheadline:
-      "GVS Consulting werkt samen met hoteliers, transportbedrijven en groeiende ondernemingen om dagelijkse processen te vereenvoudigen en bijpassende software te bouwen.",
-    primaryCtaLabel: "Plan een gesprek",
-    secondaryCtaLabel: "Praktijkgebieden",
-    focusOptions: [
-      {
-        id: "hotel",
-        label: "Hotel & Hospitality",
-        detail:
-          "Gastreizen, reserveringsstromen, teamplanning en servicestandaarden die moeiteloos meegroeien bij volle bezetting.",
-      },
-      {
-        id: "transport",
-        label: "Transport & Logistiek",
-        detail:
-          "Overzichtelijke ritplanning, commerciële helderheid en betrouwbare samenwerking tussen kantoor en chauffeurs.",
-      },
-      {
-        id: "software",
-        label: "Systemen, Websites & Apps",
-        detail:
-          "Maatwerk bedrijfssoftware, professionele websites en web- of mobiele applicaties gebouwd rondom uw echte processen.",
-      },
+    eyebrow:
+      "BEDRIJFSADVIES · STRATEGISCHE GROEI · OPERATIONELE ONTWIKKELING · PROBLEEMOPLOSSING",
+    headlinePrimary: "Strategisch denken. Praktische oplossingen.",
+    headlineAccent: "Duurzame groei.",
+    paragraphs: [
+      "GVS Consulting werkt samen met ondernemingen, oprichters en beslissers om uitdagingen te identificeren, kansen te ontdekken en praktische oplossingen te ontwikkelen die bedrijven vooruithelpen.",
+      "Wij combineren strategisch bedrijfsadvies, operationele ontwikkeling en systeemdenken om organisaties te helpen prestaties te verbeteren en nieuwe kansen te benutten.",
     ],
+    primaryCtaLabel: "Laten we uw volgende kans bepalen",
+    secondaryCtaLabel: "Bekijk kernoplossingen",
     pillars: [
-      { label: "Hoteladvies", detail: "Gastvrijheid & strakke uitvoering" },
-      { label: "Transportbedrijf", detail: "Ritplanning & logistieke structuur" },
-      { label: "Softwareontwikkeling", detail: "Eigen systemen, websites & apps" },
+      { label: "Bedrijfsadvies", detail: "Onafhankelijk advies voor directie en eigendom" },
+      { label: "Strategische groei", detail: "Commerciële richting en marktuitbreiding" },
+      { label: "Operationele ontwikkeling", detail: "Procesverbetering en geïntegreerde systemen" },
+      { label: "Probleemoplossing", detail: "Gestructureerde aanpak van commerciële knelpunten" },
     ],
   },
-  engagementsSection: {
-    title: "Geselecteerde praktijkgebieden",
+  aboutSection: {
+    eyebrow: "Over GVS Consulting",
+    title: "Gericht op scherpe analyse en praktische uitvoering.",
+    paragraphs: [
+      "GVS Consulting is een onafhankelijk adviesbureau gericht op strategische ontwikkeling, operationele verbetering en praktische probleemoplossing.",
+      "Ons doel is om bedrijven te helpen kansen te herkennen, uitdagingen op te lossen en een sterker fundament te bouwen voor toekomstige groei.",
+      "Effectief advies vraagt meer dan het benoemen van problemen. Het vereist inzicht in de onderneming, een passende aanpak en het vertalen van strategie naar concrete actie.",
+    ],
+    mandateHeading: "Wat GVS Consulting kenmerkt",
+    mandateItems: [
+      "Ondernemingen doorgronden",
+      "Knelpunten identificeren",
+      "Kansen ontdekken",
+      "Strategieën ontwikkelen",
+      "Operaties verbeteren",
+      "Uitvoering ondersteunen",
+      "Paden naar duurzame groei creëren",
+    ],
+    unifyingMessage:
+      "GVS Consulting identificeert zakelijke uitdagingen, legt kansen bloot en ontwikkelt praktische strategieën en oplossingen die organisaties vooruithelpen.",
+    boardroomImage: {
+      ...gvsContent.aboutSection.boardroomImage,
+      alt: "Minimalistische directiekamer met kalksteenwanden, licht eikenhouten tafel en zwarte stoelen met uitzicht over een stedelijke skyline",
+    },
+  },
+  solutionsSection: {
+    eyebrow: "Onze kerndiensten",
+    title: "Vier adviespijlers ingericht op duurzame bedrijfswaarde.",
     intro:
-      "Van hotelreceptie en ritplanning tot maatwerk webportalen en mobiele applicaties — wij bouwen wat teams elke dag werkelijk gebruiken.",
-    illustrativeDisclosure:
-      "Representatieve praktijkgebieden die tonen hoe GVS Consulting operationeel advies verbindt met maatwerk softwareontwikkeling.",
-    items: [
+      "Onze dienstverlening is opgebouwd uit vier categorieën voor gevestigde bedrijven, groeiondernemingen, oprichters, privékliënten en investeringsorganisaties.",
+    transparencyNote:
+      "Uit transparantie toont dit overzicht onze analytische aanpak en de vraagstukken waarop wij ons richten — zonder verzonnen klantcases.",
+    categories: [
       {
-        ...gvsContent.engagementsSection.items[0]!,
-        shortLabel: "Hoteladvies",
-        sector: "Hospitality & Hotels",
-        category: "Hoteloperatie & Gastervaring",
-        engagementType: "Projectmatig advies",
-        confidentialityStatus: "PRAKTIJKFOCUS",
-        headline: "Hoteloperaties ingericht voor vloeiende gaststromen en dagelijkse rust.",
+        ...gvsContent.solutionsSection.categories[0]!,
+        title: "Bedrijfs- & expansiestrategie",
         summary:
-          "Ondersteuning voor hotels bij het stroomlijnen van receptie, housekeeping en reserveringen zodat de service ook bij topdrukte hoog blijft.",
-        bottleneck:
-          "Piekmomenten leggen vaak knelpunten bloot tussen boekingskanalen, ploegoverdrachten en leveranciers.",
-        traditionalModernApproach:
-          "Wij combineren beproefde hospitality-standaarden met overzichtelijke boekingsstromen en heldere digitale dashboards voor uw team.",
-        deliverables: [
-          "Werkstroomanalyse voor front-office en operatie",
-          "Seizoensgebonden capaciteits- en roosterstructuur",
-          "Directe boekings- en digitale gastcommunicatie",
-          "Heldere handboeken voor hotelmanagement",
+          "Onafhankelijk strategisch advies voor commerciële ontwikkeling, markttoetreding en bestendige verdienmodellen.",
+        capabilities: [
+          "Bedrijfsontwikkeling.",
+          "Marktexpansiestrategieën.",
+          "Markt- en concurrentieanalyse.",
+          "Identificeren van nieuwe omzetkansen.",
+          "Strategische groeiplanning.",
+          "Identificeren van nieuwe bedrijfsmodellen en kansen.",
         ],
-        outcome: "Een kalme, georganiseerde accommodatie waar medewerkers precies weten wat prioriteit heeft.",
+        challengesAddressed:
+          "Organisaties op een keerpunt kampen vaak met stagnerende groei of onvoldoende onderbouwde expansiekeuzes.",
+        analyticalMethod:
+          "Wij analyseren marktdynamiek en verdienpotentieel vanuit klant- én directieperspectief voordat groeistappen worden ingezet.",
+        typicalDeliverables: [
+          "Markt- & concurrentieanalyse",
+          "Evaluatie van verdienmodel & nieuwe kansen",
+          "Geprioriteerd expansieplan",
+          "Strategische groeimijlpalen",
+        ],
       },
       {
-        ...gvsContent.engagementsSection.items[1]!,
-        shortLabel: "Transportbedrijf",
-        sector: "Transport & Logistiek",
-        category: "Planning & Commerciële Structuur",
-        engagementType: "Operationeel advies",
-        confidentialityStatus: "PRAKTIJKFOCUS",
-        headline: "Betrouwbaar planningsritme en heldere marges voor transportbedrijven.",
+        ...gvsContent.solutionsSection.categories[1]!,
+        title: "Systemen & operationele ontwikkeling",
         summary:
-          "Structuur voor orderintake, ritplanning en communicatie tussen planning en weg zodat u meer opdrachten vol vertrouwen aanneemt.",
-        bottleneck:
-          "Wanneer planning afhangt van losse berichten en handmatige lijsten leidt extra klantvraag snel tot onrust en onnodige kilometers.",
-        traditionalModernApproach:
-          "Wij verhelderen eerst tariefstructuren en planningslogica en ondersteunen dat vervolgens met overzichtelijke digitale tools.",
-        deliverables: [
-          "Architectuur voor orderintake en ritplanning",
-          "Heldere tarief- en servicestructuren",
-          "Afstemming tussen chauffeurs, vloot en administratie",
-          "Standaarden voor klantupdates",
+          "Structurele verbetering van bedrijfsprocessen, operationele aansturing, digitale workflows en ondersteunende systemen.",
+        capabilities: [
+          "Verbetering van bedrijfsprocessen.",
+          "Operationele ontwikkeling.",
+          "Digitale transformatie.",
+          "Optimalisatie van workflows.",
+          "Systeemontwikkeling.",
+          "Technologie-integratie.",
         ],
-        outcome: "Voorspelbare dagelijkse ritten, minder ad-hoc brandjes en duidelijk zicht op prestaties.",
+        challengesAddressed:
+          "Groeiende ondernemingen ontgroeien vaak informele gewoonten en losse tools, wat wrijving en vertraging veroorzaakt.",
+        analyticalMethod:
+          "Eerst versimpelen wij rollen en processen, daarna sluiten systemen en technologie daar naadloos op aan.",
+        typicalDeliverables: [
+          "Proces- en workflowarchitectuur",
+          "Operationeel besturingsmodel",
+          "Systeem- & integratieplan",
+          "Praktische overdracht naar het team",
+        ],
       },
       {
-        ...gvsContent.engagementsSection.items[2]!,
-        shortLabel: "Systemen, Websites & Apps",
-        sector: "Softwareontwikkeling",
-        category: "Maatwerk Systemen, Websites & Apps",
-        engagementType: "Architectuur & Bouw",
-        confidentialityStatus: "PRAKTIJKFOCUS",
-        headline: "Op maat gemaakte bedrijfssystemen, moderne websites en apps rond uw proces.",
+        ...gvsContent.solutionsSection.categories[2]!,
+        title: "Zakelijke probleemoplossing",
         summary:
-          "Volledige ontwikkeling voor bedrijven die standaard templates ontgroeien — van snelle websites tot interne portalen en mobiele applicaties.",
-        bottleneck:
-          "Standaardpakketten dwingen teams vaak tot omslachtig dubbel werk tussen website, klantcontact en backoffice.",
-        traditionalModernApproach:
-          "Wij ontwerpen software op basis van uw werkelijke bedrijfsregels met gebruiksvriendelijke schermen en duurzame code.",
-        deliverables: [
-          "Maatwerk interne systemen en beheerportalen",
-          "Snelle meertalige websites gericht op vertrouwen",
-          "Web- en mobiele apps (iOS / Android / PWA)",
-          "API-koppelingen met boekingen, CRM en meldingen",
+          "Gerichte diagnostiek om structurele zwaktes bloot te leggen, commerciële knelpunten op te lossen en verspilling te verhelpen.",
+        capabilities: [
+          "Identificeren van bedrijfsuitdagingen.",
+          "Analyseren van operationele zwaktes.",
+          "Vinden van oplossingen voor commerciële problemen.",
+          "Verhogen van efficiëntie.",
+          "Signaleren van onnodige kosten en inefficiënties.",
+          "Ontwikkelen van praktische uitvoeringsplannen.",
         ],
-        outcome: "Samenhangende digitale middelen die elke week uren besparen.",
+        challengesAddressed:
+          "Terugkerende uitvoeringsproblemen of margedruk vinden meestal hun oorsprong in verborgen structurele knelpunten.",
+        analyticalMethod:
+          "Via het tweeperspectievenmodel herleiden wij de oorzaak tussen klantbeleving en leiderschap tot een concreet actieplan.",
+        typicalDeliverables: [
+          "Diepgaande knelpunt- & oorzaakanalyse",
+          "Kosten- en efficiëntieonderzoek",
+          "Doelgerichte verbeteropties",
+          "Gefaseerd uitvoeringsplan",
+        ],
       },
       {
-        ...gvsContent.engagementsSection.items[3]!,
-        shortLabel: "Groeiadvies",
-        sector: "Strategie & Operatie",
-        category: "Aanbodarchitectuur & Uitvoering",
-        engagementType: "Mijlpaaladvies",
-        confidentialityStatus: "PRAKTIJKFOCUS",
-        headline: "Duidelijke commerciële focus wanneer de marktvraag sneller groeit dan de structuur.",
+        ...gvsContent.solutionsSection.categories[3]!,
+        title: "Privékliënten & investeringsgerelateerd advies",
         summary:
-          "Partnerbegeleiding bij het helder verpakken van diensten, stroomlijnen van klantacceptatie en verbinden van strategie aan uitvoering.",
-        bottleneck:
-          "Losse maatwerkafspraken en informele gewoontes maken delegeren en opschalen lastig.",
-        traditionalModernApproach:
-          "Direct commercieel inzicht gecombineerd met moderne digitale aanvraag- en opvolgflows — zonder doorlopende retainers.",
-        deliverables: [
-          "Heldere structuur voor dienstenpakketten",
-          "Gestroomlijnde klantaanvraag en onboarding",
-          "Praktische 90-dagen roadmap voor team en techniek",
-          "Directe begeleiding bij belangrijke beslissingen",
+          "Discreet strategisch en operationeel advies voor privékliënten, family offices en investeringsgerelateerde organisaties.",
+        capabilities: [
+          "Zakelijke probleemoplossing voor privékliënten.",
+          "Signaleren van kansen binnen ondernemingen.",
+          "Ondersteunen van ontwikkeling van portfoliobedrijven.",
+          "Strategische bedrijfsverbetering.",
+          "Operationele ontwikkeling.",
+          "Identificeren van mogelijkheden voor bedrijfsuitbreiding.",
         ],
-        outcome: "Een concreet plan dat eigenaars en teams direct zelfstandig kunnen uitvoeren.",
+        challengesAddressed:
+          "Particuliere eigenaren en investeringsorganisaties hebben vaak behoefte aan een onafhankelijke partner om onderliggende bedrijven operationeel te versterken.",
+        analyticalMethod:
+          "In nauwe vertrouwelijkheid begeleiden wij directies bij operationele verbeteringen en uitbreidingsmogelijkheden.",
+        typicalDeliverables: [
+          "Operationele & commerciële kansbeoordeling",
+          "Ontwikkelplan voor portfoliobedrijven",
+          "Evaluatie van expansie-initiatieven",
+          "Periodieke mijlpaalbegeleiding",
+        ],
+        regulatoryNote:
+          "Verklaring: GVS Consulting verleent uitsluitend bedrijfs-, operationeel en strategisch advies. Wij zijn geen gereguleerd financieel beleggingsadviseur en beheren geen vermogen.",
       },
     ],
   },
-  philosophySection: {
-    title: "Onze aanpak",
-    statements: [
-      { id: "fundamentals", lead: "Markten veranderen snel.", emphasis: "Sterke operaties blijven." },
-      { id: "scale", lead: "Grote klantvraag hoort uw team niet te breken —", emphasis: "goede structuur laat u meegroeien." },
-      { id: "software", lead: "Advies bepaalt de koers.", emphasis: "Eigen systemen, websites en apps voeren het uit." },
-      { id: "purpose", lead: "Geen eindeloze abonnementen.", emphasis: "Wij bouwen door tot uw route staat." },
-    ],
-    marqueeItems: [
-      "HOTEL & HOSPITALITY ADVIES",
-      "TRANSPORT & LOGISTIEK",
-      "MAATWERK SOFTWARESYSTEMEN",
-      "MODERNE WEBSITES & APPS",
-      "PRAKTISCHE UITVOERING",
-    ],
-  },
-  advisorySection: {
-    title: "Wat wij leveren",
+  approachSection: {
+    eyebrow: "De GVS-aanpak",
+    title: "Vijf gestructureerde fasen van diagnose tot meetbare vooruitgang.",
     intro:
-      "Heldere, projectmatige ondersteuning die bedrijfsadvies verbindt met maatwerk softwareontwikkeling.",
-    services: [
+      "Elk adviestraject volgt een heldere volgorde gericht op overzicht, uitvoerbaarheid en duurzame versterking.",
+    stages: [
       {
         number: "01",
-        title: "Hotel & Hospitality Advies",
+        name: "BEGRIJPEN",
         description:
-          "Praktische begeleiding om gaststromen, reserveringsoverzicht en dagelijkse coördinatie soepel te laten draaien bij hoge bezetting.",
-        triggers: "Ideaal wanneer seizoensdrukte wrijving geeft in uitvoering of gastencommunicatie.",
-        focusAreas: ["Werkstromen & gastreis", "Reservering & front-office", "Capaciteitsplanning"],
+          "De onderneming, haar doelstellingen, huidige uitdagingen en marktpositie begrijpen.",
       },
       {
         number: "02",
-        title: "Transport & Logistiek",
+        name: "ANALYSEREN",
         description:
-          "Heldere structuur voor transportondernemingen op het gebied van ritplanning, orderintake en commerciële overzichtelijkheid.",
-        triggers: "Ideaal wanneer er veel aanvraag is maar planning en coördinatie handmatig voelen.",
-        focusAreas: ["Ritplanning & dispatch", "Klantopdrachten & offertes", "Operationeel zicht"],
+          "Operationele zwaktes, commerciële kansen en verbeterpunten in kaart brengen.",
       },
       {
         number: "03",
-        title: "Softwareontwikkeling — Systemen, Websites & Apps",
+        name: "STRATEGIE",
         description:
-          "Digitale maatwerkoplossingen in eigen beheer ontwikkeld: bedrijfssystemen, moderne websites, boekingsportalen en web- of mobiele apps.",
-        triggers: "Ideaal wanneer standaardoplossingen tekortschieten voor uw bedrijfsvoering.",
-        focusAreas: ["Bedrijfssystemen & portalen", "Meertalige websites", "Web- & mobiele apps"],
+          "Gestructureerde strategieën ontwikkelen met heldere prioriteiten, doelen en meetbare mijlpalen.",
       },
       {
         number: "04",
-        title: "Groei & Aanbodarchitectuur",
+        name: "UITVOEREN",
         description:
-          "Directe samenwerking met Partner & Lead Consultant Zakaria Osman om diensten helder te positioneren en knelpunten op te lossen.",
-        triggers: "Ideaal voor ondernemers die een betrokken, pragmatische sparringpartner zoeken.",
-        focusAreas: ["Diensten- & prijsopbouw", "Uitvoeringsroadmaps", "Partneradvies"],
+          "De implementatie van overeengekomen strategieën en praktische oplossingen ondersteunen.",
+      },
+      {
+        number: "05",
+        name: "EVALUEREN & ONTWIKKELEN",
+        description:
+          "Voortgang meten, resultaten evalueren en verdere ontwikkelkansen identificeren.",
       },
     ],
-    processHeading: "Drie duidelijke stappen",
-    processIntro: "Toegankelijke samenwerking met vaste mijlpalen van kennismaking tot oplevering.",
-    processSteps: [
+    philosophyEyebrow: "Dubbel perspectief",
+    philosophyLead:
+      "Wij geloven dat elke onderneming vanuit twee perspectieven moet worden beoordeeld: het klantperspectief en het leiderschapsperspectief.",
+    philosophyFollow:
+      "Inzicht in beide stelt ons in staat vast te stellen waar problemen ontstaan, waar kansen liggen en wat verbeterd kan worden.",
+    commercialModel: {
+      eyebrow: "Commercieel model",
+      title: "Projectmatig & waardegedreven advies",
+      description:
+        "Onze opdrachten worden ingericht rondom de reikwijdte van het werk, complexiteit en verwachte bedrijfswaarde. Elk project kent helder gedefinieerde doelstellingen, mijlpalen en resultaten. De commerciële afspraken worden vooraf vastgesteld.",
+      pillarsLabel: "Elk project is gebouwd rond",
+      pillars: [
+        "Reikwijdte van het werk",
+        "Bedrijfsdoelstellingen",
+        "Verwachte waarde",
+        "Projectmijlpalen",
+        "Resultaten",
+        "Uitvoeringsplannen",
+      ],
+    },
+  },
+  industriesSection: {
+    eyebrow: "Sectortoepassingen",
+    title: "Sectoronafhankelijke methodiek toegepast op uiteenlopende bedrijven.",
+    intro:
+      "GVS Consulting wordt niet gedefinieerd door één branche, maar door strategische analyse, operationele verbetering en zakelijke probleemoplossing.",
+    disclaimer:
+      "Onderstaande sectoren zijn voorbeelden van waar onze methodiek kan worden ingezet — geen beperking tot één sector of claim van afgeronde klantopdrachten.",
+    items: [
       {
-        stepNumber: "01",
-        title: "Luisteren & In kaart brengen",
-        description: "Een open gesprek over waar processen, klantervaring of software vandaag vertragen.",
+        ...gvsContent.industriesSection.items[0]!,
+        name: "Commerciële ondernemingen",
+        summary:
+          "Versterking van commerciële processen, aansturing en operationele efficiëntie binnen B2B- en B2C-bedrijven.",
+        illustrativeChallenges:
+          "Versnipperde verkoop- en uitvoeringsprocessen of stijgende kosten.",
+        methodologyApplication: [
+          "Evaluatie van verdienmodel & propositie",
+          "Kosten- en procesoptimalisatie",
+          "Plan voor duurzame marktgroei",
+        ],
       },
       {
-        stepNumber: "02",
-        title: "Ontwerpen & Bouwen",
-        description: "Wij richten de operationele oplossing in en bouwen de systemen, website of app die daarbij past.",
+        ...gvsContent.industriesSection.items[1]!,
+        name: "Technologie & digitale bedrijven",
+        summary:
+          "Afstemming van strategie, schaalbare operatie en commerciële uitvoering voor groeiende techbedrijven.",
+        illustrativeChallenges:
+          "Organisatorische frictie en versnipperde interne workflows bij snelle opschaling.",
+        methodologyApplication: [
+          "Groei- & verdienmodelstructurering",
+          "Workflowoptimalisatie & systeemintegratie",
+          "Directie- & klantuitlijning",
+        ],
       },
       {
-        stepNumber: "03",
-        title: "Livegang & Overdracht",
-        description: "Wij verfijnen samen met uw team totdat alles prettig werkt en volledig van u is.",
+        ...gvsContent.industriesSection.items[2]!,
+        name: "Zakelijke dienstverlening",
+        summary:
+          "Heldere projectstructuur, capaciteitsplanning en efficiënte dienstverlening voor advies- en servicebedrijven.",
+        illustrativeChallenges:
+          "Knelpunten bij sleutelpersonen en handmatige overdrachten.",
+        methodologyApplication: [
+          "Waardegerichte propositie-indeling",
+          "Digitale werkstromen",
+          "Capaciteits- & margebeheersing",
+        ],
+      },
+      {
+        ...gvsContent.industriesSection.items[3]!,
+        name: "Vastgoed",
+        summary:
+          "Verbeterde operationele rapportage, coördinatie met partners en commerciële ontwikkelingsanalyses.",
+        illustrativeChallenges:
+          "Verspreide rapportages en trage coördinatieprocessen.",
+        methodologyApplication: [
+          "Processtandaardisatie",
+          "Digitale integratie & systemen",
+          "Evaluatie van groeikansen",
+        ],
+      },
+      {
+        ...gvsContent.industriesSection.items[4]!,
+        name: "Investeringsgerelateerde bedrijven",
+        summary:
+          "Operationele ondersteuning en bedrijfsverbetering voor eigenaren en family offices (geen gereguleerd beleggingsadvies).",
+        illustrativeChallenges:
+          "Inefficiëntie binnen portfoliobedrijven of onbenut groeipotentieel.",
+        methodologyApplication: [
+          "Analyse van operationele zwaktes",
+          "Mijlpalen voor bedrijfsverbetering",
+          "Strategische expansie-analyse",
+        ],
+      },
+      {
+        ...gvsContent.industriesSection.items[5]!,
+        name: "Hospitality & Hotels",
+        summary:
+          "Een voorbeeldsector waarin klantgericht onderzoek, operationele structuur en systemen de dienstverlening en marge versterken.",
+        illustrativeChallenges:
+          "Kloof tussen commerciële vraag en dagelijkse operationele afstemming.",
+        methodologyApplication: [
+          "Dubbel klant- & directieperspectief",
+          "Procesverbetering op de werkvloer",
+          "Geïntegreerde bedrijfssystemen",
+        ],
+      },
+      {
+        ...gvsContent.industriesSection.items[6]!,
+        name: "Transport & logistiek",
+        summary:
+          "Een voorbeeldsector waarin analytische planning, kostenbeheersing en commerciële structuur de betrouwbaarheid verhogen.",
+        illustrativeChallenges:
+          "Versnipperde planningsprocessen en administratieve inefficiëntie.",
+        methodologyApplication: [
+          "Optimalisatie van planning & orderstromen",
+          "Commerciële tariefstructuur",
+          "Systeemintegratie",
+        ],
       },
     ],
   },
-  principal: {
-    ...gvsContent.principal,
-    roleTitle: "Partner & Lead Consultant",
-    portraitCaption: "ZAKARIA OSMAN · PARTNER & LEAD CONSULTANT",
-    headline: "Praktische bedrijfsvoering verbonden met maatwerk software en heldere structuur.",
-    focusStack: [
-      "Hotel & Hospitality Advies",
-      "Transportbedrijf & Logistiek",
-      "Softwaresystemen, Websites & Apps",
-    ],
-    highlightedBiography: [
-      { text: "Onder leiding van Partner & Lead Consultant " },
-      { text: "Zakaria Osman", highlighted: true },
-      { text: " combineert GVS Consulting praktisch advies binnen " },
-      { text: "hoteloperaties en transportbedrijven", highlighted: true },
-      { text: " met eigen ontwikkeling van " },
-      { text: "maatwerksystemen, websites en applicaties", highlighted: true },
-      { text: "." },
-    ],
-    biography: [
-      "Veel groeiende bedrijven balanceren tussen hoogwaardige dienstverlening op de werkvloer en de digitale systemen die klanten en teams verbinden.",
-      "GVS Consulting slaat precies die brug — met helder operationeel advies en betrouwbare software gebouwd rondom uw dagelijkse praktijk.",
-    ],
-    advisoryPhilosophy:
-      "Houd oplossingen werkbaar, bouw software waar teams graag mee werken en focus op blijvende duidelijkheid.",
-    resumeEntries: [
+  leadershipSection: {
+    eyebrow: "Leiderschap",
+    title: "Ondernemend leiderschap gebaseerd op analytische scherpte en langetermijnvisie.",
+    intro:
+      "GVS Consulting wordt geleid door de oprichters met een gedeelde ambitie om een onafhankelijk, gerespecteerd adviesbureau te bouwen.",
+    principlesNote:
+      "Directe betrokkenheid, strategisch inzicht en zorgvuldige bedrijfsvoering staan centraal.",
+    executives: [
       {
-        startYear: "Praktijk",
-        endYear: "Hotels",
-        role: "Hotel & Hospitality Advies",
-        organizationOrSector: "Hospitality & Gastoperatie",
-        summary:
-          "Stroomlijning van front-office, reserveringsstromen, seizoenscapaciteit en heldere werkafspraken voor gastgerichte hotels.",
+        name: "Zakaria Osman",
+        role: "Founder & CEO",
+        mandate:
+          "Leidt de strategische koers, bedrijfsontwikkeling en cliëntadvisering binnen GVS Consulting — gericht op het ontdekken van kansen en het vertalen van uitdagingen naar haalbare groeipaden.",
+        focusAreas: ["Strategische richting", "Bedrijfsontwikkeling", "Commerciële strategie"],
       },
       {
-        startYear: "Praktijk",
-        endYear: "Transport",
-        role: "Transport & Logistiek Advies",
-        organizationOrSector: "Vloot & Mobiliteit",
-        summary:
-          "Inrichting van dispatch, klantacceptatie, ritplanning en heldere operationele structuur voor transportbedrijven.",
-      },
-      {
-        startYear: "Techniek",
-        endYear: "Digitaal",
-        role: "Softwareontwikkeling — Systemen, Websites & Apps",
-        organizationOrSector: "Maatwerk Softwarearchitectuur",
-        summary:
-          "Ontwerp en bouw van interne bedrijfssystemen, moderne websites, klantportalen en web- of mobiele applicaties.",
-      },
-      {
-        startYear: "Advies",
-        endYear: "Partner",
-        role: "Partner & Lead Consultant — Bedrijfsstrategie",
-        organizationOrSector: "GVS Consulting · Zakaria Osman",
-        summary:
-          "Projectgericht advies dat aanbodstructuur, moderne processen en digitale uitvoering samenbrengt tot resultaat.",
+        name: "Ayub Mumin",
+        role: "Co-Founder & COO",
+        mandate:
+          "Geeft leiding aan operationele ontwikkeling, systemen en uitvoeringsdiscipline — zodat strategieën worden omgezet in betrouwbare workflows en duurzame bedrijfsvoering.",
+        focusAreas: ["Operationele ontwikkeling", "Systemen & uitvoering", "Procesarchitectuur"],
       },
     ],
-    disciplines: [
-      "Hotel & Hospitality Advies",
-      "Transport & Logistiek",
-      "Maatwerk Bedrijfssystemen",
-      "Websites & Portalen",
-      "Web- & Mobiele Apps",
-      "Operationele Structuur",
-      "Dienstenontwerp",
-      "Digitale Workflows",
+    commitmentsHeading: "Kernwaarden",
+    commitments: [
+      "Sectoronafhankelijke objectiviteit vanuit bedrijfskundige principes",
+      "Evaluatie vanuit klant- én directieperspectief bij elk vraagstuk",
+      "Discreet advies met vooraf vastgestelde reikwijdte en mijlpalen",
+      "Volledige eerlijkheid tussen analytisch vermogen en bewezen resultaten",
     ],
-    methodology: {
-      traditional: {
-        eyebrow: "Bedrijfskunde",
-        title: "Operationeel Advies",
-        items: [
-          "Structuur voor hotels & gastenservice",
-          "Transportplanning & logistieke workflows",
-          "Helder diensten- & prijsaanbod",
-          "Duidelijke taakverdeling in teams",
-        ],
-      },
-      modern: {
-        eyebrow: "Techniek & Bouw",
-        title: "Software & Digitale Systemen",
-        items: [
-          "Maatwerk beheer- & boekingssystemen",
-          "Moderna meertalige websites",
-          "Eigen web- & mobiele applicaties",
-          "Betrouwbare koppelingen & automatisering",
-        ],
-      },
-    },
+    disclosureNote:
+      "Conform onze norm voor transparantie publiceert GVS Consulting geen verzonnen klantnamen of niet-geverifieerde resultaten.",
   },
   contact: {
     ...gvsContent.contact,
-    headline: "Laten we samen bouwen aan uw volgende stap.",
+    headline: "Laten we uw volgende kans bepalen.",
     supportingCopy:
-      "Vertel waar uw bedrijf voor staat — of het nu gaat om hoteladvies, transport, groei of een maatwerksysteem, website of app.",
-    confidentialityLabel: "DIRECT PARTNERCONTACT",
+      "Of uw organisatie nu voor een zakelijke uitdaging staat, uitbreiding verkent of operationele verbeteringen zoekt — GVS Consulting gaat graag het gesprek aan.",
+    confidentialityLabel: "VERTROUWELIJKE AANVRAAG",
     sensitiveDataNotice:
-      "Deel een algemeen overzicht van uw vraag of project; stuur geen wachtwoorden, bankgegevens of identiteitsnummers mee.",
+      "Omschrijf uw vraagstuk algemeen — stuur geen wachtwoorden of vertrouwelijke documenten mee.",
+    clientTypesHeading: "Organisaties & opdrachtgevers",
+    welcomedClients: [
+      "Gevestigde ondernemingen",
+      "Groeiende bedrijven",
+      "Startups",
+      "Oprichters & directies",
+      "Privékliënten",
+      "Family Offices",
+      "Investeringsmaatschappijen",
+      "Bedrijven gericht op verbetering of expansie",
+    ],
     form: {
-      ...gvsContent.contact.form,
-      fullNameLabel: "Uw naam",
-      fullNamePlaceholder: "Volledige naam",
+      fullNameLabel: "Volledige naam",
+      fullNamePlaceholder: "Uw naam",
       emailLabel: "E-mailadres",
-      emailPlaceholder: "naam@bedrijf.nl",
-      organizationLabel: "Bedrijf of project",
-      organizationPlaceholder: "Bedrijfsnaam of particulier",
-      bottleneckLabel: "Waarmee kunnen wij helpen?",
-      bottleneckPlaceholder: "Kies onderwerp",
+      emailPlaceholder: "naam@organisatie.nl",
+      organizationLabel: "Organisatie / Type cliënt",
+      organizationPlaceholder: "Bedrijf, Family Office, Investeringspartij of Privékliënt",
+      bottleneckLabel: "Onderwerp",
+      bottleneckPlaceholder: "Selecteer onderwerp",
+      bottleneckOptions: gvsContent.contact.form.bottleneckOptions,
       messageLabel: "Korte toelichting",
-      messagePlaceholder:
-        "Beschrijf kort uw bedrijf, huidige uitdaging of wat u wilt laten bouwen...",
-      privacyLabel: "Ik ga akkoord met de Privacyverklaring voor mijn aanvraag.",
+      messagePlaceholder: "Beschrijf uw doelstellingen, uitdaging of aanleiding...",
+      privacyLabel: "Ik ga akkoord met de privacyverklaring voor de verwerking van mijn aanvraag.",
       submitLabel: "Verstuur aanvraag",
       submittingLabel: "Verzenden...",
     },
   },
   footer: {
     ...gvsContent.footer,
-    subtitle: "Hoteladvies · Transportbedrijf · Softwaresystemen, Websites & Apps",
+    subtitle:
+      "Bedrijfsadvies · Strategische groei · Operationele ontwikkeling · Probleemoplossing",
     legalLinks: [{ label: "Privacyverklaring", href: "/privacy" }],
   },
 };
@@ -851,335 +952,343 @@ const AR_CONTENT: GvsContent = {
   ...gvsContent,
   brand: {
     ...gvsContent.brand,
-    tagline: "استشارات الفنادق · أعمال النقل · الأنظمة والبرمجيات",
-    hudDescriptor: "استشارات أعمال · تشغيل · حلول برمجية",
+    tagline: "استشارات الأعمال · النمو الاستراتيجي · تطوير العمليات · حل المشكلات",
+    hudDescriptor: "استشارات الأعمال · الاستراتيجية · العمليات",
   },
   chapters: [
-    { id: "overview", number: "01", label: "نظرة عامة", navLabel: "نظرة عامة", includeInTopNav: false },
-    { id: "engagements", number: "02", label: "الحلول", navLabel: "الحلول", includeInTopNav: true },
-    { id: "philosophy", number: "03", label: "المنهجية", navLabel: "المنهجية", includeInTopNav: true },
-    { id: "advisory", number: "04", label: "الخدمات", navLabel: "الخدمات", includeInTopNav: true },
-    { id: "principal", number: "05", label: "الممارسة", navLabel: "الممارسة", includeInTopNav: true },
-    { id: "contact", number: "06", label: "تواصل معنا", navLabel: "تواصل معنا", includeInTopNav: true },
+    { id: "overview", number: "01", label: "نظرة عامة", navLabel: "نظرة عامة", includeInTopNav: true },
+    { id: "about", number: "02", label: "عن GVS", navLabel: "عن GVS", includeInTopNav: true },
+    { id: "solutions", number: "03", label: "الحلول", navLabel: "الحلول", includeInTopNav: true },
+    { id: "approach", number: "04", label: "منهجيتنا", navLabel: "المنهجية", includeInTopNav: true },
+    { id: "industries", number: "05", label: "القطاعات", navLabel: "القطاعات", includeInTopNav: true },
+    { id: "leadership", number: "06", label: "القيادة", navLabel: "القيادة", includeInTopNav: true },
+    { id: "contact", number: "07", label: "تواصل", navLabel: "تواصل", includeInTopNav: true },
   ],
   hero: {
-    eyebrow: "استشارات الأعمال والعمليات والبرمجيات المخصصة",
-    headlinePrimary: "تنظيمُ العمليات بعناية.",
-    headlineAccent: "وأنظمةٌ ومواقع وتطبيقاتٌ تُبنى لتلائم عملك.",
-    subheadline:
-      "تعمل GVS Consulting جنباً إلى جنب مع مشغّلي الفنادق وشركات النقل والأعمال المتنامية لترتيب سير العمل اليومي وبناء الأدوات الرقمية التي تخدمه.",
-    primaryCtaLabel: "ابدأ محادثة",
-    secondaryCtaLabel: "مجالات الممارسة",
-    focusOptions: [
-      {
-        id: "hotel",
-        label: "استشارات الفنادق والضيافة",
-        detail:
-          "تنظيم تجربة الضيف وتدفق الحجوزات وتنسيق الفرق الفندقية للحفاظ على جودة الخدمة في أوقات الذروة.",
-      },
-      {
-        id: "transport",
-        label: "أعمال النقل واللوجستيات",
-        detail:
-          "تنظيم التشغيل وتوزيع الرحلات وبناء هياكل تجارية واضحة ترفع الموثوقية وتدعم توسع الأسطول.",
-      },
-      {
-        id: "software",
-        label: "الأنظمة والمواقع والتطبيقات",
-        detail:
-          "تطوير أنظمة داخلية مخصصة، ومواقع إلكترونية حديثة، وتطبيقات ويب وهواتف ذكية تواكب طريقة عملك بدقة.",
-      },
+    eyebrow: "استشارات الأعمال · النمو الاستراتيجي · تطوير العمليات · حل المشكلات",
+    headlinePrimary: "تفكير استراتيجي. حلول عملية.",
+    headlineAccent: "نمو مستدام.",
+    paragraphs: [
+      "تعمل GVS Consulting مع الشركات والمؤسسين وصنّاع القرار لتحديد التحديات واستكشاف الفرص وتطوير حلول عملية تدفع الأعمال إلى الأمام.",
+      "نجمع بين استشارات الأعمال الاستراتيجية وتطوير العمليات والتفكير المنظومي لمساعدة المؤسسات على تحسين الأداء واغتنام الفرص الجديدة.",
     ],
+    primaryCtaLabel: "لنحدد فرصتك القادمة",
+    secondaryCtaLabel: "استكشف الخدمات الأساسية",
     pillars: [
-      { label: "استشارات الفنادق", detail: "تنظيم الضيافة والتشغيل اليومي" },
-      { label: "أعمال النقل", detail: "تنسيق الرحلات وكفاءة اللوجستيات" },
-      { label: "تطوير البرمجيات", detail: "أنظمة مخصصة ومواقع وتطبيقات" },
+      { label: "استشارات الأعمال", detail: "مشورة مستقلة للقيادة والملّاك" },
+      { label: "النمو الاستراتيجي", detail: "التوجيه التجاري والتوسع في الأسواق" },
+      { label: "تطوير العمليات", detail: "تحسين الإجراءات وبناء الأنظمة" },
+      { label: "حل المشكلات", detail: "معالجة منهجية للتحديات التجارية" },
     ],
   },
-  engagementsSection: {
-    title: "مجالات الممارسة المختارة",
+  aboutSection: {
+    eyebrow: "عن GVS Consulting",
+    title: "تأسست للتشخيص الدقيق وتحويل الاستراتيجية إلى خطوات عملية.",
+    paragraphs: [
+      "GVS Consulting شركة استشارات أعمال مستقلة تركز على التطوير الاستراتيجي وتحسين العمليات وحل المشكلات العملية.",
+      "هدفنا هو مساعدة الشركات على استكشاف الفرص ومعالجة التحديات وبناء أسس أقوى للنمو المستقبلي.",
+      "نؤمن بأن الاستشارة الفعالة تتجاوز مجرد تحديد المشكلات؛ بل تتطلب فهم العمل بدقة، وبناء المنهج المناسب، وترجمة الاستراتيجية إلى تنفيذ عملي.",
+    ],
+    mandateHeading: "ما يميز GVS Consulting",
+    mandateItems: [
+      "فهم الأعمال بعمق",
+      "تحديد المشكلات",
+      "استكشاف الفرص",
+      "تطوير الاستراتيجيات",
+      "تحسين العمليات التشغيلية",
+      "دعم التنفيذ الفعلي",
+      "بناء مسارات للنمو المستدام",
+    ],
+    unifyingMessage:
+      "تعمل GVS Consulting على تحديد تحديات الأعمال واستكشاف الفرص وتطوير استراتيجيات وحلول عملية تساعد المؤسسات على المضي قدماً.",
+    boardroomImage: {
+      ...gvsContent.aboutSection.boardroomImage,
+      alt: "قاعة اجتماعات تنفيذية هادئة بتصميم معماري من الحجر الجيري وخشب البلوط والمقاعد السوداء",
+    },
+  },
+  solutionsSection: {
+    eyebrow: "خدماتنا الأساسية",
+    title: "أربعة مسارات استشارية مصممة حول القيمة العملية.",
     intro:
-      "من تنسيق الاستقبال الفندقي وجدولة النقل إلى المنصات الإلكترونية وتطبيقات الهواتف — نركز على عمل عملي يعتمد عليه فريقك كل يوم.",
-    illustrativeDisclosure:
-      "نماذج توضيحية لمجالات الممارسة تبيّن كيف تجمع GVS Consulting بين تنظيم الأعمال وتطوير البرمجيات المخصصة.",
-    items: [
+      "تتوزع خدماتنا على أربعة محاور متكاملة لدعم الشركات، المؤسسين، التنفيذيين، العملاء الخاصين، والجهات المرتبطة بالاستثمار عبر مختلف القطاعات.",
+    transparencyNote:
+      "التزاماً بالشفافية، يعرض هذا القسم قدراتنا التحليلية والتحديات التي نعالجها دون اختلاق دراسات حالة سابقة أو أرقام غير موثقة.",
+    categories: [
       {
-        ...gvsContent.engagementsSection.items[0]!,
-        shortLabel: "استشارات الفنادق",
-        sector: "الفنادق والضيافة",
-        category: "تشغيل الفنادق وتجربة الضيوف",
-        engagementType: "استشارات قائمة على المشاريع",
-        confidentialityStatus: "مجال ممارسة",
-        headline: "عمليات فندقية منظمة تضمن سلاسة استقبال الضيوف وثبات الجودة.",
+        ...gvsContent.solutionsSection.categories[0]!,
+        title: "استراتيجية الأعمال والتوسع",
         summary:
-          "مرافقة المنشآت الفندقية في ترتيب مهام الاستقبال والإشراف الداخلي والحجوزات للحفاظ على خدمة متميزة حتى عند اكتمال الإشغال.",
-        bottleneck:
-          "غالباً ما يكشف ارتفاع الطلب عن فجوات بين قنوات الحجز وتسليم الورديات وتنسيق الموردين.",
-        traditionalModernApproach:
-          "نجمع بين أصول الضيافة الرفيعة ووضوح المسؤوليات مع تنظيم الحجوزات ولوحات متابعة رقمية مبسطة لفريق الفندق.",
-        deliverables: [
-          "خريطة سير العمل للاستقبال والعمليات الفندقية",
-          "نموذج لتنظيم الطاقة التشغيلية والورديات الموسمية",
-          "مسارات الحجز المباشر والتواصل الرقمي مع الضيوف",
-          "أدلة تشغيل واضحة لإدارة الفندق",
+          "استشارات استراتيجية مستقلة لتطوير الأعمال ودخول الأسواق وبناء مصادر إيرادات مستدامة.",
+        capabilities: [
+          "تطوير الأعمال.",
+          "استراتيجيات التوسع في الأسواق.",
+          "تحليل السوق والمنافسين.",
+          "تحديد فرص إيرادات جديدة.",
+          "التخطيط الاستراتيجي للنمو.",
+          "استكشاف نماذج أعمال وفرص جديدة.",
         ],
-        outcome: "بيئة عمل أكثر هدوءاً وتنظيماً، وفريق يعرف أولوياته بدقة، وتجربة ضيافة متكاملة.",
+        challengesAddressed:
+          "تواجه المؤسسات عند مراحل التحول تباطؤاً في النمو أو ضبابية في التموضع التنافسي أو قرارات توسع غير مدروسة.",
+        analyticalMethod:
+          "نحلل ديناميكيات السوق وهيكل الإيرادات من منظور العميل ومنظور القيادة قبل رسم خطة التوسع.",
+        typicalDeliverables: [
+          "تقييم السوق والمنافسين",
+          "تحليل نموذج الإيرادات والفرص",
+          "خارطة طريق للتوسع المرحلي",
+          "أولويات النمو وتخصيص الموارد",
+        ],
       },
       {
-        ...gvsContent.engagementsSection.items[1]!,
-        shortLabel: "أعمال النقل",
-        sector: "النقل والخدمات اللوجستية",
-        category: "تنسيق الأسطول والهيكل التجاري",
-        engagementType: "استشارات تشغيلية",
-        confidentialityStatus: "مجال ممارسة",
-        headline: "إيقاع تشغيل موثوق ووضوح أكبر في التكاليف وهوامش أعمال النقل.",
+        ...gvsContent.solutionsSection.categories[1]!,
+        title: "تطوير الأنظمة والعمليات التشغيلية",
         summary:
-          "هيكلة استقبال الطلبات وجدولة الرحلات والتواصل بين المكتب والسائقين لاستيعاب عقود أكبر بثقة.",
-        bottleneck:
-          "الاعتماد على الرسائل المبعثرة والجداول اليدوية يحول نمو الطلب إلى تأخير وضغط تشغيلي.",
-        traditionalModernApproach:
-          "نُصلح منطق التسعير والجدولة أولاً ثم ندعمه بأدوات تشغيلية واضحة تربط التوزيع بالفوترة.",
-        deliverables: [
-          "هيكلية استقبال الطلبات وجدولة التوزيع",
-          "بناء قوائم أسعار ومستويات خدمة واضحة",
-          "مسار تقارير متكامل بين السائقين والإدارة",
-          "معايير واضحة لتحديثات العملاء",
+          "تحسين هيكلي للعمليات الداخلية والحوكمة التشغيلية والتحول الرقمي وتكامل الأنظمة التقنية.",
+        capabilities: [
+          "تحسين إجراءات العمل.",
+          "التطوير التشغيلي.",
+          "التحول الرقمي.",
+          "تحسين وتبسيط سير العمل.",
+          "تطوير الأنظمة.",
+          "تكامل التقنيات.",
         ],
-        outcome: "جدولة يومية مستقرة، وتقليل الاختناقات التشغيلية، ورؤية أوضح للإدارة.",
+        challengesAddressed:
+          "غالباً ما تتجاوز الشركات النامية الأساليب غير الرسمية والأدوات المبعثرة، مما يسبب بطئاً وتشابكاً في التنفيذ.",
+        analyticalMethod:
+          "نبسّط القواعد والمسؤوليات التشغيلية أولاً ثم نبني أو نربط الأنظمة لتخدم واقع العمل بسلاسة.",
+        typicalDeliverables: [
+          "هيكلة العمليات وتدفق العمل",
+          "نموذج الحوكمة والأدوار التشغيلية",
+          "مواصفات الأنظمة وخطة التكامل",
+          "دعم الانتقال والتطبيق العملي",
+        ],
       },
       {
-        ...gvsContent.engagementsSection.items[2]!,
-        shortLabel: "الأنظمة والمواقع والتطبيقات",
-        sector: "تطوير البرمجيات",
-        category: "الأنظمة والمواقع والتطبيقات المخصصة",
-        engagementType: "هندسة وبناء",
-        confidentialityStatus: "مجال ممارسة",
-        headline: "أنظمة أعمال مخصصة، ومواقع حديثة، وتطبيقات مصممة حول سير عملك.",
+        ...gvsContent.solutionsSection.categories[2]!,
+        title: "حل مشكلات الأعمال",
         summary:
-          "تطوير برمجي متكامل للشركات التي تجاوزت القوالب الجاهزة — من المواقع الاحترافية إلى المنصات الداخلية وتطبيقات الهواتف.",
-        bottleneck:
-          "البرامج الجاهزة تفرض أحياناً قيوداً تعيق العمل الفعلي وتخلق تكراراً في إدخال البيانات بين الموقع والعمليات.",
-        traditionalModernApproach:
-          "نصمم البرمجيات وفق قواعد عملك الحقيقية بواجهات سريعة وواضحة وكود مستقر يسهل صيانته وتطويره.",
-        deliverables: [
-          "أنظمة تشغيلية وبوابات إدارة داخلية مخصصة",
-          "مواقع إلكترونية سريعة ومتعددة اللغات",
-          "تطبيقات ويب وهواتف ذكية مخصصة للاحتياج",
-          "ربط برمجي مع أنظمة الحجز وإدارة العملاء",
+          "تشخيص مركز لتحديد نقاط الضعف التشغيلية، معالجة العقبات التجارية، خفض التكاليف غير الضرورية، ورفع الكفاءة.",
+        capabilities: [
+          "تحديد تحديات الأعمال.",
+          "تحليل نقاط الضعف التشغيلية.",
+          "إيجاد حلول للمشكلات التجارية.",
+          "رفع الكفاءة الإنتاجية.",
+          "رصد التكاليف غير الضرورية ومواطن الهدر.",
+          "وضع خطط تنفيذ عملية.",
         ],
-        outcome: "بنية رقمية مترابطة توفر ساعات العمل الأسبوعية وتعكس احترافية شركتك.",
+        challengesAddressed:
+          "تآكل الهوامش أو تعثر المبادرات غالباً ما ينشأ عن اختناقات هيكلية لا تظهر بوضوح وسط ضغط العمل اليومي.",
+        analyticalMethod:
+          "عبر الفحص من منظور العميل والقيادة نتتبع مصدر الخلل ونحوّله إلى خطة معالجة مرحلية.",
+        typicalDeliverables: [
+          "تقرير التشخيص الجذري للتحديات",
+          "مراجعة التكاليف ومواطن الهدر",
+          "خيارات المعالجة والمفاضلة",
+          "خطة تنفيذ بمسؤوليات واضحة",
+        ],
       },
       {
-        ...gvsContent.engagementsSection.items[3]!,
-        shortLabel: "استشارات النمو",
-        sector: "الاستراتيجية والعمليات",
-        category: "هيكلة العروض والتنفيذ",
-        engagementType: "استشارات مرحلية",
-        confidentialityStatus: "مجال ممارسة",
-        headline: "توجيه تجاري عملي وخطط تنفيذ واضحة عندما يسبق الطلب جاهزية البنية.",
+        ...gvsContent.solutionsSection.categories[3]!,
+        title: "استشارات العملاء الخاصين والجهات الاستثمارية",
         summary:
-          "دعم مباشر من الشريك لتوضيح باقات الخدمات وتنظيم استقبال العملاء وربط التخطيط الاستراتيجي بالتنفيذ اليومي.",
-        bottleneck:
-          "الاتفاقيات الفردية المتفرقة والإجراءات غير المكتوبة تصعّب التفويض والتسعير المنتظم والتوسع.",
-        traditionalModernApproach:
-          "تفكير تجاري مباشر مقترن بمسارات استقبال ومتابعة رقمية حديثة دون عقود استشارية مفتوحة بلا نهاية.",
-        deliverables: [
-          "خطة لهيكلة الخدمات وتسعيرها بوضوح",
-          "مسار منظم لاستقبال العملاء وبدء المشاريع",
-          "خارطة طريق عملية لـ 90 يوماً للعمليات والتقنية",
-          "دعم مباشر في اتخاذ القرارات المحورية",
+          "استشارات استراتيجية وتشغيلية بسرية تامة للعملاء الخاصين ومجموعات الملكية والمكاتب العائلية والجهات الاستثمارية.",
+        capabilities: [
+          "حل المشكلات التجارية للعملاء الخاصين.",
+          "استكشاف الفرص الكامنة داخل الشركات.",
+          "دعم تطوير شركات المحافظ.",
+          "التحسين الاستراتيجي للأعمال.",
+          "التطوير التشغيلي.",
+          "تحديد فرص التوسع والنمو.",
         ],
-        outcome: "مسار عمل عملي قابل للتنفيذ الفوري بملكية كاملة لفريقك.",
+        challengesAddressed:
+          "يحتاج الملاك والجهات الاستثمارية أحياناً إلى شريك تشغيلي مستقل لتقييم الأداء وتطوير الشركات التابعة ورفع جاهزيتها للتوسع.",
+        analyticalMethod:
+          "نعمل بسريّة تامة إلى جانب القيادة لتمييز فرص التحسين التجاري والتشغيلي ووضع أولويات التنفيذ.",
+        typicalDeliverables: [
+          "تقييم الفرص التشغيلية والتجارية",
+          "أولويات تطوير شركات المحافظ",
+          "دراسة مسارات التوسع",
+          "متابعة مرحلية لمعالم التقدم",
+        ],
+        regulatoryNote:
+          "إفصاح: تقدم GVS Consulting استشارات إدارية وتشغيلية واستراتيجية للأعمال فقط، وليست مستشاراً مالياً منظماً ولا تدير أصولاً أو استثمارات.",
       },
     ],
   },
-  philosophySection: {
-    title: "منهجنا في العمل",
-    statements: [
-      { id: "fundamentals", lead: "تتغير الأسواق بسرعة.", emphasis: "والعمليات المنظمة تدوم." },
-      { id: "scale", lead: "كثرة العملاء لا ينبغي أن تربك فريقك —", emphasis: "البنية الصحيحة تحوّلها إلى نمو." },
-      { id: "software", lead: "الاستشارة تحدد الاتجاه.", emphasis: "والأنظمة والمواقع والتطبيقات تنفذه." },
-      { id: "purpose", lead: "لا نبيع التزامات مفتوحة بلا هدف.", emphasis: "نعمل معك حتى تتضح الطريق وتكتمل." },
-    ],
-    marqueeItems: [
-      "استشارات الفنادق والضيافة",
-      "أعمال النقل واللوجستيات",
-      "أنظمة برمجية مخصصة",
-      "مواقع إلكترونية وتطبيقات",
-      "تنفيذ عملي متكامل",
-    ],
-  },
-  advisorySection: {
-    title: "ما نقدمه لك",
+  approachSection: {
+    eyebrow: "منهجية GVS",
+    title: "خمس مراحل منضبطة من التشخيص العميق إلى التطوير المستمر.",
     intro:
-      "دعم واضح ومحدد المراحل يجمع بين استشارات الأعمال التشغيلية وتطوير البرمجيات المخصصة.",
-    services: [
+      "يتبع كل تكليف تسلسلاً تحليلياً يضمن وضوح الرؤية وتوافق الفريق والتنفيذ العملي.",
+    stages: [
       {
         number: "01",
-        title: "استشارات الفنادق والضيافة",
-        description:
-          "مرافقة عملية لترتيب مسارات الضيوف والحجوزات والتنسيق بين الأقسام بما يضمن ثبات الخدمة وسلاسة التشغيل.",
-        triggers: "مناسب عندما يؤدي ارتفاع الإشغال إلى ضغط في التنسيق أو تجربة الضيف.",
-        focusAreas: ["سير العمل وتجربة الضيف", "تنظيم الاستقبال والحجوزات", "تخطيط الطاقة التشغيلية"],
+        name: "الفهم — UNDERSTAND",
+        description: "فهم النشاط وأهدافه وتحدياته الحالية وموقعه في السوق.",
       },
       {
         number: "02",
-        title: "أعمال النقل واللوجستيات",
-        description:
-          "هيكلة عملية لشركات النقل تشمل تنظيم التوزيع وجدولة الرحلات واستقبال الطلبات ووضوح النموذج التجاري.",
-        triggers: "مناسب عندما يكون الطلب قوياً لكن الجدولة والتنسيق يعتمدان على جهد يدوي كبير.",
-        focusAreas: ["التوزيع وتخطيط المسارات", "تدفق طلبات العملاء", "الوضوح التشغيلي"],
+        name: "التحليل — ANALYZE",
+        description: "تحديد نقاط الضعف التشغيلية والفرص التجارية ومجالات التحسين.",
       },
       {
         number: "03",
-        title: "تطوير البرمجيات — الأنظمة والمواقع والتطبيقات",
-        description:
-          "بناء حلول رقمية مصممة خصيصاً لعملك: لوحات تشغيل وإدارة، ومواقع إلكترونية حديثة، ومنصات حجز، وتطبيقات ويب وهواتف ذكية.",
-        triggers: "مناسب عندما لا تلبي البرامج الجاهزة طبيعة عملك أو تحتاج لحضور رقمي متطور.",
-        focusAreas: ["أنظمة الأعمال والبوابات", "مواقع حديثة متعددة اللغات", "تطبيقات الويب والهواتف"],
+        name: "الاستراتيجية — STRATEGIZE",
+        description: "تطوير استراتيجيات منظمة بأولويات وأهداف ومعالم قياس واضحة.",
       },
       {
         number: "04",
-        title: "هيكلة العروض واستشارات النمو",
-        description:
-          "عمل مباشر مع الشريك والمستشار الرئيسي زكريا عثمان لتوضيح الخدمات ومعالجة الاختناقات وتحويل الرؤية إلى خطوات عملية.",
-        triggers: "مناسب لأصحاب الأعمال الباحثين عن شريك عملي يجمع بين الفهم التجاري والتقني.",
-        focusAreas: ["هيكلة الخدمات والأسعار", "خرائط تنفيذ واضحة", "دعم قيادي مباشر"],
+        name: "التنفيذ — EXECUTE",
+        description: "دعم تطبيق الاستراتيجيات المتفق عليها والحلول العملية.",
+      },
+      {
+        number: "05",
+        name: "التقييم والتطوير — EVALUATE & DEVELOP",
+        description: "قياس التقدم وتقييم النتائج وتحديد فرص إضافية للتطوير.",
       },
     ],
-    processHeading: "ثلاث خطوات واضحة",
-    processIntro: "تعاون مرن وقريب بمعالم واضحة من أول حوار وحتى تسليم المشروع.",
-    processSteps: [
+    philosophyEyebrow: "فلسفة المنظور المزدوج",
+    philosophyLead:
+      "نؤمن بأن كل عمل يجب أن يُقيّم من منظورين: منظور العميل ومنظور القيادة.",
+    philosophyFollow:
+      "فهم كلا المنظورين يتيح لنا تحديد منشأ المشكلات، وأين تكمن الفرص، وما الذي يمكن تحسينه.",
+    commercialModel: {
+      eyebrow: "النموذج التجاري",
+      title: "استشارات قائمة على المشاريع والقيمة المتوقعة",
+      description:
+        "تُهيكَل ارتباطاتنا حول نطاق العمل والتعقيد والقيمة التجارية المتوقعة. ويُدار كل مشروع بأهداف ومعالم ومخرجات محددة بوضوح، مع الاتفاق المسبق على الإطار التجاري قبل بدء التنفيذ.",
+      pillarsLabel: "يرتكز كل مشروع على",
+      pillars: [
+        "نطاق العمل",
+        "أهداف العمل",
+        "القيمة المتوقعة",
+        "معالم المشروع",
+        "المخرجات",
+        "خطط التنفيذ",
+      ],
+    },
+  },
+  industriesSection: {
+    eyebrow: "التطبيقات القطاعية",
+    title: "منهجية غير مقيدة بقطاع واحد وقابلة للتطبيق في مجالات متعددة.",
+    intro:
+      "تُعرَّف GVS Consulting بالتفكير الاستراتيجي وتطوير العمليات وحل المشكلات — لا بالانحصار في قطاع واحد. وفيما يلي أمثلة للقطاعات التي يمكن تطبيق منهجيتنا فيها.",
+    disclaimer:
+      "تمثل القطاعات التالية مجالات تطبيق محتملة لقدراتنا التحليلية والتشغيلية، وليست تخصصاً حصرياً أو ادعاءً بمشاريع سابقة مكتملة.",
+    items: [
       {
-        stepNumber: "01",
-        title: "الاستماع والفهم",
-        description: "حوار صريح لتحديد مواضع البطء في التشغيل أو خدمة العملاء أو الأدوات الحالية.",
+        ...gvsContent.industriesSection.items[0]!,
+        name: "الشركات التجارية",
+        summary: "تعزيز نماذج الإيرادات وتكامل المبيعات مع التنفيذ ورفع الكفاءة في الشركات القائمة والنامية.",
+        illustrativeChallenges: "تشتت الإجراءات التجارية أو ارتفاع التكاليف عند توسع العمليات.",
+        methodologyApplication: ["مراجعة العروض وهيكلة الإيرادات", "تدقيق التكاليف وسير العمل", "خارطة طريق عملية للتوسع"],
       },
       {
-        stepNumber: "02",
-        title: "الهيكلة والبناء",
-        description: "نصمم الحل التشغيلي ونبني الأنظمة أو الموقع أو التطبيق الذي يدعمه بكفاءة.",
+        ...gvsContent.industriesSection.items[1]!,
+        name: "شركات التقنية والأعمال الرقمية",
+        summary: "مواءمة استراتيجية النمو والحوكمة التشغيلية وسلاسة التنفيذ في المؤسسات الرقمية.",
+        illustrativeChallenges: "اختلال سير العمل الداخلي أو احتكاكات التوسع بين الفرق.",
+        methodologyApplication: ["تخطيط نماذج الأعمال والتوسع", "تحسين التدفقات وتكامل الأنظمة", "مواءمة القيادة وتجربة العميل"],
       },
       {
-        stepNumber: "03",
-        title: "الإطلاق والتسليم",
-        description: "نتابع التطبيق مع فريقك حتى يعمل كل شيء بسلاسة ويبقى بالكامل تحت ملكيتك.",
+        ...gvsContent.industriesSection.items[2]!,
+        name: "الخدمات المهنية",
+        summary: "تنظيم الطاقة الاستيعابية وهيكلة التسليم وتحسين الكفاءة لدى شركات الخدمات المتخصصة.",
+        illustrativeChallenges: "اعتماد الأداء على أفراد محددين وضعف توحيد الإجراءات.",
+        methodologyApplication: ["هيكلة النطاق والقيمة", "أنظمة العمل الداخلية", "تخطيط القدرة التشغيلية"],
+      },
+      {
+        ...gvsContent.industriesSection.items[3]!,
+        name: "العقارات",
+        summary: "تحسين التنسيق التشغيلي والتقارير وتطوير مسارات النمو عبر الشركات العقارية.",
+        illustrativeChallenges: "تباعد التقارير بين الأصول وبطء التنسيق التشغيلي.",
+        methodologyApplication: ["توحيد إجراءات العمل والتقارير", "التحول الرقمي وتكامل الأنظمة", "تقييم فرص التطوير"],
+      },
+      {
+        ...gvsContent.industriesSection.items[4]!,
+        name: "الأعمال المرتبطة بالاستثمار",
+        summary: "دعم الملاك والمكاتب العائلية في التشخيص التشغيلي وتطوير الشركات التابعة (استشارات أعمال غير تنظيمية).",
+        illustrativeChallenges: "تشتت العمليات بعد الاستحواذ أو فرص نمو غير مستثمرة.",
+        methodologyApplication: ["تشخيص مواطن الضعف والهدر", "أولويات تحسين شركات المحافظ", "تقييم فرص التوسع"],
+      },
+      {
+        ...gvsContent.industriesSection.items[5]!,
+        name: "الضيافة والفنادق",
+        summary: "مثال لقطاع يمكن فيه لتقييم منظور العميل والقيادة وتطوير الأنظمة رفع الاتساق والربحية.",
+        illustrativeChallenges: "فجوات التنسيق بين قنوات الطلب والتشغيل اليومي.",
+        methodologyApplication: ["التقييم من منظور النزيل والقيادة", "تحسين تدفقات العمل اليومية", "تكامل الأنظمة التشغيلية"],
+      },
+      {
+        ...gvsContent.industriesSection.items[6]!,
+        name: "النقل والخدمات اللوجستية",
+        summary: "مثال لقطاع تساهم فيه إعادة هندسة العمليات وتخطيط الموارد والهيكلة التجارية في استقرار الأداء.",
+        illustrativeChallenges: "تعثر التنسيق الإداري وتشتت الجدولة والعمليات.",
+        methodologyApplication: ["تحسين إجراءات الجدولة والتشغيل", "مراجعة الهيكلة التجارية", "التكامل التقني والأنظمة"],
       },
     ],
   },
-  principal: {
-    ...gvsContent.principal,
-    roleTitle: "الشريك والمستشار الرئيسي",
-    portraitCaption: "زكريا عثمان · الشريك والمستشار الرئيسي",
-    headline: "ربط واقع الأعمال التشغيلية بالبرمجيات المخصصة والهيكلة الاستراتيجية الواضحة.",
-    focusStack: [
-      "استشارات الفنادق والضيافة",
-      "أعمال النقل واللوجستيات",
-      "الأنظمة والمواقع والتطبيقات",
-    ],
-    highlightedBiography: [
-      { text: "بقيادة الشريك والمستشار الرئيسي " },
-      { text: "زكريا عثمان", highlighted: true },
-      { text: "، تجمع GVS Consulting بين الاستشارات العملية في " },
-      { text: "إدارة الفنادق وأعمال النقل", highlighted: true },
-      { text: " وبين تطوير " },
-      { text: "الأنظمة والمواقع والتطبيقات المخصصة", highlighted: true },
-      { text: "." },
-    ],
-    biography: [
-      "تعمل العديد من الشركات المتنامية بين مسارين متوازيين: جودة الخدمة الميدانية على الأرض، والأنظمة الرقمية اللازمة لتنسيق العملاء والفرق والتنفيذ اليومي.",
-      "تقوم GVS Consulting بردم هذه الفجوة مباشرة — عبر تنظيم العمليات التجارية وبناء أدوات برمجية موثوقة تواكب طبيعة العمل الفعلية.",
-    ],
-    advisoryPhilosophy:
-      "تقديم حلول عملية قابلة للتطبيق، وبناء برمجيات سهلة ومحببة للاستخدام اليومي، والتركيز على الوضوح الحقيقي بعيداً عن التعقيد.",
-    resumeEntries: [
+  leadershipSection: {
+    eyebrow: "القيادة",
+    title: "قيادة ريادية قائمة على الدقة التحليلية والرؤية طويلة المدى.",
+    intro:
+      "يقود GVS Consulting المؤسسان التزاماً ببناء شركة استشارية مستقلة وموثوقة ترتكز على أساسيات الأعمال والكتمان والتنفيذ العملي.",
+    principlesNote: "تجمع القيادة بين المسؤولية المباشرة والتفكير الاستراتيجي المنظم.",
+    executives: [
       {
-        startYear: "الممارسة",
-        endYear: "الفنادق",
-        role: "استشارات الفنادق والضيافة",
-        organizationOrSector: "تشغيل المنشآت وتجربة الضيوف",
-        summary:
-          "تنظيم عمليات الاستقبال والحجوزات والطاقة الموسمية ومسارات العمل الفندقية لضمان خدمة مريحة ومنضبطة.",
+        name: "Zakaria Osman",
+        role: "Founder & CEO",
+        mandate:
+          "يقود التوجه الاستراتيجي وتطوير الأعمال والمهام الاستشارية ومبادرات النمو طويلة الأجل في GVS Consulting، مع التركيز على اكتشاف الفرص وتحويل التحديات إلى مسارات استراتيجية واضحة.",
+        focusAreas: ["التوجه الاستراتيجي", "تطوير الأعمال", "الاستراتيجية التجارية"],
       },
       {
-        startYear: "الممارسة",
-        endYear: "النقل",
-        role: "أعمال النقل والخدمات اللوجستية",
-        organizationOrSector: "الأسطول والتنقل التجاري",
-        summary:
-          "تطوير آليات استقبال الطلبات وتنظيم التوزيع وجدولة المسارات وبناء وضوح تشغيلي لشركات النقل.",
-      },
-      {
-        startYear: "الهندسة",
-        endYear: "البرمجيات",
-        role: "تطوير البرمجيات — الأنظمة والمواقع والتطبيقات",
-        organizationOrSector: "البنية الرقمية المخصصة",
-        summary:
-          "تصميم وتطوير أنظمة تشغيلية مخصصة، ومواقع إلكترونية حديثة متعددة اللغات، وبوابات عملاء، وتطبيقات ويب وهواتف ذكية.",
-      },
-      {
-        startYear: "الاستشارات",
-        endYear: "الشريك",
-        role: "الشريك والمستشار الرئيسي — استراتيجية الأعمال",
-        organizationOrSector: "GVS Consulting · زكريا عثمان",
-        summary:
-          "استشارات قائمة على المشاريع تجمع بين هيكلة العروض وسير العمل الحديث والتنفيذ التقني حتى تحقيق الأهداف.",
+        name: "Ayub Mumin",
+        role: "Co-Founder & COO",
+        mandate:
+          "يشرف على التطوير التشغيلي وبناء الأنظمة التحليلية وانضباط التسليم وأطر التنفيذ لضمان تحول الاستراتيجيات إلى عمليات فعالة ونتائج ملموسة.",
+        focusAreas: ["التطوير التشغيلي", "الأنظمة والتنفيذ", "هيكلة الإجراءات"],
       },
     ],
-    disciplines: [
-      "استشارات الفنادق والضيافة",
-      "تشغيل النقل واللوجستيات",
-      "أنظمة برمجية مخصصة",
-      "المواقع الإلكترونية والبوابات",
-      "تطبيقات الويب والهواتف",
-      "الهيكلة التشغيلية",
-      "تصميم باقات الخدمات",
-      "تكامل مسارات العمل الرقمية",
+    commitmentsHeading: "مبادئ العمل المؤسسي",
+    commitments: [
+      "موضوعية مستقلة عن القطاعات ترتكز على أساسيات الأعمال السليمة",
+      "تقييم مزدوج من منظور العميل والقيادة في كل مهمة",
+      "مشورة سرية منضبطة بنطاق عمل ومعالم ومخرجات واضحة",
+      "تمييز صادق بين القدرات التحليلية والسجل الموثق",
     ],
-    methodology: {
-      traditional: {
-        eyebrow: "وضوح الأعمال",
-        title: "الاستشارات التشغيلية",
-        items: [
-          "هيكلة عمليات الفنادق وتجربة الضيوف",
-          "تنظيم مسارات النقل والتوزيع",
-          "تصميم واضح للخدمات والتسعير",
-          "تحديد المسؤوليات وآليات التسليم",
-        ],
-      },
-      modern: {
-        eyebrow: "التقنية والبناء",
-        title: "البرمجيات والأنظمة الرقمية",
-        items: [
-          "أنظمة تشغيل وحجوزات مخصصة",
-          "مواقع إلكترونية حديثة ومتعددة اللغات",
-          "تطبيقات ويب وهواتف ذكية مخصصة",
-          "أتمتة وربط برمجي موثوق",
-        ],
-      },
-    },
+    disclosureNote:
+      "انسجاماً مع معايير الشفافية المؤسسية، لا تنشر GVS Consulting قوائم عملاء أو نتائج غير موثقة.",
   },
   contact: {
     ...gvsContent.contact,
-    headline: "لنبدأ بناء خطوتك القادمة معاً.",
+    headline: "لنحدد فرصتك القادمة.",
     supportingCopy:
-      "شاركنا التحدي أو المشروع الذي تعمل عليه — سواء في قطاع الفنادق أو النقل أو تطوير نظام أو موقع أو تطبيق خاص بك.",
-    confidentialityLabel: "تواصل مباشر مع الشريك",
+      "سواء كانت مؤسستك تواجه تحدياً تجارياً، أو تستكشف التوسع، أو تسعى لتحسين العمليات، ترحب GVS Consulting بالحوار حول فرص العمل المشترك.",
+    confidentialityLabel: "استفسار خاص",
     sensitiveDataNotice:
-      "يرجى مشاركة نظرة عامة حول المشروع وتجنب إرسال كلمات المرور أو البيانات المالية أو أرقام الهوية عبر نموذج التواصل.",
+      "يرجى تقديم نبذة عامة عن احتياجك دون إرسال كلمات مرور أو بيانات مالية سرية أو وثائق هوية.",
+    clientTypesHeading: "نرحب بالتواصل مع",
+    welcomedClients: [
+      "الشركات القائمة",
+      "الشركات النامية",
+      "الشركات الناشئة",
+      "المؤسسون والتنفيذيون",
+      "العملاء الخاصون",
+      "المكاتب العائلية (Family Offices)",
+      "شركات الاستثمار",
+      "الشركات الباحثة عن تطوير العمليات أو التوسع",
+    ],
     form: {
-      ...gvsContent.contact.form,
       fullNameLabel: "الاسم الكامل",
-      fullNamePlaceholder: "الاسم الأول واسم العائلة",
+      fullNamePlaceholder: "الاسم",
       emailLabel: "البريد الإلكتروني",
-      emailPlaceholder: "name@company.com",
-      organizationLabel: "الشركة أو المشروع",
-      organizationPlaceholder: "اسم الشركة أو عميل خاص",
-      bottleneckLabel: "كيف يمكننا مساعدتك؟",
-      bottleneckPlaceholder: "اختر مجال الاهتمام",
-      messageLabel: "ملخص المشروع",
-      messagePlaceholder:
-        "اكتب نبذة مختصرة عن نشاطك التجاري أو التحدي الحالي أو النظام الذي ترغب في بنائه...",
+      emailPlaceholder: "you@organization.com",
+      organizationLabel: "الجهة / نوع العميل",
+      organizationPlaceholder: "شركة، مكتب عائلي، جهة استثمارية أو عميل خاص",
+      bottleneckLabel: "مجال الاستفسار",
+      bottleneckPlaceholder: "اختر المحور",
+      bottleneckOptions: gvsContent.contact.form.bottleneckOptions,
+      messageLabel: "نبذة مختصرة",
+      messagePlaceholder: "اذكر أهدافك أو التحدي الحالي أو مجال التعاون المقترح...",
       privacyLabel: "أوافق على سياسة الخصوصية الخاصة بمعالجة استفساري.",
       submitLabel: "إرسال الاستفسار",
       submittingLabel: "جارٍ الإرسال...",
@@ -1187,7 +1296,7 @@ const AR_CONTENT: GvsContent = {
   },
   footer: {
     ...gvsContent.footer,
-    subtitle: "استشارات الفنادق · أعمال النقل · تطوير الأنظمة والمواقع والتطبيقات",
+    subtitle: "استشارات الأعمال · النمو الاستراتيجي · تطوير العمليات · حل المشكلات",
     legalLinks: [{ label: "سياسة الخصوصية", href: "/privacy" }],
   },
 };
@@ -1202,128 +1311,86 @@ export const LOCALIZED_CONTENT: Record<Locale, GvsContent> = {
 export const LOCALIZED_UI: Record<Locale, GvsUiStrings> = {
   en: EN_UI,
   sv: {
+    ...EN_UI,
     navCta: "Kontakta oss",
     openMenuLabel: "Öppna navigeringsmeny",
     closeMenuLabel: "Stäng navigeringsmeny",
     languageLabel: "Språk",
     drawer: {
       closeButton: "Stäng",
-      viewCaseStudy: "Utforska område",
-      theBottleneck: "Utmaningen",
-      approach: "Hur vi löser det",
-      deliverables: "Typiska leveranser",
-      outcome: "Praktiskt resultat",
-      metricsLabel: "Resultat",
-      previousCase: "Föregående",
-      nextCase: "Nästa område",
-      discussSimilar: "Diskutera detta område",
+      exploreScope: "Analys & utmaningar",
+      challengesHeading: "Typer av utmaningar vi adresserar",
+      methodologyHeading: "Analytiskt & operativt arbetssätt",
+      deliverablesHeading: "Strukturerade leveranser",
+      previousItem: "Föregående",
+      nextItem: "Nästa område",
+      discussFocus: "Diskutera detta område",
     },
-    principal: {
-      leadershipBadge: "Partner & Lead Consultant",
-      resumeHeading: "Verksamhets- & Kompetensprofil",
-      disciplinesHeading: "Kärnområden",
-      approachHeading: "Kombinerade styrkor",
-      inquireWithPrincipal: "Kontakta Zakaria Osman",
+    leadership: {
+      cardEyebrow: "GVS LEDNING",
+      inquireLabel: "Kontakta ledningen",
     },
     formFeedback: {
-      validationHeader: "Vänligen kontrollera markerade fält:",
-      requiredError: "Fyll i alla obligatoriska fält.",
+      ...EN_UI.formFeedback,
+      requiredError: "Vänligen fyll i alla obligatoriska fält.",
       nameError: "Ange ditt namn (minst 2 tecken).",
       emailError: "Ange en giltig e-postadress.",
-      orgError: "Ange företagsnamn eller 'Privatperson'.",
-      bottleneckError: "Välj hur vi kan hjälpa till.",
+      orgError: "Ange företagsnamn eller 'Privatkund'.",
+      bottleneckError: "Välj inriktning.",
       messageError: "Skriv en kort beskrivning (minst 20 tecken).",
       privacyError: "Bekräfta integritetspolicyn innan du skickar.",
-      notConfiguredTitle: "Direktmejl ännu inte aktiverat",
-      notConfiguredBody:
-        "Din förfrågan validerades korrekt, men automatisk e-postleverans inväntar SMTP-konfiguration från ägaren.",
       successTitle: "Förfrågan mottagen",
-      successBody: "Tack för ditt meddelande. Zakaria Osman återkommer inom kort.",
-      duplicateTitle: "Redan skickat",
-      duplicateBody:
-        "Ditt meddelande har redan tagits emot. Vänta en stund innan du skickar igen.",
-      errorTitle: "Kunde inte skicka",
-      errorFallback: "Ett fel uppstod. Försök igen om en stund.",
-      sendAnother: "Skicka ett nytt meddelande",
+      successBody: "Tack för att du hör av dig. Ledningen för GVS Consulting återkommer snarast.",
+      sendAnother: "Skicka en ny förfrågan",
       retry: "Försök igen",
       privacyLinkText: "Integritetspolicy",
     },
     footer: {
-      navigationTitle: "Utforska",
+      navigationTitle: "Navigering",
       languagesTitle: "Språk",
       backToTop: "Tillbaka upp",
       rightsReserved: "Alla rättigheter förbehållna.",
     },
     privacyPage: {
+      ...EN_UI.privacyPage,
       backHome: "Tillbaka till GVS Consulting",
       eyebrow: "INTEGRITETSPOLICY",
-      title: "Integritet & Hantering av förfrågningar",
-      subtitle: "Hur GVS Consulting hanterar uppgifter som skickas via kontaktformuläret.",
-      sections: [
-        {
-          heading: "1. Uppgifter vi tar emot",
-          paragraphs: [
-            "Vi samlar endast in den information du själv fyller i formuläret: namn, e-postadress, företag, ämne och projektbeskrivning.",
-          ],
-        },
-        {
-          heading: "2. Hur uppgifterna används",
-          paragraphs: [
-            "Informationen används uteslutande för att besvara din förfrågan och bedöma hur vi kan hjälpa er verksamhet.",
-          ],
-        },
-        {
-          heading: "3. Säkerhet & Skydd",
-          paragraphs: [
-            "Alla fält kontrolleras på servern, skyddas mot skräppost och överförs krypterat via HTTPS. Skicka aldrig känsliga lösenord eller kontouppgifter via formuläret.",
-          ],
-        },
-      ],
+      title: "Integritet & hantering av förfrågningar",
+      subtitle: "Hur GVS Consulting behandlar meddelanden via kontaktformuläret.",
     },
   },
   nl: {
-    navCta: "Neem contact op",
+    ...EN_UI,
+    navCta: "Contact",
     openMenuLabel: "Navigatiemenu openen",
     closeMenuLabel: "Navigatiemenu sluiten",
     languageLabel: "Taal",
     drawer: {
       closeButton: "Sluiten",
-      viewCaseStudy: "Bekijk aanpak",
-      theBottleneck: "De uitdaging",
-      approach: "Onze werkwijze",
-      deliverables: "Concreet resultaat",
-      outcome: "Praktische opbrengst",
-      metricsLabel: "Resultaten",
-      previousCase: "Vorige",
-      nextCase: "Volgende focus",
-      discussSimilar: "Bespreek dit onderwerp",
+      exploreScope: "Analyse & vraagstukken",
+      challengesHeading: "Typen uitdagingen die wij aanpakken",
+      methodologyHeading: "Analytische & operationele aanpak",
+      deliverablesHeading: "Projectresultaten",
+      previousItem: "Vorige",
+      nextItem: "Volgende praktijk",
+      discussFocus: "Bespreek dit onderwerp",
     },
-    principal: {
-      leadershipBadge: "Partner & Lead Consultant",
-      resumeHeading: "Praktijk- & Ervaringsprofiel",
-      disciplinesHeading: "Kerngebieden",
-      approachHeading: "Gecombineerde expertise",
-      inquireWithPrincipal: "Spreek met Zakaria Osman",
+    leadership: {
+      cardEyebrow: "GVS LEIDERSCHAP",
+      inquireLabel: "Contact met directie",
     },
     formFeedback: {
-      validationHeader: "Controleer de gemarkeerde velden:",
+      ...EN_UI.formFeedback,
       requiredError: "Vul alle verplichte velden in.",
       nameError: "Vul uw naam in (minimaal 2 tekens).",
       emailError: "Vul een geldig e-mailadres in.",
-      orgError: "Vul uw bedrijfsnaam of 'Particulier' in.",
-      bottleneckError: "Selecteer waarmee wij kunnen helpen.",
-      messageError: "Geef een korte toelichting van minimaal 20 tekens.",
+      orgError: "Vul uw organisatie of 'Privékliënt' in.",
+      bottleneckError: "Selecteer een onderwerp.",
+      messageError: "Geef een korte toelichting (minimaal 20 tekens).",
       privacyError: "Ga akkoord met de privacyverklaring voordat u verzendt.",
-      notConfiguredTitle: "E-mailverzending nog niet geconfigureerd",
-      notConfiguredBody:
-        "Uw aanvraag is gecontroleerd, maar live e-mailaflevering wacht op SMTP-instellingen door de eigenaar.",
       successTitle: "Aanvraag ontvangen",
-      successBody: "Bedankt voor uw bericht. Zakaria Osman neemt spoedig contact met u op.",
-      duplicateTitle: "Al verzonden",
-      duplicateBody: "Uw bericht is al ontvangen. Wacht even voordat u nogmaals verzendt.",
-      errorTitle: "Verzenden mislukt",
-      errorFallback: "Het bericht kon nu niet worden verzonden. Probeer het later opnieuw.",
-      sendAnother: "Nog een bericht sturen",
+      successBody: "Bedankt voor uw bericht. De leiding van GVS Consulting neemt spoedig contact op.",
+      sendAnother: "Nog een aanvraag versturen",
       retry: "Opnieuw proberen",
       privacyLinkText: "Privacyverklaring",
     },
@@ -1334,75 +1401,52 @@ export const LOCALIZED_UI: Record<Locale, GvsUiStrings> = {
       rightsReserved: "Alle rechten voorbehouden.",
     },
     privacyPage: {
+      ...EN_UI.privacyPage,
       backHome: "Terug naar GVS Consulting",
       eyebrow: "PRIVACYVERKLARING",
-      title: "Privacy & Verwerking van aanvragen",
+      title: "Privacy & verwerking van aanvragen",
       subtitle: "Hoe GVS Consulting omgaat met berichten via het contactformulier.",
-      sections: [
-        {
-          heading: "1. Welke gegevens wij verwerken",
-          paragraphs: [
-            "Wij ontvangen uitsluitend de gegevens die u zelf invult: naam, e-mailadres, organisatie, onderwerp en toelichting.",
-          ],
-        },
-        {
-          heading: "2. Doel van de verwerking",
-          paragraphs: [
-            "Uw gegevens worden alleen gebruikt om uw vraag te beantwoorden en de mogelijkheden voor samenwerking te bespreken.",
-          ],
-        },
-        {
-          heading: "3. Beveiliging",
-          paragraphs: [
-            "Invoer wordt server-side gevalideerd, beschermd tegen misbruik en versleuteld verzonden via HTTPS. Deel geen wachtwoorden of betaalgegevens.",
-          ],
-        },
-      ],
     },
   },
   ar: {
-    navCta: "تواصل معنا",
+    ...EN_UI,
+    navCta: "تواصل",
     openMenuLabel: "فتح قائمة التنقل",
-    closeMenuLabel: "إغلاق قائمة التنقل",
+    closeMenuLabel: "إغلاق القائمة",
     languageLabel: "اللغة",
     drawer: {
       closeButton: "إغلاق",
-      viewCaseStudy: "استعراض المجال",
-      theBottleneck: "التحدي",
-      approach: "منهجية الحل",
-      deliverables: "المخرجات الأساسية",
-      outcome: "النتيجة العملية",
-      metricsLabel: "المؤشرات",
-      previousCase: "السابق",
-      nextCase: "المجال التالي",
-      discussSimilar: "ناقش هذا المجال",
+      exploreScope: "النطاق التحليلي والتحديات",
+      challengesHeading: "أنواع التحديات التي نعالجها",
+      methodologyHeading: "المنهجية التحليلية والتشغيلية",
+      deliverablesHeading: "المخرجات المهيكلة",
+      previousItem: "السابق",
+      nextItem: "المجال التالي",
+      discussFocus: "ناقش هذا المجال",
     },
-    principal: {
-      leadershipBadge: "الشريك والمستشار الرئيسي",
-      resumeHeading: "ملف الممارسة والقدرات",
-      disciplinesHeading: "مجالات الممارسة الأساسية",
-      approachHeading: "تكامل الخبرات",
-      inquireWithPrincipal: "تواصل مع زكريا عثمان",
+    leadership: {
+      cardEyebrow: "قيادة GVS",
+      inquireLabel: "تواصل مع القيادة",
     },
     formFeedback: {
-      validationHeader: "يرجى مراجعة الحقول الموضحة:",
-      requiredError: "يرجى إكمال جميع الحقول المطلوبة.",
+      ...EN_UI.formFeedback,
+      requiredError: "يرجى استكمال جميع الحقول المطلوبة.",
       nameError: "يرجى إدخال الاسم (حرفان على الأقل).",
       emailError: "يرجى إدخال بريد إلكتروني صحيح.",
-      orgError: "يرجى إدخال اسم الشركة أو 'عميل خاص'.",
-      bottleneckError: "يرجى اختيار مجال المساعدة المطلوب.",
+      orgError: "يرجى إدخال اسم الجهة أو 'عميل خاص'.",
+      bottleneckError: "يرجى اختيار مجال الاستفسار.",
       messageError: "يرجى كتابة نبذة لا تقل عن 20 حرفاً.",
       privacyError: "يرجى الموافقة على إشعار الخصوصية قبل الإرسال.",
       notConfiguredTitle: "إرسال البريد المباشر قيد التفعيل",
       notConfiguredBody:
         "تم التحقق من صحة بياناتك بنجاح، غير أن تفعيل الإرسال الفوري ينتظر إعداد خادم البريد من قِبل مالك الموقع.",
-      successTitle: "تم استلام رسالتك بنجاح",
-      successBody: "شكراً لتواصلك. سيقوم زكريا عثمان بمراجعة رسالتك والرد عليك قريباً.",
+      successTitle: "تم استلام الاستفسار",
+      successBody: "شكراً لتواصلك مع GVS Consulting. ستتم مراجعة رسالتك والرد عليك قريباً.",
       duplicateTitle: "تم الإرسال مسبقاً",
       duplicateBody: "لقد استلمنا رسالتك بالفعل. يرجى الانتظار قليلاً قبل إعادة الإرسال.",
       errorTitle: "تعذر الإرسال",
       errorFallback: "تعذر إتمام الطلب حالياً. يرجى المحاولة مرة أخرى بعد قليل.",
-      sendAnother: "إرسال رسالة أخرى",
+      sendAnother: "إرسال استفسار آخر",
       retry: "إعادة المحاولة",
       privacyLinkText: "سياسة الخصوصية",
     },
@@ -1413,30 +1457,11 @@ export const LOCALIZED_UI: Record<Locale, GvsUiStrings> = {
       rightsReserved: "جميع الحقوق محفوظة.",
     },
     privacyPage: {
+      ...EN_UI.privacyPage,
       backHome: "العودة إلى GVS Consulting",
       eyebrow: "سياسة الخصوصية",
       title: "الخصوصية ومعالجة الاستفسارات",
       subtitle: "كيف تتعامل GVS Consulting مع الرسائل الواردة عبر نموذج التواصل.",
-      sections: [
-        {
-          heading: "1. البيانات التي نجمعها",
-          paragraphs: [
-            "نجمع فقط البيانات التي تدخلها طوعاً في نموذج التواصل: الاسم، البريد الإلكتروني، الشركة أو المشروع، مجال الاهتمام، وملخص الاستفسار.",
-          ],
-        },
-        {
-          heading: "2. الغرض من الاستخدام",
-          paragraphs: [
-            "تُستخدم هذه المعلومات حصراً لفهم طلبك والرد عليه وتقييم مدى ملاءمة خدماتنا لمشروعك.",
-          ],
-        },
-        {
-          heading: "3. الأمان وحماية البيانات",
-          paragraphs: [
-            "تتم مراجعة المدخلات وتنقيتها على الخادم وحمايتها من الإرسال الآلي عبر HTTPS. يرجى عدم إرسال كلمات المرور أو البيانات الحساسة في رسالتك الأولية.",
-          ],
-        },
-      ],
     },
   },
 };

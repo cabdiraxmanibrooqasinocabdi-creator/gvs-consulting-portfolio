@@ -74,7 +74,7 @@ export function IntroCurtain({ phase, onSkip }: IntroCurtainProps) {
             }
           >
             <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-slate-sage">
-              GVS CONSULTING · ADVISORY &amp; SYSTEMS
+              GVS CONSULTING · BUSINESS ADVISORY
             </span>
             <button
               type="button"
@@ -111,7 +111,7 @@ export function IntroCurtain({ phase, onSkip }: IntroCurtainProps) {
             }
           >
             <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-slate-sage">
-              HOTEL · TRANSPORT · SOFTWARE
+              STRATEGY · OPERATIONS · GROWTH
             </span>
             <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-forest">
               EN · SV · NL · AR

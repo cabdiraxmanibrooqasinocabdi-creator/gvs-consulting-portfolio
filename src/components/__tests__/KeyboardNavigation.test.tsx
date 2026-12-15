@@ -2,8 +2,8 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { Navigation } from "@/components/Navigation";
-import { AdvisorySection } from "@/sections/AdvisorySection";
 import { gvsContent } from "@/data/gvsContent";
+import { IndustriesSection } from "@/sections/IndustriesSection";
 
 describe("Keyboard Navigation & Disclosure Accessibility", () => {
   it("opens mobile menu dialog and restores state cleanly on Escape", async () => {
@@ -32,27 +32,20 @@ describe("Keyboard Navigation & Disclosure Accessibility", () => {
     });
   });
 
-  it("toggles AdvisorySection service panels via keyboard activation and updates aria-expanded", async () => {
+  it("toggles IndustriesSection rows via keyboard activation and updates aria-expanded", async () => {
     const user = userEvent.setup();
-    render(
-      <AdvisorySection
-        title={gvsContent.advisorySection.title}
-        intro={gvsContent.advisorySection.intro}
-        services={gvsContent.advisorySection.services}
-        processHeading={gvsContent.advisorySection.processHeading}
-        processIntro={gvsContent.advisorySection.processIntro}
-        processSteps={gvsContent.advisorySection.processSteps}
-      />
-    );
+    render(<IndustriesSection industries={gvsContent.industriesSection} />);
 
-    const secondService = gvsContent.advisorySection.services[1]!;
-    const trigger = screen.getByRole("button", { name: secondService.title });
+    const secondSector = gvsContent.industriesSection.items[1]!;
+    const trigger = screen.getByRole("button", { name: secondSector.name });
     expect(trigger).toHaveAttribute("aria-expanded", "false");
 
     trigger.focus();
     await user.keyboard("{Enter}");
     expect(trigger).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByText(secondService.triggers)).toBeInTheDocument();
+    expect(
+      screen.getByText(secondSector.illustrativeChallenges)
+    ).toBeInTheDocument();
 
     await user.keyboard(" ");
     await vi.waitFor(() => {

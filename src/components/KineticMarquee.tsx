@@ -24,7 +24,7 @@ export function KineticMarquee({ items, className = "" }: KineticMarqueeProps) {
                 className="flex items-center gap-8 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.22em] text-canvas/85"
               >
                 <span>{item}</span>
-                <span aria-hidden="true" className="text-[#B4E0C9]">
+                <span aria-hidden="true" className="text-[#C8CAC6]">
                   /
                 </span>
               </span>

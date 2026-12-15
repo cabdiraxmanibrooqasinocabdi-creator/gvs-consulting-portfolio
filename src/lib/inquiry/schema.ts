@@ -2,16 +2,13 @@ import { z } from "zod";
 import type { BottleneckOption } from "@/types/gvs";
 
 export const BOTTLENECK_OPTIONS = [
-  "Hotel & hospitality operations",
-  "Transport & logistics workflows",
-  "Software, systems, websites or apps",
-  "Demand exceeds current capacity",
-  "Products or services need restructuring",
-  "Operational bottlenecks",
-  "Marketing workflow improvements",
-  "Strategic business direction",
-  "Private individual advisory",
-  "Other",
+  "Business & expansion strategy",
+  "Systems & operational development",
+  "Business problem solving & efficiency",
+  "Private client or portfolio advisory",
+  "Market analysis & new opportunities",
+  "Workflow & digital transformation",
+  "General advisory inquiry",
 ] as const satisfies readonly BottleneckOption[];
 
 /**

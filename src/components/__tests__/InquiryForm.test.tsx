@@ -10,22 +10,22 @@ describe("InquiryForm", () => {
   });
 
   async function fillValidForm(user: ReturnType<typeof userEvent.setup>) {
-    await user.type(screen.getByLabelText(/Your Name/i), "Alex Andersson");
+    await user.type(screen.getByLabelText(/Full Name/i), "Alex Andersson");
     await user.type(
       screen.getByLabelText(/Email Address/i),
-      "alex@nordichotel.example"
+      "alex@enterprise.example"
     );
     await user.type(
-      screen.getByLabelText(/Company or Project/i),
-      "Nordic Hospitality"
+      screen.getByLabelText(/Organization/i),
+      "Nordic Holdings AB"
     );
     await user.selectOptions(
-      screen.getByLabelText(/Primary Focus/i),
-      "Hotel & hospitality operations"
+      screen.getByLabelText(/Primary Inquiry Area/i),
+      "Business & expansion strategy"
     );
     await user.type(
-      screen.getByLabelText(/Project Overview/i),
-      "We need structured front-office workflows and a custom direct booking web portal."
+      screen.getByLabelText(/Brief Context/i),
+      "We are evaluating market expansion options and seeking operational structure before scaling."
     );
     await user.click(screen.getByRole("checkbox"));
   }
@@ -40,7 +40,7 @@ describe("InquiryForm", () => {
       />
     );
 
-    await user.click(screen.getByRole("button", { name: /Send Inquiry/i }));
+    await user.click(screen.getByRole("button", { name: /Submit Inquiry/i }));
 
     expect(
       await screen.findByText(/Please complete all required fields/i)
@@ -77,7 +77,7 @@ describe("InquiryForm", () => {
     );
 
     await fillValidForm(user);
-    await user.click(screen.getByRole("button", { name: /Send Inquiry/i }));
+    await user.click(screen.getByRole("button", { name: /Submit Inquiry/i }));
 
     const alert = await screen.findByRole("alert");
     expect(alert).toHaveTextContent(/not yet configured/i);
@@ -106,7 +106,7 @@ describe("InquiryForm", () => {
     );
 
     await fillValidForm(user);
-    await user.click(screen.getByRole("button", { name: /Send Inquiry/i }));
+    await user.click(screen.getByRole("button", { name: /Submit Inquiry/i }));
 
     await waitFor(() => {
       expect(screen.getByRole("status")).toHaveTextContent(

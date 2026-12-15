@@ -1,34 +1,34 @@
 :root {
-  /* Core Brand Surfaces — Cotton Paper White × Deep Forest Green */
-  --gvs-bg-canvas: #F7F8F5;
-  --gvs-bg-canvas-rgb: 247 248 245;
+  /* Core Institutional Surfaces — Warm Alabaster Paper × Obsidian Ink */
+  --gvs-bg-canvas: #F6F6F4;
+  --gvs-bg-canvas-rgb: 246 246 244;
   --gvs-bg-pure: #FFFFFF;
   --gvs-bg-pure-rgb: 255 255 255;
-  --gvs-bg-mist: #EEF2EE;
-  --gvs-bg-mist-rgb: 238 242 238;
+  --gvs-bg-mist: #ECECE8;
+  --gvs-bg-mist-rgb: 236 236 232;
 
-  /* Forest Green Identity Spectrum */
-  --gvs-forest: #123828;
-  --gvs-forest-rgb: 18 56 40;
-  --gvs-emerald: #1D563E;
-  --gvs-emerald-rgb: 29 86 62;
-  --gvs-leaf: #2E7D5B;
-  --gvs-leaf-rgb: 46 125 91;
-  --gvs-mint: #E2ECE6;
-  --gvs-mint-rgb: 226 236 230;
+  /* Monochrome & Neutral Architectural Palette */
+  --gvs-forest: #0D0E10;
+  --gvs-forest-rgb: 13 14 16;
+  --gvs-emerald: #1E2024;
+  --gvs-emerald-rgb: 30 32 36;
+  --gvs-leaf: #52565E;
+  --gvs-leaf-rgb: 82 86 94;
+  --gvs-mint: #E4E5E2;
+  --gvs-mint-rgb: 228 229 226;
 
   /* Ink & Copy Hierarchy */
-  --gvs-ink: #111C17;
-  --gvs-ink-rgb: 17 28 23;
-  --gvs-slate-sage: #495A50;
-  --gvs-slate-sage-rgb: 73 90 80;
-  --gvs-light-ivory: #F7F8F5;
-  --gvs-light-mint: #C6D9CE;
+  --gvs-ink: #0D0E10;
+  --gvs-ink-rgb: 13 14 16;
+  --gvs-slate-sage: #4E525A;
+  --gvs-slate-sage-rgb: 78 82 90;
+  --gvs-light-ivory: #F6F6F4;
+  --gvs-light-mint: #C8CAC6;
 
   /* Architectural 1px Dividers */
-  --gvs-border: rgba(18, 56, 40, 0.14);
-  --gvs-border-strong: rgba(18, 56, 40, 0.32);
-  --gvs-border-light: rgba(247, 248, 245, 0.22);
+  --gvs-border: rgba(13, 14, 16, 0.13);
+  --gvs-border-strong: rgba(13, 14, 16, 0.32);
+  --gvs-border-light: rgba(246, 246, 244, 0.22);
 
   /* Typography Families */
   --font-display: "Instrument Serif", "Cormorant Garamond", Georgia, serif;

@@ -40,7 +40,7 @@
   }
 
   ::selection {
-    background-color: rgba(18, 56, 40, 0.16);
+    background-color: rgba(13, 14, 16, 0.14);
     color: var(--gvs-forest);
   }
 
@@ -106,7 +106,7 @@ html[dir="rtl"] .gvs-book-indent {
 [data-forest-surface="true"] .gvs-swap-back,
 [data-forest-header="true"] .gvs-swap-back,
 .bg-forest .gvs-swap-back {
-  color: #B4E0C9;
+  color: #D4D6D2;
 }
 
 .group:hover .gvs-swap-char,

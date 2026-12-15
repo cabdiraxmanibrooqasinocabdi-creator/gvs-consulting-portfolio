@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 export const runtime = "edge";
 
 export const alt =
-  "GVS Consulting — Hotel, Transport & Software Systems Advisory";
+  "GVS Consulting — Business Advisory, Strategic Growth & Operational Development";
 export const size = {
   width: 1200,
   height: 630,
@@ -20,10 +20,10 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#F7F8F5",
-          color: "#111C17",
+          backgroundColor: "#F6F6F4",
+          color: "#0D0E10",
           padding: "64px 72px",
-          border: "1px solid rgba(18, 56, 40, 0.16)",
+          border: "1px solid rgba(13, 14, 16, 0.14)",
           fontFamily: "Georgia, serif",
         }}
       >
@@ -33,7 +33,7 @@ export default function OpenGraphImage() {
             justifyContent: "space-between",
             alignItems: "center",
             width: "100%",
-            borderBottom: "1px solid rgba(18, 56, 40, 0.16)",
+            borderBottom: "1px solid rgba(13, 14, 16, 0.14)",
             paddingBottom: "22px",
           }}
         >
@@ -41,8 +41,8 @@ export default function OpenGraphImage() {
             style={{
               fontSize: 28,
               letterSpacing: "0.14em",
-              color: "#123828",
-              border: "1px solid #123828",
+              color: "#0D0E10",
+              border: "1px solid #0D0E10",
               padding: "6px 24px",
             }}
           >
@@ -52,11 +52,11 @@ export default function OpenGraphImage() {
             style={{
               fontSize: 15,
               letterSpacing: "0.22em",
-              color: "#495A50",
+              color: "#4E525A",
               fontFamily: "monospace",
             }}
           >
-            HOTEL · TRANSPORT · SYSTEMS, WEBSITES &amp; APPS
+            BUSINESS ADVISORY · STRATEGY · OPERATIONS · PROBLEM SOLVING
           </div>
         </div>
 
@@ -72,25 +72,24 @@ export default function OpenGraphImage() {
             style={{
               fontSize: 64,
               lineHeight: 1.06,
-              color: "#111C17",
+              color: "#0D0E10",
               fontWeight: 400,
             }}
           >
-            Operations organized with care.{" "}
-            <span style={{ color: "#123828", fontStyle: "italic" }}>
-              Systems, websites, and apps built in-house.
+            Strategic Thinking. Practical Solutions.{" "}
+            <span style={{ color: "#1E2024", fontStyle: "italic" }}>
+              Sustainable Growth.
             </span>
           </div>
           <div
             style={{
               fontSize: 22,
               lineHeight: 1.45,
-              color: "#495A50",
+              color: "#4E525A",
               fontFamily: "sans-serif",
             }}
           >
-            Partner &amp; Lead Consultant Zakaria Osman · English · Svenska ·
-            Nederlands · العربية
+            Independent Business Advisory · English · Svenska · Nederlands · العربية
           </div>
         </div>
 
@@ -99,11 +98,11 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "1px solid rgba(18, 56, 40, 0.16)",
+            borderTop: "1px solid rgba(13, 14, 16, 0.14)",
             paddingTop: "22px",
             fontSize: 15,
             letterSpacing: "0.2em",
-            color: "#123828",
+            color: "#0D0E10",
             fontFamily: "monospace",
           }}
         >

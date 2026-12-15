@@ -65,7 +65,7 @@ export function MobileNavigation({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22, ease: "easeOut" }}
-          className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-canvas px-6 py-5 lg:hidden"
+          className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-canvas px-6 py-5 xl:hidden"
         >
           {/* Top Bar */}
           <div className="flex items-center justify-between border-b border-hairline pb-4">
@@ -90,9 +90,9 @@ export function MobileNavigation({
             </button>
           </div>
 
-          {/* Typographic Language Selector */}
-          <div className="border-b border-hairline py-5">
-            <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-sage">
+          {/* Language Selector */}
+          <div className="border-b border-hairline py-4">
+            <p className="mb-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-sage">
               {ui.languageLabel}
             </p>
             <div className="grid grid-cols-2 border-s border-t border-hairline">
@@ -104,7 +104,7 @@ export function MobileNavigation({
                     type="button"
                     onClick={() => setLocale(loc.code)}
                     aria-pressed={selected}
-                    className={`flex min-h-[44px] items-center justify-between border-b border-e border-hairline px-3.5 py-2 text-xs transition-colors ${
+                    className={`flex min-h-[42px] items-center justify-between border-b border-e border-hairline px-3.5 py-2 text-xs transition-colors ${
                       selected
                         ? "bg-forest font-semibold text-canvas"
                         : "bg-pure text-ink hover:bg-mist"
@@ -120,11 +120,8 @@ export function MobileNavigation({
             </div>
           </div>
 
-          {/* Chapter Links */}
-          <nav
-            aria-label="Mobile chapters"
-            className="flex flex-1 flex-col justify-center py-6"
-          >
+          {/* All 7 Chapter Links */}
+          <nav aria-label="Mobile chapters" className="flex flex-1 flex-col justify-center py-4">
             <ul className="divide-y divide-hairline">
               {chapters.map((chapter, idx) => {
                 const isActive = activeChapterId === chapter.id;
@@ -133,20 +130,20 @@ export function MobileNavigation({
                     key={chapter.id}
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.04 + idx * 0.03, duration: 0.25 }}
+                    transition={{ delay: 0.03 + idx * 0.025, duration: 0.24 }}
                   >
                     <a
                       href={`#${chapter.id}`}
                       onClick={(e) => handleLinkSelect(e, `#${chapter.id}`)}
-                      className="flex min-h-[54px] items-center justify-between py-3 text-start transition-colors"
+                      className="flex min-h-[48px] items-center justify-between py-2.5 text-start transition-colors"
                     >
                       <span className="flex items-baseline gap-4">
                         <span className="font-mono text-xs text-leaf">
                           {chapter.number}
                         </span>
                         <span
-                          className={`font-display text-3xl font-normal ${
-                            isActive ? "text-forest" : "text-ink"
+                          className={`font-display text-2xl sm:text-3xl font-normal ${
+                            isActive ? "font-medium text-forest" : "text-ink"
                           }`}
                         >
                           {chapter.label}
@@ -168,7 +165,7 @@ export function MobileNavigation({
             <a
               href="#contact"
               onClick={(e) => handleLinkSelect(e, "#contact")}
-              className="flex min-h-[50px] w-full items-center justify-center bg-forest px-6 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-canvas transition-colors hover:bg-emerald"
+              className="flex min-h-[48px] w-full items-center justify-center bg-forest px-6 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-canvas transition-colors hover:bg-emerald"
             >
               {ui.navCta}
             </a>

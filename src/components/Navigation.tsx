@@ -16,8 +16,9 @@ interface NavigationProps {
 }
 
 /**
- * Unboxed European editorial header with always-visible 1-tap EN/SV/NL/AR
- * switching on both mobile phones and desktop viewports.
+ * Institutional monochrome navigation header displaying the calligraphic GVS oval seal,
+ * 7-chapter inline index on wide desktops (`>= 1280px`), 1-tap EN/SV/NL/AR switching,
+ * and responsive full-screen drawer trigger on mobile/tablet viewports.
  */
 export function Navigation({
   brandName,
@@ -46,11 +47,27 @@ export function Navigation({
             : "border-hairline bg-canvas/95 text-ink"
         }`}
       >
-        <div className="mx-auto flex h-[64px] sm:h-[68px] max-w-editorial items-center justify-between gap-2 px-4 sm:px-8 lg:grid lg:grid-cols-12 lg:gap-4 lg:px-12 xl:px-14">
-          {/* Desktop Left: Bare Section Links */}
+        <div className="mx-auto flex h-[64px] max-w-editorial items-center justify-between gap-3 px-4 sm:h-[68px] sm:px-8 xl:px-12">
+          {/* Brand Mark */}
+          <div className="flex shrink-0 items-center">
+            <a
+              href="#overview"
+              aria-label={`${brandName} — ${chapters[0]?.label ?? "Overview"}`}
+              className="inline-flex min-h-[44px] items-center py-1 transition-opacity hover:opacity-80"
+            >
+              <GvsLogo
+                variant="monogram"
+                tone={isOverForest ? "light" : "dark"}
+                className="h-7 w-auto sm:h-8"
+                decorative
+              />
+            </a>
+          </div>
+
+          {/* Wide Desktop Inline 7-Chapter Links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-5 lg:col-span-5 lg:flex xl:gap-6"
+            className="hidden items-center gap-3.5 xl:flex 2xl:gap-5"
           >
             {navChapters.map((chapter) => {
               const isActive = activeChapterId === chapter.id;
@@ -59,23 +76,23 @@ export function Navigation({
                   key={chapter.id}
                   href={`#${chapter.id}`}
                   aria-current={isActive ? "location" : undefined}
-                  className={`group inline-flex min-h-[38px] items-center gap-1.5 border-b py-1 text-[12px] font-medium tracking-[0.02em] whitespace-nowrap transition-colors ${
+                  className={`group inline-flex min-h-[38px] items-center gap-1 border-b py-1 text-[11.5px] font-medium tracking-[0.01em] whitespace-nowrap transition-colors ${
                     isOverForest
                       ? isActive
                         ? "border-canvas text-canvas"
                         : "border-transparent text-canvas/75 hover:text-canvas"
                       : isActive
-                        ? "border-forest text-forest font-semibold"
+                        ? "border-forest font-semibold text-forest"
                         : "border-transparent text-slate-sage hover:text-forest"
                   }`}
                 >
                   <span
-                    className={`font-mono text-[10px] ${
+                    className={`font-mono text-[9.5px] ${
                       isOverForest
-                        ? "text-[#B4E0C9]"
+                        ? "text-[#D4D6D2]"
                         : isActive
-                          ? "text-leaf"
-                          : "text-slate-sage/65"
+                          ? "text-forest"
+                          : "text-slate-sage/60"
                     }`}
                   >
                     {chapter.number}
@@ -86,33 +103,20 @@ export function Navigation({
             })}
           </nav>
 
-          {/* Center (Desktop) / Start (Mobile): Calligraphic Oval GVS Mark */}
-          <div className="flex items-center lg:col-span-2 lg:justify-center">
-            <a
-              href="#overview"
-              aria-label={`${brandName} — ${chapters[0]?.label ?? "Overview"}`}
-              className="inline-flex min-h-[44px] items-center py-1 transition-opacity hover:opacity-80"
-            >
-              <GvsLogo
-                variant="monogram"
-                tone={isOverForest ? "light" : "dark"}
-                className="h-7 sm:h-8 w-auto"
-                decorative
-              />
-            </a>
-          </div>
-
-          {/* Right: 1-Tap EN / SV / NL / AR Language Bar (visible on phones & desktop) + CTA + Menu */}
-          <div className="flex items-center justify-end gap-2.5 sm:gap-5 lg:col-span-5">
+          {/* Right: 1-Tap EN / SV / NL / AR Switcher + CTA + Drawer Trigger */}
+          <div className="flex shrink-0 items-center justify-end gap-2.5 sm:gap-4">
             <div
               role="group"
               aria-label={ui.languageLabel}
-              className="inline-flex items-center gap-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.12em]"
+              className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.1em] sm:text-[11px] sm:tracking-[0.12em]"
             >
               {SUPPORTED_LOCALES.map((loc, idx) => {
                 const selected = locale === loc.code;
                 return (
-                  <span key={loc.code} className="inline-flex items-center gap-1 sm:gap-1.5">
+                  <span
+                    key={loc.code}
+                    className="inline-flex items-center gap-1 sm:gap-1.5"
+                  >
                     {idx > 0 && (
                       <span
                         aria-hidden="true"
@@ -145,7 +149,7 @@ export function Navigation({
 
             <a
               href="#contact"
-              className={`group/cta hidden md:inline-flex min-h-[40px] items-center px-5 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] whitespace-nowrap transition-colors ${
+              className={`group/cta hidden min-h-[38px] items-center px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] whitespace-nowrap transition-colors sm:inline-flex ${
                 isOverForest
                   ? "bg-canvas text-forest hover:bg-mint"
                   : "bg-forest text-canvas hover:bg-emerald"
@@ -160,7 +164,7 @@ export function Navigation({
               aria-label={ui.openMenuLabel}
               aria-expanded={mobileOpen}
               aria-controls="mobile-editorial-drawer"
-              className={`inline-flex min-h-[42px] min-w-[42px] items-center justify-center border transition-colors lg:hidden ${
+              className={`inline-flex min-h-[42px] min-w-[42px] items-center justify-center border transition-colors xl:hidden ${
                 isOverForest
                   ? "border-canvas/30 text-canvas"
                   : "border-hairline bg-pure text-ink hover:border-forest"

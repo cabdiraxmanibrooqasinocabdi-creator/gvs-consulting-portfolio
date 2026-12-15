@@ -9,10 +9,11 @@ export interface LocaleConfig {
 
 export type ChapterId =
   | "overview"
-  | "engagements"
-  | "philosophy"
-  | "advisory"
-  | "principal"
+  | "about"
+  | "solutions"
+  | "approach"
+  | "industries"
+  | "leadership"
   | "contact";
 
 export interface ChapterDefinition {
@@ -37,37 +38,14 @@ export interface AuthorityPillar {
   detail: string;
 }
 
-export interface HeroFocusOption {
-  id: string;
-  label: string;
-  detail: string;
-}
-
 export interface HeroContent {
   eyebrow: string;
   headlinePrimary: string;
   headlineAccent: string;
-  subheadline: string;
+  paragraphs: readonly string[];
   primaryCtaLabel: string;
   secondaryCtaLabel: string;
-  focusOptions: readonly HeroFocusOption[];
   pillars: readonly AuthorityPillar[];
-}
-
-export type EngagementPublicationMode =
-  | "illustrative_scenario"
-  | "verified_engagement";
-
-export type EngagementPlateType =
-  | "hotel-advisory"
-  | "transport-operations"
-  | "software-systems"
-  | "strategic-growth";
-
-export interface EngagementMetric {
-  label: string;
-  value: string;
-  verified: boolean;
 }
 
 export interface ImageAssetRef {
@@ -77,103 +55,105 @@ export interface ImageAssetRef {
   height: number;
 }
 
-export interface Engagement {
+export interface AboutSectionContent {
+  eyebrow: string;
+  title: string;
+  paragraphs: readonly string[];
+  mandateHeading: string;
+  mandateItems: readonly string[];
+  unifyingMessage: string;
+  boardroomImage: ImageAssetRef;
+}
+
+export interface SolutionCategory {
   id: string;
-  caseNumber: string;
-  shortLabel: string;
-  sector: string;
-  category: string;
-  engagementType: string;
-  confidentialityStatus: string;
-  publicationMode: EngagementPublicationMode;
-  isPublished: boolean;
-  plateType: EngagementPlateType;
-  headline: string;
+  code: string;
+  letter: string;
+  title: string;
   summary: string;
-  bottleneck: string;
-  traditionalModernApproach: string;
-  deliverables: readonly string[];
-  outcome: string;
-  metrics: readonly EngagementMetric[];
-  coverImage?: ImageAssetRef;
+  capabilities: readonly string[];
+  challengesAddressed: string;
+  analyticalMethod: string;
+  typicalDeliverables: readonly string[];
+  regulatoryNote?: string;
 }
 
-export interface ManifestoStatement {
-  id: string;
-  lead: string;
-  emphasis: string;
-  trailing?: string;
+export interface SolutionsSectionContent {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  transparencyNote: string;
+  categories: readonly SolutionCategory[];
 }
 
-export interface AdvisoryService {
+export interface ApproachStage {
   number: string;
+  name: string;
+  description: string;
+}
+
+export interface CommercialModelContent {
+  eyebrow: string;
   title: string;
   description: string;
-  triggers: string;
+  pillarsLabel: string;
+  pillars: readonly string[];
+}
+
+export interface ApproachSectionContent {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  stages: readonly ApproachStage[];
+  philosophyEyebrow: string;
+  philosophyLead: string;
+  philosophyFollow: string;
+  commercialModel: CommercialModelContent;
+}
+
+export interface IndustryApplication {
+  id: string;
+  number: string;
+  name: string;
+  summary: string;
+  illustrativeChallenges: string;
+  methodologyApplication: readonly string[];
+}
+
+export interface IndustriesSectionContent {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  disclaimer: string;
+  items: readonly IndustryApplication[];
+}
+
+export interface ExecutiveProfile {
+  name: string;
+  role: string;
+  mandate: string;
   focusAreas: readonly string[];
 }
 
-export interface WorkProcessStep {
-  stepNumber: string;
-  title: string;
-  description: string;
-}
-
-export interface ResumeEntry {
-  startYear: string;
-  endYear: string;
-  role: string;
-  organizationOrSector: string;
-  summary: string;
-  verifiedImpact?: string;
-}
-
-export interface MethodologyColumn {
+export interface LeadershipSectionContent {
   eyebrow: string;
   title: string;
-  items: readonly string[];
-}
-
-export interface BioHighlightSegment {
-  text: string;
-  highlighted?: boolean;
-}
-
-export interface FounderProfile {
-  isVerified: boolean;
-  fullName?: string;
-  roleTitle: string;
-  location?: string;
-  portrait?: ImageAssetRef;
-  heroPortrait?: ImageAssetRef;
-  deskPhoto?: ImageAssetRef;
-  portraitCaption: string;
-  headline: string;
-  focusStack: readonly string[];
-  highlightedBiography: readonly BioHighlightSegment[];
-  biography: readonly string[];
-  advisoryPhilosophy: string;
-  resumeEntries: readonly ResumeEntry[];
-  resumeUnavailableNotice: string;
-  credentials: readonly string[];
-  disciplines: readonly string[];
-  methodology: {
-    traditional: MethodologyColumn;
-    modern: MethodologyColumn;
-  };
+  intro: string;
+  principlesNote: string;
+  executives: readonly ExecutiveProfile[];
+  commitmentsHeading: string;
+  commitments: readonly string[];
+  disclosureNote: string;
 }
 
 export type BottleneckOption =
-  | "Hotel & hospitality operations"
-  | "Transport & logistics workflows"
-  | "Software, systems, websites or apps"
-  | "Demand exceeds current capacity"
-  | "Products or services need restructuring"
-  | "Operational bottlenecks"
-  | "Marketing workflow improvements"
-  | "Strategic business direction"
-  | "Private individual advisory"
-  | "Other";
+  | "Business & expansion strategy"
+  | "Systems & operational development"
+  | "Business problem solving & efficiency"
+  | "Private client or portfolio advisory"
+  | "Market analysis & new opportunities"
+  | "Workflow & digital transformation"
+  | "General advisory inquiry";
 
 export interface ContactEmailConfig {
   address: string;
@@ -195,6 +175,8 @@ export interface ContactConfiguration {
   ndaAvailableUponRequest: boolean;
   ndaNotice?: string;
   sensitiveDataNotice: string;
+  clientTypesHeading: string;
+  welcomedClients: readonly string[];
   email?: ContactEmailConfig;
   calendarUrl?: string;
   calendarLabel?: string;
@@ -218,12 +200,12 @@ export interface ContactConfiguration {
 }
 
 export interface SectionVisibility {
-  engagements: boolean;
-  philosophy: boolean;
-  advisory: boolean;
-  principal: boolean;
+  about: boolean;
+  solutions: boolean;
+  approach: boolean;
+  industries: boolean;
+  leadership: boolean;
   contact: boolean;
-  marquee: boolean;
 }
 
 export interface LegalLink {
@@ -235,26 +217,11 @@ export interface GvsContent {
   brand: GvsBrand;
   chapters: readonly ChapterDefinition[];
   hero: HeroContent;
-  engagementsSection: {
-    title: string;
-    intro: string;
-    illustrativeDisclosure: string;
-    items: readonly Engagement[];
-  };
-  philosophySection: {
-    title: string;
-    statements: readonly ManifestoStatement[];
-    marqueeItems: readonly string[];
-  };
-  advisorySection: {
-    title: string;
-    intro: string;
-    services: readonly AdvisoryService[];
-    processHeading: string;
-    processIntro: string;
-    processSteps: readonly WorkProcessStep[];
-  };
-  principal: FounderProfile;
+  aboutSection: AboutSectionContent;
+  solutionsSection: SolutionsSectionContent;
+  approachSection: ApproachSectionContent;
+  industriesSection: IndustriesSectionContent;
+  leadershipSection: LeadershipSectionContent;
   contact: ContactConfiguration;
   footer: {
     wordmark: string;
@@ -271,22 +238,17 @@ export interface GvsUiStrings {
   languageLabel: string;
   drawer: {
     closeButton: string;
-    viewCaseStudy: string;
-    theBottleneck: string;
-    approach: string;
-    deliverables: string;
-    outcome: string;
-    metricsLabel: string;
-    previousCase: string;
-    nextCase: string;
-    discussSimilar: string;
+    exploreScope: string;
+    challengesHeading: string;
+    methodologyHeading: string;
+    deliverablesHeading: string;
+    previousItem: string;
+    nextItem: string;
+    discussFocus: string;
   };
-  principal: {
-    leadershipBadge: string;
-    resumeHeading: string;
-    disciplinesHeading: string;
-    approachHeading: string;
-    inquireWithPrincipal: string;
+  leadership: {
+    cardEyebrow: string;
+    inquireLabel: string;
   };
   formFeedback: {
     validationHeader: string;

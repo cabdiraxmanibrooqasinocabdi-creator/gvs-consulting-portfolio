@@ -23,9 +23,9 @@ export function GvsLogo({
     ? { "aria-hidden": true as const }
     : { role: "img" as const, "aria-label": label };
 
-  const primary = tone === "light" ? "#F7F8F5" : "#123828";
-  const accent = tone === "light" ? "#B4E0C9" : "#2E7D5B";
-  const subtext = tone === "light" ? "#C6D9CE" : "#495A50";
+  const primary = tone === "light" ? "#F6F6F4" : "#0D0E10";
+  const accent = tone === "light" ? "#D4D6D2" : "#52565E";
+  const subtext = tone === "light" ? "#C8CAC6" : "#4E525A";
 
   if (variant === "monogram") {
     return (
@@ -139,7 +139,7 @@ export function GvsLogo({
             letterSpacing: "0.28em",
           }}
         >
-          ADVISORY &amp; SOFTWARE
+          ADVISORY &amp; STRATEGY
         </text>
       </svg>
     );

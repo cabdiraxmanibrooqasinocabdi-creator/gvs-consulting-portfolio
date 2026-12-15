@@ -28,20 +28,24 @@ export function Footer({ content, chapters }: FooterProps) {
     >
       <div className="mx-auto max-w-editorial px-6 py-16 sm:px-10 lg:px-12 lg:py-20">
         <div className="grid gap-10 md:grid-cols-12 md:gap-8">
-          {/* Left: Colophon */}
+          {/* Left: Colophon & Dual Leadership */}
           <div className="md:col-span-5">
             <GvsLogo variant="compact" tone="light" className="h-8 w-auto" />
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#C6D9CE]">
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#C8CAC6]">
               {content.footer.subtitle}
             </p>
-            <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#B4E0C9]">
-              {content.principal.fullName} · {content.principal.roleTitle}
-            </p>
+            <div className="mt-4 space-y-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[#D4D6D2]">
+              {content.leadershipSection.executives.map((exec) => (
+                <p key={exec.name}>
+                  {exec.name} · {exec.role}
+                </p>
+              ))}
+            </div>
           </div>
 
-          {/* Center: Navigation */}
+          {/* Center: 7-Chapter Navigation */}
           <div className="md:col-span-4">
-            <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[#B4E0C9]">
+            <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[#D4D6D2]">
               {ui.footer.navigationTitle}
             </p>
             <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
@@ -49,9 +53,9 @@ export function Footer({ content, chapters }: FooterProps) {
                 <li key={chapter.id}>
                   <a
                     href={`#${chapter.id}`}
-                    className="inline-flex min-h-[34px] items-center gap-2 text-canvas/85 transition-colors hover:text-[#B4E0C9]"
+                    className="inline-flex min-h-[34px] items-center gap-2 text-canvas/85 transition-colors hover:text-canvas"
                   >
-                    <span className="font-mono text-[10px] text-[#B4E0C9]">
+                    <span className="font-mono text-[10px] text-[#D4D6D2]">
                       {chapter.number}
                     </span>
                     <span>{chapter.label}</span>
@@ -64,7 +68,7 @@ export function Footer({ content, chapters }: FooterProps) {
           {/* Right: Slash Languages & Back to Top */}
           <div className="flex flex-col justify-between gap-6 md:col-span-3">
             <div>
-              <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#B4E0C9]">
+              <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#D4D6D2]">
                 {ui.footer.languagesTitle}
               </p>
               <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs">
@@ -102,20 +106,20 @@ export function Footer({ content, chapters }: FooterProps) {
           </div>
         </div>
 
-        {/* Monumental Typographic Serif Wordmark (No canvas dot-matrix gimmick) */}
+        {/* Monumental Typographic Serif Wordmark */}
         <div className="mt-14 border-t border-canvas/15 pt-8">
           <p
             dir="ltr"
             aria-hidden="true"
             style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
-            className="text-[clamp(3.1rem,10.2vw,8.8rem)] font-normal leading-[0.88] tracking-[-0.03em] text-canvas/92 select-none"
+            className="select-none text-[clamp(3.1rem,10.2vw,8.8rem)] font-normal leading-[0.88] tracking-[-0.03em] text-canvas/92"
           >
             {content.footer.wordmark}
           </p>
         </div>
 
         {/* Legal Strip */}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-canvas/15 pt-6 font-mono text-[11px] text-[#C6D9CE]">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-canvas/15 pt-6 font-mono text-[11px] text-[#C8CAC6]">
           <span>
             © {year} {content.brand.copyrightHolder}. {ui.footer.rightsReserved}
           </span>

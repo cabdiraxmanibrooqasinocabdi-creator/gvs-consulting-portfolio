@@ -12,7 +12,7 @@ function buildValidBody(overrides: Record<string, unknown> = {}) {
     fullName: "Jordan Mercer",
     email: "jordan@mercer-ops.example",
     organization: "Mercer Advisory",
-    bottleneck: "Demand exceeds current capacity",
+    bottleneck: "Business & expansion strategy",
     message:
       "Our boutique service firm has a multi-month waitlist and needs structured offer tiers and fulfillment design.",
     privacyAccepted: true,
@@ -244,7 +244,7 @@ describe("/api/inquiry route integration tests", () => {
       const rawMail = smtp.receivedData();
       expect(rawMail).toContain("Jordan Mercer");
       expect(rawMail).toContain("Mercer Advisory");
-      expect(rawMail).toContain("Demand exceeds current capacity");
+      expect(rawMail).toContain("Business & expansion strategy");
 
       // Duplicate submission from another IP still blocked within window
       const dupRes = await POST(

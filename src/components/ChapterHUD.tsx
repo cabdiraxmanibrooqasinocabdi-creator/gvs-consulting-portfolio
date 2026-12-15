@@ -82,7 +82,7 @@ export function ChapterHUD({
         <div className="flex items-center gap-2.5">
           <span
             className={`font-semibold ${
-              isOverForest ? "text-[#B4E0C9]" : "text-forest"
+              isOverForest ? "text-[#D4D6D2]" : "text-forest"
             }`}
           >
             {activeChapter.number} / {paddedTotal}
@@ -110,7 +110,7 @@ export function ChapterHUD({
           <span className="inline-block h-[1px] w-12 overflow-hidden bg-current/20">
             <motion.span
               className={`block h-full w-full origin-left ${
-                isOverForest ? "bg-[#B4E0C9]" : "bg-forest"
+                isOverForest ? "bg-[#D4D6D2]" : "bg-forest"
               }`}
               style={{ scaleX }}
             />

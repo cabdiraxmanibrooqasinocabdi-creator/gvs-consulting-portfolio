@@ -11,28 +11,27 @@ import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { useActiveChapter } from "@/hooks/useActiveChapter";
 import { useIntroChoreography } from "@/hooks/useIntroChoreography";
 import { useSurfaceTheme } from "@/hooks/useSurfaceTheme";
-import { AdvisorySection } from "@/sections/AdvisorySection";
+import { AboutSection } from "@/sections/AboutSection";
+import { ApproachSection } from "@/sections/ApproachSection";
 import { ContactSection } from "@/sections/ContactSection";
-import { EngagementSection } from "@/sections/EngagementSection";
 import { HeroSection } from "@/sections/HeroSection";
-import { ManifestoSection } from "@/sections/ManifestoSection";
-import { PrincipalSection } from "@/sections/PrincipalSection";
+import { IndustriesSection } from "@/sections/IndustriesSection";
+import { LeadershipSection } from "@/sections/LeadershipSection";
+import { SolutionsSection } from "@/sections/SolutionsSection";
 import type { GvsContent } from "@/types/gvs";
 
 interface GvsHomePageProps {
   content: GvsContent;
   isDeliveryConfigured: boolean;
+  hasDesktopVideo?: boolean;
   hasPortraitVideo?: boolean;
-  hasHotelVideo?: boolean;
-  hasTransportVideo?: boolean;
 }
 
 function GvsHomeContent({
   content: fallbackContent,
   isDeliveryConfigured,
+  hasDesktopVideo = false,
   hasPortraitVideo = false,
-  hasHotelVideo = false,
-  hasTransportVideo = false,
 }: GvsHomePageProps) {
   const { content: localizedContent, locale } = useLanguage();
   const content = locale === "en" ? fallbackContent : localizedContent;
@@ -53,47 +52,35 @@ function GvsHomeContent({
         isOverForest={isHeaderOverForest}
       />
 
-      <main id="main-content" tabIndex={-1} className="relative z-10 focus:outline-none">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="relative z-10 focus:outline-none"
+      >
         <HeroSection
           hero={content.hero}
+          hasDesktopVideo={hasDesktopVideo}
           hasPortraitVideo={hasPortraitVideo}
         />
 
-        {content.visibility.engagements && (
-          <EngagementSection
-            title={content.engagementsSection.title}
-            intro={content.engagementsSection.intro}
-            illustrativeDisclosure={
-              content.engagementsSection.illustrativeDisclosure
-            }
-            items={content.engagementsSection.items}
-            hasHotelVideo={hasHotelVideo}
-            hasTransportVideo={hasTransportVideo}
-          />
+        {content.visibility.about && (
+          <AboutSection about={content.aboutSection} />
         )}
 
-        {content.visibility.philosophy && (
-          <ManifestoSection
-            title={content.philosophySection.title}
-            statements={content.philosophySection.statements}
-            marqueeItems={content.philosophySection.marqueeItems}
-            showMarquee={content.visibility.marquee}
-          />
+        {content.visibility.solutions && (
+          <SolutionsSection solutions={content.solutionsSection} />
         )}
 
-        {content.visibility.advisory && (
-          <AdvisorySection
-            title={content.advisorySection.title}
-            intro={content.advisorySection.intro}
-            services={content.advisorySection.services}
-            processHeading={content.advisorySection.processHeading}
-            processIntro={content.advisorySection.processIntro}
-            processSteps={content.advisorySection.processSteps}
-          />
+        {content.visibility.approach && (
+          <ApproachSection approach={content.approachSection} />
         )}
 
-        {content.visibility.principal && (
-          <PrincipalSection principal={content.principal} />
+        {content.visibility.industries && (
+          <IndustriesSection industries={content.industriesSection} />
+        )}
+
+        {content.visibility.leadership && (
+          <LeadershipSection leadership={content.leadershipSection} />
         )}
 
         {content.visibility.contact && (
@@ -124,18 +111,16 @@ function GvsHomeContent({
 export function GvsHomePage({
   content,
   isDeliveryConfigured,
+  hasDesktopVideo = false,
   hasPortraitVideo = false,
-  hasHotelVideo = false,
-  hasTransportVideo = false,
 }: GvsHomePageProps) {
   return (
     <SmoothScrollProvider>
       <GvsHomeContent
         content={content}
         isDeliveryConfigured={isDeliveryConfigured}
+        hasDesktopVideo={hasDesktopVideo}
         hasPortraitVideo={hasPortraitVideo}
-        hasHotelVideo={hasHotelVideo}
-        hasTransportVideo={hasTransportVideo}
       />
     </SmoothScrollProvider>
   );

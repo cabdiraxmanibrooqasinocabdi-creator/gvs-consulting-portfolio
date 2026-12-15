@@ -22,7 +22,7 @@ describe("inquiry schema & sanitization", () => {
       fullName: "Alexandra Vance",
       email: "  Alex@Company.com ",
       organization: "Vance Holdings",
-      bottleneck: "Demand exceeds current capacity",
+      bottleneck: "Business & expansion strategy",
       message:
         "Inbound client demand has outpaced our senior delivery bandwidth for two consecutive quarters.",
       privacyAccepted: true,
@@ -42,7 +42,7 @@ describe("inquiry schema & sanitization", () => {
       fullName: "A",
       email: "not-an-email",
       organization: "",
-      bottleneck: "Demand exceeds current capacity",
+      bottleneck: "Business & expansion strategy",
       message: "Too short",
       privacyAccepted: false,
       website: "",

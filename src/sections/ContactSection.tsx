@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { InquiryForm } from "@/components/InquiryForm";
 import { MaskedSplitHeadline } from "@/components/MaskedSplitHeadline";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import type { ContactConfiguration } from "@/types/gvs";
 
 interface ContactSectionProps {
@@ -11,6 +12,10 @@ interface ContactSectionProps {
   isDeliveryConfigured: boolean;
 }
 
+/**
+ * Chapter 07 — Contact & Client Acquisition: Broad, industry-agnostic invitation
+ * displaying all 8 client profiles welcomed alongside the validated inquiry desk.
+ */
 export function ContactSection({
   contact,
   isDeliveryConfigured,
@@ -23,11 +28,11 @@ export function ContactSection({
       aria-labelledby="contact-heading"
       className="border-t border-hairline bg-canvas py-20 sm:py-24 lg:py-28"
     >
-      <div className="mx-auto max-w-editorial px-6 sm:px-10 lg:px-12 xl:px-14">
+      <div className="mx-auto max-w-editorial px-4 sm:px-10 lg:px-12 xl:px-14">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">
             <div className="mb-4 flex items-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-forest">
-              <span>06</span>
+              <span>07</span>
               <span>—</span>
               <span>{contact.confidentialityLabel}</span>
             </div>
@@ -36,12 +41,33 @@ export function ContactSection({
               as="h2"
               id="contact-heading"
               lines={[contact.headline]}
-              className="font-display text-[clamp(2.2rem,4.4vw,3.7rem)] font-normal leading-[1.06] text-ink"
+              className="font-display text-[clamp(2.2rem,4.4vw,3.6rem)] font-normal leading-[1.06] text-ink"
             />
 
-            <p className="mt-5 text-base sm:text-lg leading-relaxed text-slate-sage">
+            <p className="mt-5 text-base leading-relaxed text-slate-sage sm:text-lg">
               {contact.supportingCopy}
             </p>
+
+            {/* 8 Client & Organization Profiles */}
+            <ScrollReveal
+              delay={0.08}
+              className="mt-8 border border-hairline bg-pure p-5 sm:p-6"
+            >
+              <p className="mb-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-forest">
+                {contact.clientTypesHeading}
+              </p>
+              <ul className="grid gap-2 text-xs text-ink sm:grid-cols-2 sm:gap-x-4 sm:gap-y-2.5 sm:text-sm">
+                {contact.welcomedClients.map((client) => (
+                  <li key={client} className="flex items-start gap-2">
+                    <span
+                      aria-hidden="true"
+                      className="mt-1.5 inline-block h-1 w-1 shrink-0 bg-forest"
+                    />
+                    <span>{client}</span>
+                  </li>
+                ))}
+              </ul>
+            </ScrollReveal>
 
             {contact.email && contact.email.isVerifiedBusinessEmail && (
               <div className="mt-8">
@@ -67,13 +93,13 @@ export function ContactSection({
             )}
           </div>
 
-          <div className="lg:col-span-7">
+          <ScrollReveal delay={0.1} className="lg:col-span-7">
             <InquiryForm
               formConfig={contact.form}
               sensitiveDataNotice={contact.sensitiveDataNotice}
               isDeliveryConfigured={isDeliveryConfigured}
             />
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

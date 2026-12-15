@@ -1,8 +1,8 @@
 import { render } from "@testing-library/react";
 import { axe } from "vitest-axe";
 import { describe, expect, it } from "vitest";
-import { EngagementDrawer } from "@/components/EngagementDrawer";
 import { GvsHomePage } from "@/components/GvsHomePage";
+import { SolutionDrawer } from "@/components/SolutionDrawer";
 import { gvsContent } from "@/data/gvsContent";
 import { INTRO_STORAGE_KEY } from "@/hooks/useIntroChoreography";
 
@@ -14,7 +14,7 @@ const AXE_JSDOM_OPTIONS = {
 };
 
 describe("WCAG 2.2 AA accessibility audit", () => {
-  it("renders the full GVS Consulting homepage without axe violations", async () => {
+  it("renders the full 7-chapter GVS Consulting homepage without axe violations", async () => {
     window.sessionStorage.setItem(INTRO_STORAGE_KEY, "1");
 
     const { container } = render(
@@ -25,10 +25,10 @@ describe("WCAG 2.2 AA accessibility audit", () => {
     expect(results.violations).toEqual([]);
   }, 20_000);
 
-  it("renders the interactive EngagementDrawer without axe violations", async () => {
+  it("renders the interactive SolutionDrawer without axe violations", async () => {
     const { container } = render(
-      <EngagementDrawer
-        engagement={gvsContent.engagementsSection.items[0]!}
+      <SolutionDrawer
+        category={gvsContent.solutionsSection.categories[0]!}
         totalCount={4}
         onClose={() => {}}
         onNext={() => {}}

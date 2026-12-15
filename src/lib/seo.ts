@@ -20,26 +20,27 @@ export function getNormalizedBaseUrl(siteUrl?: string): string {
 }
 
 /**
- * Builds linked Schema.org JSON-LD `@graph` structured data using ONLY verified business details.
- * Never fabricates addresses, phone numbers, ratings, opening hours, or unverified claims.
+ * Builds linked Schema.org JSON-LD `@graph` structured data using only verified
+ * business identity and declared leadership roles.
  */
 export function buildStructuredData(content: GvsContent): Record<string, unknown> {
   const baseUrl = getNormalizedBaseUrl(content.brand.siteUrl);
   const orgId = `${baseUrl}/#organization`;
   const serviceId = `${baseUrl}/#service`;
   const websiteId = `${baseUrl}/#website`;
-  const personId = `${baseUrl}/#principal`;
 
   const verifiedSameAs = content.contact.socialLinks
     .filter((link) => link.isVerified)
     .map((link) => link.href);
+
+  const description = content.hero.paragraphs.join(" ");
 
   const organization: Record<string, unknown> = {
     "@type": "Organization",
     "@id": orgId,
     name: content.brand.fullName,
     url: baseUrl,
-    description: content.hero.subheadline,
+    description,
   };
 
   if (verifiedSameAs.length > 0) {
@@ -66,31 +67,22 @@ export function buildStructuredData(content: GvsContent): Record<string, unknown
     "@id": serviceId,
     name: content.brand.fullName,
     url: baseUrl,
-    description: content.hero.subheadline,
+    description,
     provider: { "@id": orgId },
-    serviceType: content.advisorySection.services.map((s) => s.title),
+    serviceType: content.solutionsSection.categories.map((cat) => cat.title),
   };
 
   const graph: Record<string, unknown>[] = [organization, website, service];
 
-  if (content.principal.isVerified && content.principal.fullName) {
-    const person: Record<string, unknown> = {
+  content.leadershipSection.executives.forEach((exec, idx) => {
+    graph.push({
       "@type": "Person",
-      "@id": personId,
-      name: content.principal.fullName,
-      jobTitle: content.principal.roleTitle,
+      "@id": `${baseUrl}/#leadership-${idx + 1}`,
+      name: exec.name,
+      jobTitle: exec.role,
       worksFor: { "@id": orgId },
-    };
-
-    if (content.principal.location) {
-      person.homeLocation = {
-        "@type": "Place",
-        name: content.principal.location,
-      };
-    }
-
-    graph.push(person);
-  }
+    });
+  });
 
   return {
     "@context": "https://schema.org",

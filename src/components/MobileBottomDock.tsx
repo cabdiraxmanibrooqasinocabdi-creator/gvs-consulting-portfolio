@@ -73,20 +73,20 @@ export function MobileBottomDock({
           : "pointer-events-none translate-y-4 opacity-0"
       }`}
     >
-      <div className="relative overflow-hidden border border-canvas/20 bg-forest/95 px-4 py-2.5 text-canvas shadow-[0_14px_34px_rgba(17,28,23,0.24)] backdrop-blur-md">
+      <div className="relative overflow-hidden border border-canvas/20 bg-forest/95 px-4 py-2.5 text-canvas shadow-[0_14px_34px_rgba(13,14,16,0.24)] backdrop-blur-md">
         <span
           aria-hidden="true"
           className="absolute inset-x-0 top-0 h-[2px] bg-canvas/15"
         >
           <motion.span
-            className="block h-full w-full origin-left bg-[#B4E0C9]"
+            className="block h-full w-full origin-left bg-[#D4D6D2]"
             style={{ scaleX }}
           />
         </span>
 
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em]">
-            <span className="font-semibold text-[#B4E0C9]">
+            <span className="font-semibold text-[#D4D6D2]">
               {activeChapter.number}/{paddedTotal}
             </span>
             <span className="opacity-45" aria-hidden="true">

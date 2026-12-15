@@ -27,11 +27,11 @@ const baseUrl = getNormalizedBaseUrl(gvsContent.brand.siteUrl);
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: "GVS Consulting — Business Advisory, Operations & Software Systems",
+    default: "GVS Consulting — Business Advisory, Strategic Growth & Operational Development",
     template: "%s · GVS Consulting",
   },
   description:
-    "Partner & Lead Consultant Zakaria Osman. Practical business consulting and software development (systems, websites, apps) across Hotel Advisory, Transport Operations, and Growth Strategy.",
+    "Independent business advisory and consulting firm helping founders, executives, private clients, and investment organizations solve complex challenges, improve operations, and unlock sustainable growth.",
   alternates: {
     canonical: "/",
   },
@@ -39,15 +39,15 @@ export const metadata: Metadata = {
     type: "website",
     url: baseUrl,
     siteName: gvsContent.brand.fullName,
-    title: "GVS Consulting — Business Advisory, Operations & Software Systems",
+    title: "GVS Consulting — Business Advisory, Strategic Growth & Operational Development",
     description:
-      "Clear paths to growth built for real operations: Hotel & Hospitality Advisory, Transport Business Structuring, and Custom Software Systems, Websites & Apps.",
+      "Strategic Thinking. Practical Solutions. Sustainable Growth. Independent advisory led by Zakaria Osman (Founder & CEO) and Ayub Mumin (Co-Founder & COO).",
   },
   twitter: {
     card: "summary_large_image",
-    title: "GVS Consulting — Business Advisory, Operations & Software Systems",
+    title: "GVS Consulting — Business Advisory, Strategic Growth & Operational Development",
     description:
-      "Approachable project-based advisory and custom digital systems led by Partner & Lead Consultant Zakaria Osman.",
+      "Independent business advisory across strategic growth, systems & operational development, problem solving, and private client mandates.",
   },
   robots: {
     index: true,
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FAFBF9",
+  themeColor: "#F6F6F4",
   width: "device-width",
   initialScale: 1,
 };

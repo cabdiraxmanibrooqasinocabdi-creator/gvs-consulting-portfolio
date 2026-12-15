@@ -26,17 +26,15 @@ export default function HomePage() {
   }
 
   const isDeliveryConfigured = isInquiryDeliveryConfigured();
+  const hasDesktopVideo = publicAssetExists("videos/hero-atrium.mp4");
   const hasPortraitVideo = publicAssetExists("videos/hero-portrait.mp4");
-  const hasHotelVideo = publicAssetExists("videos/hotel-macro.mp4");
-  const hasTransportVideo = publicAssetExists("videos/transport-cinema.mp4");
 
   return (
     <GvsHomePage
       content={gvsContent}
       isDeliveryConfigured={isDeliveryConfigured}
+      hasDesktopVideo={hasDesktopVideo}
       hasPortraitVideo={hasPortraitVideo}
-      hasHotelVideo={hasHotelVideo}
-      hasTransportVideo={hasTransportVideo}
     />
   );
 }

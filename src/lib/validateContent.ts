@@ -9,10 +9,11 @@ const FORBIDDEN_PATTERNS: readonly { label: string; pattern: RegExp }[] = [
 
 const EXPECTED_CHAPTER_IDS = [
   "overview",
-  "engagements",
-  "philosophy",
-  "advisory",
-  "principal",
+  "about",
+  "solutions",
+  "approach",
+  "industries",
+  "leadership",
   "contact",
 ] as const;
 
@@ -38,10 +39,10 @@ function collectStringValues(value: unknown, output: string[] = []): string[] {
 
 /**
  * Validates structural and authenticity rules for gvsContent:
- * 1. Exactly 6 chapters matching the canonical 01-06 sequence.
- * 2. No raw placeholder strings published in user-facing string values.
- * 3. Illustrative scenarios cannot carry fabricated metrics.
- * 4. Contact email & social links are only exposed when explicitly verified.
+ * 1. Exactly 7 chapters matching 01 Overview through 07 Contact.
+ * 2. Hero copy remains strictly industry-agnostic across all locales.
+ * 3. All 4 Core Services categories, 5 Approach stages, and 7 Industry Applications are populated.
+ * 4. Both verified executives are defined with zero raw placeholder strings.
  */
 export function validateGvsContent(content: GvsContent): ContentValidationResult {
   const errors: string[] = [];
@@ -66,24 +67,25 @@ export function validateGvsContent(content: GvsContent): ContentValidationResult
     });
   }
 
-  for (const engagement of content.engagementsSection.items) {
-    if (
-      engagement.publicationMode === "illustrative_scenario" &&
-      engagement.metrics.length > 0
-    ) {
-      errors.push(
-        `Engagement "${engagement.id}" is an illustrative scenario and must not contain metrics.`
-      );
-    }
-    if (engagement.publicationMode === "verified_engagement") {
-      for (const metric of engagement.metrics) {
-        if (!metric.verified) {
-          errors.push(
-            `Engagement "${engagement.id}" contains unverified metric "${metric.label}".`
-          );
-        }
-      }
-    }
+  const heroCopy = collectStringValues(content.hero).join(" ");
+  if (/\b(hotel|hotels|hospitality|hotell|hotellrådgivning|transport|logistics|transportverksamhet|فنادق|نقل)\b/i.test(heroCopy)) {
+    errors.push("Hero section must remain strictly industry-agnostic.");
+  }
+
+  if (content.solutionsSection.categories.length !== 4) {
+    errors.push("Expected exactly 4 core solution categories (A-D).");
+  }
+
+  if (content.approachSection.stages.length !== 5) {
+    errors.push("Expected exactly 5 approach stages (01-05).");
+  }
+
+  if (content.industriesSection.items.length < 7) {
+    errors.push("Expected at least 7 illustrative industry applications.");
+  }
+
+  if (content.leadershipSection.executives.length < 2) {
+    errors.push("Expected Zakaria Osman and Ayub Mumin in leadershipSection.");
   }
 
   if (content.contact.email && !content.contact.email.isVerifiedBusinessEmail) {

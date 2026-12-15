@@ -3,7 +3,7 @@ import { gvsContent } from "@/data/gvsContent";
 import { LOCALIZED_CONTENT } from "@/data/gvsTranslations";
 import { validateGvsContent } from "@/lib/validateContent";
 
-describe("gvsContent & multilingual configuration", () => {
+describe("gvsContent & multilingual institutional configuration", () => {
   it("passes structural and authenticity validation across all 4 locales", () => {
     for (const locale of ["en", "sv", "nl", "ar"] as const) {
       const result = validateGvsContent(LOCALIZED_CONTENT[locale]);
@@ -12,55 +12,49 @@ describe("gvsContent & multilingual configuration", () => {
     }
   });
 
-  it("defines the exact 6 canonical chapters", () => {
+  it("defines the exact 7 canonical chapters", () => {
     expect(gvsContent.chapters.map((c) => `${c.number}-${c.id}`)).toEqual([
       "01-overview",
-      "02-engagements",
-      "03-philosophy",
-      "04-advisory",
-      "05-principal",
-      "06-contact",
+      "02-about",
+      "03-solutions",
+      "04-approach",
+      "05-industries",
+      "06-leadership",
+      "07-contact",
     ]);
   });
 
-  it("publishes tactile editorial plates & live software schematic across the 4 practice areas", () => {
-    expect(gvsContent.engagementsSection.items).toHaveLength(4);
-    for (const item of gvsContent.engagementsSection.items) {
-      expect(item.publicationMode).toBe("illustrative_scenario");
-      expect(item.metrics).toEqual([]);
-      if (item.plateType === "software-systems") {
-        expect(item.coverImage).toBeUndefined();
-      } else {
-        expect(item.coverImage?.src).toMatch(/^\/images\/editorial-[a-z]+\.jpg$/);
-      }
-    }
+  it("positions GVS as an industry-agnostic broad advisory firm across Core Services A-D and 5 Approach stages", () => {
+    expect(gvsContent.hero.headlinePrimary).toBe(
+      "Strategic Thinking. Practical Solutions."
+    );
+    expect(gvsContent.hero.headlineAccent).toBe("Sustainable Growth.");
+
+    expect(gvsContent.solutionsSection.categories).toHaveLength(4);
+    expect(
+      gvsContent.solutionsSection.categories.map((cat) => cat.letter)
+    ).toEqual(["A", "B", "C", "D"]);
+    expect(
+      gvsContent.solutionsSection.categories[3]?.regulatoryNote
+    ).toMatch(/not a regulated financial investment adviser/i);
+
+    expect(gvsContent.approachSection.stages.map((s) => s.name)).toEqual([
+      "UNDERSTAND",
+      "ANALYZE",
+      "STRATEGIZE",
+      "EXECUTE",
+      "EVALUATE & DEVELOP",
+    ]);
+
+    expect(gvsContent.industriesSection.items).toHaveLength(7);
+    expect(gvsContent.contact.welcomedClients).toHaveLength(8);
   });
 
-  it("presents Zakaria Osman as Partner & Lead Consultant with zero portraits, personal life details, or credentials", () => {
-    expect(gvsContent.principal.isVerified).toBe(true);
-    expect(gvsContent.principal.fullName).toBe("Zakaria Osman");
-    expect(gvsContent.principal.roleTitle).toBe("Partner & Lead Consultant");
-    expect(gvsContent.principal.location).toBeUndefined();
-    expect(gvsContent.principal.portrait).toBeUndefined();
-    expect(gvsContent.principal.heroPortrait).toBeUndefined();
-    expect(gvsContent.principal.deskPhoto).toBeUndefined();
-    expect(gvsContent.principal.credentials).toEqual([]);
-    expect(gvsContent.principal.resumeEntries).toHaveLength(4);
-    expect(
-      gvsContent.principal.resumeEntries.some((entry) =>
-        /Hotel/i.test(entry.role)
-      )
-    ).toBe(true);
-    expect(
-      gvsContent.principal.resumeEntries.some((entry) =>
-        /Transport/i.test(entry.role)
-      )
-    ).toBe(true);
-    expect(
-      gvsContent.principal.resumeEntries.some((entry) =>
-        /Software|Systems|Websites|Apps/i.test(entry.role)
-      )
-    ).toBe(true);
+  it("presents Zakaria Osman (Founder & CEO) and Ayub Mumin (Co-Founder & COO) with transparency", () => {
+    expect(gvsContent.leadershipSection.executives).toEqual([
+      expect.objectContaining({ name: "Zakaria Osman", role: "Founder & CEO" }),
+      expect.objectContaining({ name: "Ayub Mumin", role: "Co-Founder & COO" }),
+    ]);
     expect(gvsContent.contact.email).toBeUndefined();
     expect(gvsContent.contact.socialLinks).toEqual([]);
   });

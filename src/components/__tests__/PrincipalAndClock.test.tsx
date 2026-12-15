@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { LanguageProvider, useLanguage } from "@/components/LanguageProvider";
 import { gvsContent } from "@/data/gvsContent";
-import { PrincipalSection } from "@/sections/PrincipalSection";
+import { LeadershipSection } from "@/sections/LeadershipSection";
 
 function LanguageHarness() {
   const { locale, setLocale, content } = useLanguage();
@@ -24,27 +24,20 @@ function LanguageHarness() {
   );
 }
 
-describe("PrincipalSection & Multilingual RTL Switching", () => {
-  it("renders Zakaria Osman as Partner & Lead Consultant with Hotel, Transport & Software practice entries and zero images", () => {
+describe("LeadershipSection & Multilingual RTL Switching", () => {
+  it("renders Zakaria Osman (Founder & CEO) and Ayub Mumin (Co-Founder & COO) with zero images", () => {
     const { container } = render(
-      <PrincipalSection principal={gvsContent.principal} />
+      <LeadershipSection leadership={gvsContent.leadershipSection} />
     );
 
     expect(
       screen.getByRole("heading", { name: "Zakaria Osman" })
     ).toBeInTheDocument();
-    expect(screen.getAllByText("Partner & Lead Consultant").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText("Founder & CEO")).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Hotel & Hospitality Advisory" })
+      screen.getByRole("heading", { name: "Ayub Mumin" })
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { name: "Transport & Logistics Business" })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", {
-        name: "Software Development — Systems, Websites & Apps",
-      })
-    ).toBeInTheDocument();
+    expect(screen.getByText("Co-Founder & COO")).toBeInTheDocument();
     expect(container.querySelectorAll("img").length).toBe(0);
   });
 
@@ -60,14 +53,14 @@ describe("PrincipalSection & Multilingual RTL Switching", () => {
     expect(document.documentElement.lang).toBe("sv");
     expect(document.documentElement.dir).toBe("ltr");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      /Drift organiserad med omsorg/i
+      /Strategiskt tänkande\. Praktiska lösningar\./i
     );
 
     await user.click(screen.getByRole("button", { name: "Switch NL" }));
     expect(document.documentElement.lang).toBe("nl");
     expect(document.documentElement.dir).toBe("ltr");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      /Operaties met zorg ingericht/i
+      /Strategisch denken\. Praktische oplossingen\./i
     );
 
     await user.click(screen.getByRole("button", { name: "Switch AR" }));
