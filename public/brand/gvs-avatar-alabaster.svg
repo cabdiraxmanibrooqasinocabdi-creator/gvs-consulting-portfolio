@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none">
+  <rect width="1024" height="1024" fill="#F6F6F4"/>
+  <ellipse cx="512" cy="512" rx="356" ry="184" stroke="#0D0E10" stroke-width="11"/>
+  <ellipse cx="512" cy="512" rx="318" ry="150" stroke="#52565E" stroke-opacity="0.45" stroke-width="5.5"/>
+  <text x="512" y="562" text-anchor="middle" fill="#0D0E10" font-family="'Instrument Serif', 'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="178" font-weight="400" letter-spacing="24">GVS</text>
+</svg>

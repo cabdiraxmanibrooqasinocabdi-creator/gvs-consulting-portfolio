@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 116" fill="none">
+  <ellipse cx="140" cy="32" rx="44" ry="21" stroke="#0D0E10" stroke-width="1.25"/>
+  <ellipse cx="140" cy="32" rx="39.5" ry="17" stroke="#52565E" stroke-opacity="0.45" stroke-width="0.7"/>
+  <text x="140" y="38" text-anchor="middle" fill="#0D0E10" font-family="'Instrument Serif', 'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="20" font-weight="400" letter-spacing="2.8">GVS</text>
+  <text x="140" y="83" text-anchor="middle" fill="#0D0E10" font-family="'Instrument Serif', 'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="28" font-weight="400" letter-spacing="1.1">GVS Consulting</text>
+  <text x="140" y="104" text-anchor="middle" fill="#4E525A" font-family="'JetBrains Mono', ui-monospace, 'Helvetica Neue', Arial, sans-serif" font-size="9" font-weight="500" letter-spacing="2.5">BUSINESS ADVISORY</text>
+</svg>
