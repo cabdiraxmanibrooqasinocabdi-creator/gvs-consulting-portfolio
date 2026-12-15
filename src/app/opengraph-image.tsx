@@ -20,10 +20,10 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#FAFBF9",
+          backgroundColor: "#F7F8F5",
           color: "#111C17",
           padding: "64px 72px",
-          border: "1px solid rgba(18, 56, 40, 0.14)",
+          border: "1px solid rgba(18, 56, 40, 0.16)",
           fontFamily: "Georgia, serif",
         }}
       >
@@ -33,34 +33,30 @@ export default function OpenGraphImage() {
             justifyContent: "space-between",
             alignItems: "center",
             width: "100%",
+            borderBottom: "1px solid rgba(18, 56, 40, 0.16)",
+            paddingBottom: "22px",
           }}
         >
           <div
             style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "16px",
               fontSize: 28,
-              letterSpacing: "0.18em",
+              letterSpacing: "0.14em",
               color: "#123828",
-              backgroundColor: "#E4EFE9",
-              border: "1px solid rgba(18, 56, 40, 0.22)",
-              borderRadius: "999px",
-              padding: "10px 26px",
-              fontWeight: 600,
+              border: "1px solid #123828",
+              padding: "6px 24px",
             }}
           >
-            GVS CONSULTING
+            GVS
           </div>
           <div
             style={{
-              fontSize: 16,
+              fontSize: 15,
               letterSpacing: "0.22em",
-              color: "#4B5D53",
+              color: "#495A50",
               fontFamily: "monospace",
             }}
           >
-            HOTEL · TRANSPORT · SOFTWARE SYSTEMS
+            HOTEL · TRANSPORT · SYSTEMS, WEBSITES &amp; APPS
           </div>
         </div>
 
@@ -75,24 +71,26 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: 64,
-              lineHeight: 1.08,
+              lineHeight: 1.06,
               color: "#111C17",
-              fontWeight: 500,
+              fontWeight: 400,
             }}
           >
-            Clear paths to growth —{" "}
-            <span style={{ color: "#123828" }}>built for real operations.</span>
+            Operations organized with care.{" "}
+            <span style={{ color: "#123828", fontStyle: "italic" }}>
+              Systems, websites, and apps built in-house.
+            </span>
           </div>
           <div
             style={{
-              fontSize: 24,
+              fontSize: 22,
               lineHeight: 1.45,
-              color: "#4B5D53",
+              color: "#495A50",
               fontFamily: "sans-serif",
             }}
           >
-            Partner &amp; Lead Consultant Zakaria Osman. Strategic advisory and
-            custom systems, websites, and apps across EN · SV · NL · AR.
+            Partner &amp; Lead Consultant Zakaria Osman · English · Svenska ·
+            Nederlands · العربية
           </div>
         </div>
 
@@ -102,10 +100,10 @@ export default function OpenGraphImage() {
             justifyContent: "space-between",
             alignItems: "center",
             borderTop: "1px solid rgba(18, 56, 40, 0.16)",
-            paddingTop: "24px",
-            fontSize: 16,
+            paddingTop: "22px",
+            fontSize: 15,
             letterSpacing: "0.2em",
-            color: "#1D563E",
+            color: "#123828",
             fontFamily: "monospace",
           }}
         >

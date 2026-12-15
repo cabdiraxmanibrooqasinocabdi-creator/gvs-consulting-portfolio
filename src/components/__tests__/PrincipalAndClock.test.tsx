@@ -60,14 +60,14 @@ describe("PrincipalSection & Multilingual RTL Switching", () => {
     expect(document.documentElement.lang).toBe("sv");
     expect(document.documentElement.dir).toBe("ltr");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      /Tydlighet i komplex drift/i
+      /Drift organiserad med omsorg/i
     );
 
     await user.click(screen.getByRole("button", { name: "Switch NL" }));
     expect(document.documentElement.lang).toBe("nl");
     expect(document.documentElement.dir).toBe("ltr");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      /Rust in complexe operaties/i
+      /Operaties met zorg ingericht/i
     );
 
     await user.click(screen.getByRole("button", { name: "Switch AR" }));

@@ -20,7 +20,7 @@ describe("InquiryForm", () => {
       "Nordic Hospitality"
     );
     await user.selectOptions(
-      screen.getByLabelText(/How Can We Help/i),
+      screen.getByLabelText(/Primary Focus/i),
       "Hotel & hospitality operations"
     );
     await user.type(

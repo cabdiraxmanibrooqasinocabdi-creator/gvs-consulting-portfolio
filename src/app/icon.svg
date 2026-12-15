@@ -1,18 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#FAFBF9"/>
-  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#123828" stroke-opacity="0.18" stroke-width="1.5"/>
-  <path
-    d="M44 21C41 16.5 35.8 14 29.8 14C19.6 14 13 21.8 13 32C13 42.2 19.6 50 30.2 50C38.6 50 45.4 44.2 46.8 35.6H31.5"
-    stroke="#123828"
-    stroke-width="3.6"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-  <path
-    d="M27.5 35.6L46.5 16.6"
-    stroke="#2E7D5B"
-    stroke-width="3.2"
-    stroke-linecap="round"
-  />
-  <circle cx="48.5" cy="14.6" r="3" fill="#2E7D5B"/>
+  <rect width="64" height="64" fill="#F7F8F5"/>
+  <ellipse cx="32" cy="32" rx="27" ry="18" stroke="#123828" stroke-width="2"/>
+  <ellipse cx="32" cy="32" rx="23" ry="14.5" stroke="#2E7D5B" stroke-opacity="0.5" stroke-width="0.9"/>
+  <text x="32" y="37" text-anchor="middle" fill="#123828" font-family="Georgia, 'Times New Roman', serif" font-size="16" letter-spacing="2">GVS</text>
 </svg>

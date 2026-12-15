@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
 import { MaskedSplitHeadline } from "@/components/MaskedSplitHeadline";
 import type { AdvisoryService, WorkProcessStep } from "@/types/gvs";
 
@@ -33,9 +32,9 @@ export function AdvisorySection({
       className="border-t border-hairline bg-canvas py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-editorial px-6 sm:px-10 lg:px-12 xl:px-14">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end mb-12">
+        <div className="mb-12 grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-leaf mb-3">
+            <div className="mb-3 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-leaf">
               <span className="font-semibold text-forest">04</span>
               <span>—</span>
               <span>SERVICES</span>
@@ -45,7 +44,7 @@ export function AdvisorySection({
               as="h2"
               id="advisory-heading"
               lines={[title]}
-              className="font-display text-[clamp(2.1rem,4.4vw,3.9rem)] font-normal leading-[1.06] text-ink"
+              className="font-display text-[clamp(2.05rem,4.1vw,3.65rem)] font-normal leading-[1.06] text-ink"
             />
           </div>
 
@@ -54,13 +53,13 @@ export function AdvisorySection({
           </p>
         </div>
 
-        {/* Clean Expandable Rows */}
-        <div className="divide-y divide-hairline rounded-2xl border border-hairline bg-pure shadow-sm">
+        {/* Clean Unboxed Ledger Accordion Rows */}
+        <div className="divide-y divide-hairline border-y border-hairline bg-pure px-6 sm:px-8">
           {services.map((service) => {
             const isExpanded = expandedNumber === service.number;
             const panelId = `advisory-panel-${service.number}`;
             return (
-              <div key={service.number} className="p-6 sm:p-8">
+              <div key={service.number} className="py-6 sm:py-7">
                 <button
                   type="button"
                   aria-label={service.title}
@@ -69,9 +68,9 @@ export function AdvisorySection({
                   onClick={() =>
                     setExpandedNumber(isExpanded ? null : service.number)
                   }
-                  className="flex w-full items-start justify-between gap-4 text-start"
+                  className="flex w-full items-start justify-between gap-6 text-start"
                 >
-                  <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-6">
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-8">
                     <span className="font-mono text-xs font-semibold text-leaf">
                       {service.number}
                     </span>
@@ -85,29 +84,30 @@ export function AdvisorySection({
                     </div>
                   </div>
                   <span
-                    className={`mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-hairline bg-canvas text-forest transition-transform duration-300 ${
-                      isExpanded ? "rotate-180 bg-forest text-canvas" : ""
-                    }`}
+                    aria-hidden="true"
+                    className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center border border-hairline font-mono text-base text-forest transition-colors hover:border-forest"
                   >
-                    <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                    {isExpanded ? "−" : "+"}
                   </span>
                 </button>
 
                 {isExpanded && (
                   <div
                     id={panelId}
-                    className="mt-5 grid gap-4 border-t border-hairline pt-5 sm:ms-10 lg:grid-cols-12"
+                    className="mt-5 grid gap-4 border-t border-hairline pt-5 sm:ms-12 lg:grid-cols-12"
                   >
                     <p className="text-sm leading-relaxed text-slate-sage lg:col-span-6">
                       {service.triggers}
                     </p>
-                    <div className="flex flex-wrap gap-2 lg:col-span-6 lg:justify-end">
-                      {service.focusAreas.map((area) => (
-                        <span
-                          key={area}
-                          className="inline-flex items-center rounded-full bg-mint px-3.5 py-1.5 text-xs font-medium text-forest"
-                        >
-                          {area}
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-forest lg:col-span-6 lg:justify-end">
+                      {service.focusAreas.map((area, idx) => (
+                        <span key={area} className="inline-flex items-center gap-4">
+                          {idx > 0 && (
+                            <span aria-hidden="true" className="text-forest/30">
+                              /
+                            </span>
+                          )}
+                          <span>{area}</span>
                         </span>
                       ))}
                     </div>
@@ -118,28 +118,28 @@ export function AdvisorySection({
           })}
         </div>
 
-        {/* 3 Clear Steps */}
+        {/* Architectural 3-Column Process Table */}
         <div className="mt-16">
-          <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <h3 className="font-display text-2xl sm:text-3xl text-ink">
               {processHeading}
             </h3>
             <p className="max-w-lg text-sm text-slate-sage">{processIntro}</p>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="grid border border-hairline bg-pure md:grid-cols-3 md:divide-x md:divide-hairline">
             {processSteps.map((step) => (
               <div
                 key={step.stepNumber}
-                className="rounded-2xl border border-hairline bg-mist/60 p-6"
+                className="border-b border-hairline p-6 sm:p-8 last:border-b-0 md:border-b-0"
               >
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-forest font-mono text-xs font-semibold text-canvas">
+                <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-forest">
                   {step.stepNumber}
                 </span>
                 <h4 className="mt-4 font-display text-2xl text-ink">
                   {step.title}
                 </h4>
-                <p className="mt-2 text-sm leading-relaxed text-slate-sage">
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-sage">
                   {step.description}
                 </p>
               </div>

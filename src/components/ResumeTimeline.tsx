@@ -9,10 +9,6 @@ interface ResumeTimelineProps {
   unavailableNotice: string;
 }
 
-/**
- * Practice & capability editorial resumé — structured chronologically/by discipline
- * around Hotel Advisory, Transport Operations, Software Systems/Websites/Apps, and Business Strategy.
- */
 export function ResumeTimeline({
   entries,
   unavailableNotice,
@@ -23,35 +19,38 @@ export function ResumeTimeline({
 
   if (entries.length === 0) {
     return unavailableNotice ? (
-      <div className="rounded-2xl border border-hairline bg-pure p-6 text-sm text-slate-sage">
+      <div className="border border-hairline bg-pure p-6 text-sm text-slate-sage">
         {unavailableNotice}
       </div>
     ) : null;
   }
 
   return (
-    <div ref={containerRef} className="divide-y divide-hairline border-y border-hairline">
+    <div
+      ref={containerRef}
+      className="divide-y divide-hairline border-y border-hairline bg-pure px-6"
+    >
       {entries.map((entry, idx) => (
         <motion.div
           key={`${entry.role}-${idx}`}
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
           animate={
             prefersReducedMotion
               ? undefined
               : isInView
                 ? { opacity: 1, y: 0 }
-                : { opacity: 0, y: 14 }
+                : { opacity: 0, y: 12 }
           }
           transition={{
-            duration: 0.5,
-            delay: Math.min(idx * 0.07, 0.28),
+            duration: 0.45,
+            delay: Math.min(idx * 0.06, 0.24),
             ease: [0.16, 1, 0.3, 1],
           }}
           className="grid gap-3 py-5 sm:grid-cols-[155px_1fr] sm:gap-6"
         >
           <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-leaf sm:flex-col sm:items-start sm:gap-1">
             <span>{entry.startYear}</span>
-            <span className="text-forest font-semibold">{entry.endYear}</span>
+            <span className="font-semibold text-forest">{entry.endYear}</span>
           </div>
 
           <div>
@@ -61,7 +60,7 @@ export function ResumeTimeline({
             <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-sage">
               {entry.organizationOrSector}
             </p>
-            <p className="mt-2.5 text-sm leading-relaxed text-slate-sage">
+            <p className="mt-2 text-sm leading-relaxed text-slate-sage">
               {entry.summary}
             </p>
           </div>

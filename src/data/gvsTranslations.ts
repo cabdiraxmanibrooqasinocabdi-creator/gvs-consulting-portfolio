@@ -173,13 +173,13 @@ const SV_CONTENT: GvsContent = {
     { id: "contact", number: "06", label: "Kontakt", navLabel: "Kontakt", includeInTopNav: true },
   ],
   hero: {
-    eyebrow: "PARTNERLEDD AFFÄRSRÅDGIVNING & DIGITALA SYSTEM",
-    headlinePrimary: "Tydlighet i komplex drift.",
-    headlineAccent: "Mjukvara byggd för att växa.",
+    eyebrow: "RÅDGIVNING, DRIFT & SKRÄDDARSYDD MJUKVARA",
+    headlinePrimary: "Drift organiserad med omsorg.",
+    headlineAccent: "System, webbplatser och appar byggda internt.",
     subheadline:
-      "Vi hjälper företag inom hotell, transport och växande tjänstesektorer att omvandla vardagliga flaskhalsar till smidiga flöden — genom praktisk rådgivning kombinerat med skräddarsydda system, webbplatser och appar.",
+      "GVS Consulting samarbetar med hotellägare, transportbolag och växande företag för att reda ut vardagliga flöden och bygga de digitala verktyg som bär dem.",
     primaryCtaLabel: "Inled ett samtal",
-    secondaryCtaLabel: "Utforska områden",
+    secondaryCtaLabel: "Verksamhetsområden",
     focusOptions: [
       {
         id: "hotel",
@@ -207,9 +207,9 @@ const SV_CONTENT: GvsContent = {
     ],
   },
   engagementsSection: {
-    title: "Där strategi möter verklighet",
+    title: "Utvalda verksamhetsområden",
     intro:
-      "Varje växande verksamhet når en punkt där utspridda kalkylark och standardverktyg bromsar bra team. Utforska hur vi strukturerar drift och bygger stödjande mjukvara.",
+      "Från reception och trafikledning till egna webbplattformar och mobilappar — vi fokuserar på lösningar som ert team använder varje dag.",
     illustrativeDisclosure:
       "Exempel på verksamhetsområden som visar hur GVS Consulting förenar affärsrådgivning med skräddarsydd systemutveckling.",
     items: [
@@ -518,13 +518,13 @@ const NL_CONTENT: GvsContent = {
     { id: "contact", number: "06", label: "Contact", navLabel: "Contact", includeInTopNav: true },
   ],
   hero: {
-    eyebrow: "PARTNERGELEID BEDRIJFSADVIES & DIGITALE SYSTEMEN",
-    headlinePrimary: "Rust in complexe operaties.",
-    headlineAccent: "Software gebouwd voor groei.",
+    eyebrow: "ADVIES, OPERATIE & MAATWERK SOFTWARE",
+    headlinePrimary: "Operaties met zorg ingericht.",
+    headlineAccent: "Systemen, websites en apps in eigen huis gebouwd.",
     subheadline:
-      "Wij helpen ondernemers in hospitality, transport en groeiende bedrijven om dagelijkse drukte om te zetten in heldere workflows — met praktisch advies én op maat gemaakte systemen, websites en apps.",
+      "GVS Consulting werkt samen met hoteliers, transportbedrijven en groeiende ondernemingen om dagelijkse processen te vereenvoudigen en bijpassende software te bouwen.",
     primaryCtaLabel: "Plan een gesprek",
-    secondaryCtaLabel: "Bekijk vakgebieden",
+    secondaryCtaLabel: "Praktijkgebieden",
     focusOptions: [
       {
         id: "hotel",
@@ -552,9 +552,9 @@ const NL_CONTENT: GvsContent = {
     ],
   },
   engagementsSection: {
-    title: "Waar strategie en uitvoering samenkomen",
+    title: "Geselecteerde praktijkgebieden",
     intro:
-      "Elk groeiend bedrijf bereikt het punt waarop losse spreadsheets en standaardtools het team vertragen. Ontdek hoe wij structuur brengen en ondersteunende software bouwen.",
+      "Van hotelreceptie en ritplanning tot maatwerk webportalen en mobiele applicaties — wij bouwen wat teams elke dag werkelijk gebruiken.",
     illustrativeDisclosure:
       "Representatieve praktijkgebieden die tonen hoe GVS Consulting operationeel advies verbindt met maatwerk softwareontwikkeling.",
     items: [
@@ -863,13 +863,13 @@ const AR_CONTENT: GvsContent = {
     { id: "contact", number: "06", label: "تواصل معنا", navLabel: "تواصل معنا", includeInTopNav: true },
   ],
   hero: {
-    eyebrow: "استشارات أعمال بقيادة الشريك وحلول برمجية متكاملة",
-    headlinePrimary: "وضوحٌ في إدارة العمليات.",
-    headlineAccent: "وبرمجياتٌ تُبنى لتنمو.",
+    eyebrow: "استشارات الأعمال والعمليات والبرمجيات المخصصة",
+    headlinePrimary: "تنظيمُ العمليات بعناية.",
+    headlineAccent: "وأنظمةٌ ومواقع وتطبيقاتٌ تُبنى لتلائم عملك.",
     subheadline:
-      "نساعد الشركات الطموحة في قطاعات الفنادق والنقل والأعمال التجارية على تحويل تعقيد التشغيل اليومي إلى مسارات عمل واضحة — عبر استشارات عملية مدعومة بأنظمة ومواقع وتطبيقات مصممة خصيصاً لكم.",
-    primaryCtaLabel: "ابدأ محادثة معنا",
-    secondaryCtaLabel: "استكشف مجالات العمل",
+      "تعمل GVS Consulting جنباً إلى جنب مع مشغّلي الفنادق وشركات النقل والأعمال المتنامية لترتيب سير العمل اليومي وبناء الأدوات الرقمية التي تخدمه.",
+    primaryCtaLabel: "ابدأ محادثة",
+    secondaryCtaLabel: "مجالات الممارسة",
     focusOptions: [
       {
         id: "hotel",
@@ -897,9 +897,9 @@ const AR_CONTENT: GvsContent = {
     ],
   },
   engagementsSection: {
-    title: "حيث تلتقي الاستراتيجية بالتنفيذ",
+    title: "مجالات الممارسة المختارة",
     intro:
-      "يصل كل مشروع ناجح إلى مرحلة تعيق فيها الجداول المتفرقة والأدوات التقليدية انطلاقة الفريق. اختر مجالاً أدناه لاستعراض كيفية تنظيمنا للعمليات وبناء الأنظمة الداعمة لها.",
+      "من تنسيق الاستقبال الفندقي وجدولة النقل إلى المنصات الإلكترونية وتطبيقات الهواتف — نركز على عمل عملي يعتمد عليه فريقك كل يوم.",
     illustrativeDisclosure:
       "نماذج توضيحية لمجالات الممارسة تبيّن كيف تجمع GVS Consulting بين تنظيم الأعمال وتطوير البرمجيات المخصصة.",
     items: [

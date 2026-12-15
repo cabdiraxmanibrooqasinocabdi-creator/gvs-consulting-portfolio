@@ -11,8 +11,8 @@ export const gvsContent: GvsContent = {
   brand: {
     shortName: "GVS",
     fullName: "GVS Consulting",
-    tagline: "Hotel Advisory · Transport Business · Software Systems",
-    hudDescriptor: "ADVISORY · OPERATIONS · DIGITAL SYSTEMS",
+    tagline: "Hotel Advisory · Transport Business · Systems, Websites & Apps",
+    hudDescriptor: "ADVISORY · OPERATIONS · SOFTWARE",
     siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://gvsconsulting.com",
     copyrightHolder: "GVS Consulting",
   },
@@ -34,15 +34,15 @@ export const gvsContent: GvsContent = {
     {
       id: "philosophy",
       number: "03",
-      label: "Approach",
-      navLabel: "Approach",
+      label: "Principles",
+      navLabel: "Principles",
       includeInTopNav: true,
     },
     {
       id: "advisory",
       number: "04",
-      label: "Services",
-      navLabel: "Services",
+      label: "Capabilities",
+      navLabel: "Capabilities",
       includeInTopNav: true,
     },
     {
@@ -61,31 +61,31 @@ export const gvsContent: GvsContent = {
     },
   ],
   hero: {
-    eyebrow: "PARTNER-LED BUSINESS ADVISORY & DIGITAL SYSTEMS",
-    headlinePrimary: "Clarity for Complex Operations.",
-    headlineAccent: "Software Built to Scale.",
+    eyebrow: "ADVISORY, OPERATIONS & CUSTOM SOFTWARE",
+    headlinePrimary: "Operations organized with care.",
+    headlineAccent: "Systems, websites, and apps built in-house.",
     subheadline:
-      "We help ambitious businesses across hospitality, transport, and service sectors turn operational complexity into smooth daily workflows — pairing hands-on advisory with custom systems, websites, and applications.",
-    primaryCtaLabel: "Start a Conversation",
-    secondaryCtaLabel: "Explore Practice Areas",
+      "GVS Consulting works alongside hotel operators, transport companies, and growing businesses to untangle daily workflows and build the digital tools behind them.",
+    primaryCtaLabel: "Start a conversation",
+    secondaryCtaLabel: "Practice areas",
     focusOptions: [
       {
         id: "hotel",
         label: "Hotel & Hospitality",
         detail:
-          "Guest journeys, reservation workflows, team capacity, and service standards designed to run smoothly at peak demand.",
+          "Guest journeys, reservation workflows, team capacity, and service standards designed to stay calm during peak occupancy.",
       },
       {
         id: "transport",
         label: "Transport & Logistics",
         detail:
-          "Dispatch coordination, fleet scheduling clarity, commercial pricing structures, and predictable operational delivery.",
+          "Dispatch coordination, fleet scheduling clarity, commercial pricing structure, and predictable daily operations.",
       },
       {
         id: "software",
         label: "Systems, Websites & Apps",
         detail:
-          "Custom internal platforms, high-trust websites, and tailored web & mobile applications built directly around how your business operates.",
+          "Internal operational software, company websites, and web or mobile applications engineered around how your team actually works.",
       },
     ],
     pillars: [
@@ -104,11 +104,11 @@ export const gvsContent: GvsContent = {
     ],
   },
   engagementsSection: {
-    title: "Where Strategy Meets Execution",
+    title: "Selected Practice Areas",
     intro:
-      "Every business reaches a point where informal spreadsheets and disconnected tools slow down great teams. Select a focus area below to see how we structure operations and build supporting software.",
+      "From front-desk hotel operations and fleet dispatch to custom web platforms and mobile applications, we focus on practical work that teams actually use every day.",
     illustrativeDisclosure:
-      "Representative practice focus areas showing how GVS Consulting approaches business operations and custom software delivery.",
+      "Representative practice areas illustrating how GVS Consulting combines operational advisory and in-house software engineering.",
     items: [
       {
         id: "hotel-advisory",
@@ -117,32 +117,32 @@ export const gvsContent: GvsContent = {
         sector: "Hospitality & Hotels",
         category: "Hospitality Operations & Guest Experience",
         engagementType: "Project-Based Advisory",
-        confidentialityStatus: "PRACTICE FOCUS",
+        confidentialityStatus: "PRACTICE AREA",
         publicationMode: "illustrative_scenario",
         isPublished: true,
         plateType: "hotel-advisory",
         coverImage: {
-          src: "/images/domain-hotel.jpg",
-          alt: "Sunlit Nordic hotel lobby architecture with fluted oak reception desk and deep green seating",
+          src: "/images/editorial-hotel.jpg",
+          alt: "Close-up of a solid brass hotel room key fob on cotton linen beside a dark forest-green hardcover guest register",
           width: 800,
           height: 600,
         },
         headline:
-          "Hospitality operations structured for smooth guest flow and confident daily delivery.",
+          "Hotel operations arranged so front-office and housekeeping move at one steady rhythm.",
         summary:
-          "Helping hotel properties and hospitality groups organize front-desk, housekeeping, and booking workflows so guest satisfaction stays effortless even at high occupancy.",
+          "We help hotel operators straighten reservation channels, team handovers, and guest communication so service standards hold through peak season.",
         bottleneck:
-          "Peak-season demand often exposes gaps between reservation channels, staff handover routines, and supplier coordination — leaving leadership fighting daily fires.",
+          "Busy occupancy exposes gaps between booking platforms, housekeeping turnaround, and daily staff coordination.",
         traditionalModernApproach:
-          "We pair timeless hospitality standards and clear departmental roles with integrated booking coordination and straightforward digital dashboards tailored to property staff.",
+          "We refine departmental roles and shift handovers on the floor first, then connect reservations and room status cleanly in one practical tool.",
         deliverables: [
-          "Hospitality service & front-office workflow map",
-          "Seasonal demand & staffing capacity framework",
-          "Direct-booking & digital guest communication flow",
-          "Clear handover playbooks for property managers",
+          "Front-office, housekeeping & guest flow mapping",
+          "Seasonal staffing & capacity structure",
+          "Direct-booking & digital guest communication workflow",
+          "Clear operational handbooks for duty managers",
         ],
         outcome:
-          "A calmer, better-organized property where staff know exact priorities and guests feel cared for from first inquiry through checkout.",
+          "A calmer property where every department knows daily priorities and guests feel quietly looked after.",
         metrics: [],
       },
       {
@@ -150,34 +150,34 @@ export const gvsContent: GvsContent = {
         caseNumber: "02 / 04",
         shortLabel: "Transport Business",
         sector: "Transport & Logistics",
-        category: "Fleet Workflows & Commercial Structure",
+        category: "Dispatch Workflows & Commercial Structure",
         engagementType: "Operational Advisory",
-        confidentialityStatus: "PRACTICE FOCUS",
+        confidentialityStatus: "PRACTICE AREA",
         publicationMode: "illustrative_scenario",
         isPublished: true,
         plateType: "transport-operations",
         coverImage: {
-          src: "/images/domain-transport.jpg",
-          alt: "Minimalist white concrete mobility and transport pavilion with forest-green architectural steel beams",
+          src: "/images/editorial-transport.jpg",
+          alt: "Architectural detail of deep forest-green painted structural steel meeting board-formed concrete and granite paving",
           width: 800,
           height: 600,
         },
         headline:
-          "Reliable dispatch rhythm and clearer margins for growing transport operations.",
+          "Clear scheduling rules and dependable dispatch rhythm for growing transport fleets.",
         summary:
-          "Structuring route coordination, client booking intake, and driver-to-office communication so transport companies can accept more contracts with confidence.",
+          "Structuring customer booking intake, route coordination, and office-to-driver communication so transport businesses take on larger contracts calmly.",
         bottleneck:
-          "When dispatchers rely on scattered messages, manual sheets, and ad-hoc quoting, growing customer volume leads to delays, empty mileage, and admin overload.",
+          "When dispatch depends on scattered phone messages and manual spreadsheets, higher order volume creates delays and unbilled gaps.",
         traditionalModernApproach:
-          "We refine the underlying commercial agreements and scheduling logic first, then back it with clean operational tools so dispatch and billing stay aligned.",
+          "We align rate cards, route rules, and booking cutoffs first, then back daily dispatch with reliable digital tracking.",
         deliverables: [
-          "Order intake, dispatch & scheduling architecture",
-          "Clear rate-card and service-tier structuring",
-          "Driver, fleet & office reporting workflow design",
-          "Customer status & communication standards",
+          "Order intake, dispatch & route-planning structure",
+          "Service-tier and rate-card framework",
+          "Driver, office & billing handoff workflows",
+          "Client status update routines",
         ],
         outcome:
-          "Predictable daily scheduling, fewer dispatch bottlenecks, and clear operational visibility for ownership.",
+          "Predictable schedules, less administrative strain on dispatchers, and clear margin visibility for ownership.",
         metrics: [],
       },
       {
@@ -186,183 +186,177 @@ export const gvsContent: GvsContent = {
         shortLabel: "Systems, Websites & Apps",
         sector: "Software Development",
         category: "Custom Systems, Websites & Applications",
-        engagementType: "Architecture & Build",
-        confidentialityStatus: "PRACTICE FOCUS",
+        engagementType: "Engineering & Build",
+        confidentialityStatus: "PRACTICE AREA",
         publicationMode: "illustrative_scenario",
         isPublished: true,
         plateType: "software-systems",
-        coverImage: {
-          src: "/images/domain-software.jpg",
-          alt: "Bright Scandinavian studio desk with pale oak wood, glass partition, and deep green architectural object",
-          width: 800,
-          height: 600,
-        },
         headline:
-          "Custom business systems, modern websites, and dedicated applications built around your workflow.",
+          "Internal systems, multilingual websites, and custom apps built directly around your operation.",
         summary:
-          "End-to-end engineering for companies outgrowing generic templates — from high-converting company websites to internal portals, booking engines, and mobile apps.",
+          "End-to-end development for companies that have outgrown off-the-shelf templates — internal portals, booking engines, company sites, and mobile apps.",
         bottleneck:
-          "Off-the-shelf software often forces teams to change how they work well, creating double data entry across websites, customer inquiries, and internal operations.",
+          "Generic software often forces skilled staff to maintain duplicate spreadsheets alongside rigid forms and slow websites.",
         traditionalModernApproach:
-          "We design software around the real business rules we establish with you — delivering clean interfaces, maintainable codebases, and fast, dependable hosting.",
+          "We design software around the actual rules established with your team — clean interfaces, maintainable TypeScript codebases, and fast hosting.",
         deliverables: [
-          "Custom operational systems & internal admin portals",
-          "Responsive brand websites built for clarity and conversion",
-          "Tailored web & mobile applications (iOS / Android / PWA)",
-          "API integrations connecting bookings, CRM & notifications",
+          "Bespoke internal operational systems & admin portals",
+          "Editorial multilingual company websites",
+          "Custom web & mobile applications (iOS / Android / PWA)",
+          "Integrations linking reservations, dispatch, CRM & notifications",
         ],
         outcome:
-          "Cohesive digital infrastructure that saves hours every week and presents your company with confidence online.",
+          "Unified digital tools owned outright by your company that cut repetitive manual entry across departments.",
         metrics: [],
       },
       {
         id: "growth-advisory",
         caseNumber: "04 / 04",
-        shortLabel: "Growth Advisory",
-        sector: "Commercial & Operations",
-        category: "Offer Architecture & Execution",
-        engagementType: "Milestone Consulting",
-        confidentialityStatus: "PRACTICE FOCUS",
+        shortLabel: "Commercial Growth",
+        sector: "Strategy & Operations",
+        category: "Offer Packaging & Execution",
+        engagementType: "Milestone Advisory",
+        confidentialityStatus: "PRACTICE AREA",
         publicationMode: "illustrative_scenario",
         isPublished: true,
         plateType: "strategic-growth",
         coverImage: {
-          src: "/images/domain-advisory.jpg",
-          alt: "Sunlit warm-white advisory boardroom with travertine oak table and deep forest-green seating",
+          src: "/images/editorial-advisory.jpg",
+          alt: "Overhead still-life on European oak and white plaster with handmade cotton rag paper swatches and dark forest-green linen cloth",
           width: 800,
           height: 600,
         },
         headline:
-          "Clear commercial positioning and practical roadmaps when demand outpaces structure.",
+          "Focused commercial structure when customer interest grows faster than internal capacity.",
         summary:
-          "Focused partner-level guidance to package your core services, streamline client onboarding, and bridge commercial growth with day-to-day execution.",
+          "Partner-level support to package existing services clearly, simplify client onboarding, and remove bottlenecks across sales and fulfillment.",
         bottleneck:
-          "Custom one-off deals and informal processes make it hard to delegate, price consistently, or scale marketing without overwhelming the delivery team.",
+          "Bespoke one-off arrangements make quoting slow, onboarding inconsistent, and delegation difficult for owners.",
         traditionalModernApproach:
-          "We combine direct commercial thinking with streamlined digital intake and client communication workflows — without endless retainers.",
+          "Straightforward commercial decisions combined with clean client intake and practical project milestones.",
         deliverables: [
-          "Service tier & offer packaging blueprint",
-          "Structured client onboarding & inquiry pipeline",
-          "Prioritized 90-day operational & digital roadmap",
-          "Direct decision support through key milestones",
+          "Clear service-tier & offer packaging architecture",
+          "Structured inquiry qualification & onboarding flow",
+          "Prioritized 90-day operational and software roadmap",
+          "Direct decision support through key transitions",
         ],
         outcome:
-          "A clear path forward that owners and teams can execute immediately with full ownership.",
+          "A realistic operating plan that leadership and staff can run immediately without outside dependency.",
         metrics: [],
       },
     ],
   },
   philosophySection: {
-    title: "How We Think",
+    title: "Working Principles",
     statements: [
       {
         id: "fundamentals",
-        lead: "Markets move fast.",
-        emphasis: "Clear operations last.",
+        lead: "Good operations feel quiet.",
+        emphasis: "Every person knows what happens next.",
       },
       {
         id: "scale",
-        lead: "Strong demand shouldn't stall your team —",
-        emphasis: "the right structure lets it grow.",
+        lead: "Growth should not burn out a good team —",
+        emphasis: "clear structure carries the weight.",
       },
       {
         id: "software",
-        lead: "Advisory sets the direction.",
-        emphasis: "Custom systems, websites & apps carry it forward.",
+        lead: "Strategy is half the work.",
+        emphasis: "The software, website, or app makes it daily habit.",
       },
       {
         id: "purpose",
-        lead: "No endless retainers.",
-        emphasis: "We work alongside you until the path is built.",
+        lead: "No open-ended retainers.",
+        emphasis: "We stay until the system works in your hands.",
       },
     ],
     marqueeItems: [
       "HOTEL & HOSPITALITY ADVISORY",
-      "TRANSPORT & LOGISTICS WORKFLOWS",
+      "TRANSPORT & LOGISTICS",
       "CUSTOM SOFTWARE SYSTEMS",
-      "MODERN WEBSITES & APPS",
+      "WEBSITES & MOBILE APPS",
       "PRACTICAL EXECUTION",
     ],
   },
   advisorySection: {
-    title: "What We Deliver",
+    title: "Capabilities & Process",
     intro:
-      "Clear, milestone-based support spanning business operations and custom software development — tailored to owners and leadership teams.",
+      "Project-based consulting and custom software delivery led with clear scope and direct partner involvement.",
     services: [
       {
         number: "01",
         title: "Hotel & Hospitality Advisory",
         description:
-          "Hands-on guidance to refine guest workflows, property coordination, booking organization, and service delivery so hotels run calmly at full occupancy.",
+          "Hands-on operational support for guest journeys, reservation alignment, front-desk coordination, and housekeeping standards at high occupancy.",
         triggers:
-          "Helpful when seasonal volume creates operational friction or fragmented guest communication.",
+          "Most useful when seasonal demand creates friction between booking channels and daily property delivery.",
         focusAreas: [
-          "Property & guest workflow structure",
-          "Booking & front-office alignment",
-          "Service capacity planning",
+          "Front-office & guest workflows",
+          "Reservation & capacity alignment",
+          "Property handover routines",
         ],
       },
       {
         number: "02",
         title: "Transport & Logistics Business",
         description:
-          "Practical structuring for transport and mobility companies covering dispatch rhythm, scheduling systems, client intake, and commercial clarity.",
+          "Practical structuring for transport and fleet operators covering dispatch cadence, route scheduling, customer order intake, and rate structure.",
         triggers:
-          "Helpful when fleet demand is strong but coordination, quoting, or daily dispatch feels manual.",
+          "Most useful when contract volume rises while dispatch and quoting still rely on fragmented messages.",
         focusAreas: [
           "Dispatch & route coordination",
-          "Client booking & quoting flow",
-          "Operational visibility",
+          "Order intake & pricing rules",
+          "Driver-to-office visibility",
         ],
       },
       {
         number: "03",
         title: "Software Development — Systems, Websites & Apps",
         description:
-          "Bespoke digital systems designed and built in-house: operational dashboards, modern brand websites, booking platforms, and dedicated web or mobile apps.",
+          "Custom engineering delivered in-house: internal operational portals, fast multilingual company websites, booking platforms, and dedicated web or mobile apps.",
         triggers:
-          "Helpful when off-the-shelf software falls short or your business needs a reliable, custom digital presence.",
+          "Most useful when off-the-shelf software forces manual workarounds across departments or customer touchpoints.",
         focusAreas: [
-          "Internal business systems & portals",
-          "Modern websites & multilingual UI",
+          "Internal portals & booking systems",
+          "Multilingual brand websites",
           "Web & mobile applications",
         ],
       },
       {
         number: "04",
-        title: "Offer Architecture & Growth Advisory",
+        title: "Commercial Structure & Growth Advisory",
         description:
-          "Milestone-driven advisory with Partner & Lead Consultant Zakaria Osman to clarify service offerings, remove growth bottlenecks, and turn strategy into action.",
+          "Direct collaboration with Partner & Lead Consultant Zakaria Osman to clarify service packages, eliminate operational bottlenecks, and deliver practical transitions.",
         triggers:
-          "Helpful when business owners want a direct, practical partner to align strategy and execution.",
+          "Most useful when business owners want one accountable partner connecting commercial structure with technical delivery.",
         focusAreas: [
-          "Offer & pricing architecture",
-          "Cross-team execution roadmaps",
-          "Partner-level advisory",
+          "Service & pricing architecture",
+          "90-day execution roadmaps",
+          "Direct partner advisory",
         ],
       },
     ],
-    processHeading: "Three Clear Steps",
+    processHeading: "Three Working Phases",
     processIntro:
-      "Approachable, structured collaboration with transparent milestones from our first conversation to handover.",
+      "Measured milestones from initial audit through system launch and clean team handover.",
     processSteps: [
       {
         stepNumber: "01",
-        title: "Listen & Map",
+        title: "Listen & Audit",
         description:
-          "We start with a straightforward conversation about where operations, customer flow, or software fall short today.",
+          "A plain conversation to map where daily operations, customer handoffs, or existing tools slow down delivery.",
       },
       {
         stepNumber: "02",
-        title: "Architect & Build",
+        title: "Structure & Build",
         description:
-          "We structure the operational solution and — where needed — design and build the systems, website, or application to power it.",
+          "We define clear operational workflows and — wherever needed — engineer the software system, website, or application behind them.",
       },
       {
         stepNumber: "03",
         title: "Launch & Handover",
         description:
-          "We refine alongside your team until everything works smoothly in daily practice and belongs completely to you.",
+          "We refine alongside your staff until the process and code run smoothly in everyday work under your full ownership.",
       },
     ],
   },
@@ -371,115 +365,104 @@ export const gvsContent: GvsContent = {
     fullName: "Zakaria Osman",
     roleTitle: "Partner & Lead Consultant",
     portraitCaption: "ZAKARIA OSMAN · PARTNER & LEAD CONSULTANT",
-    headline:
-      "Bridging real-world business operations with custom software and clear strategic structure.",
+    headline: "Practical industry advisory paired with in-house software engineering.",
     focusStack: [
       "Hotel & Hospitality Advisory",
-      "Transport Business Operations",
-      "Software Systems, Websites & Apps",
+      "Transport & Logistics Business",
+      "Systems, Websites & Mobile Apps",
     ],
     highlightedBiography: [
       { text: "Led by Partner & Lead Consultant " },
       { text: "Zakaria Osman", highlighted: true },
-      {
-        text: ", GVS Consulting brings together practical industry advisory across ",
-      },
-      {
-        text: "Hotel Operations and Transport Businesses",
-        highlighted: true,
-      },
-      {
-        text: " with dedicated software engineering for ",
-      },
-      {
-        text: "custom systems, websites, and applications",
-        highlighted: true,
-      },
+      { text: ", GVS Consulting works across " },
+      { text: "hotel operations and transport businesses", highlighted: true },
+      { text: " alongside full-cycle development of " },
+      { text: "custom software systems, websites, and apps", highlighted: true },
       { text: "." },
     ],
     biography: [
-      "Many growing companies operate between two worlds: physical service excellence on the ground and the digital systems required to coordinate customers, teams, and daily execution.",
-      "GVS Consulting bridges that gap directly — advising leadership on service workflows and commercial structure while building dependable software tools tailored to how each business actually works.",
+      "Service companies rarely struggle from lack of ambition; they struggle when daily ground operations and digital systems pull in different directions.",
+      "Our practice bridges both sides directly — putting operational order in place first, then building dependable software tailored to how teams actually work.",
     ],
     advisoryPhilosophy:
-      "Keep recommendations practical, build software people genuinely enjoy using, and stay focused on measurable clarity rather than unnecessary complexity.",
+      "Keep recommendations realistic, write clean software people rely on effortlessly, and measure success by daily calm rather than complexity.",
     resumeEntries: [
       {
         startYear: "Practice",
         endYear: "Hotels",
         role: "Hotel & Hospitality Advisory",
-        organizationOrSector: "Hospitality & Guest Operations",
+        organizationOrSector: "Property Operations & Guest Service",
         summary:
-          "Front-office coordination, seasonal capacity structure, direct booking experiences, and operational workflows built around attentive service.",
+          "Reservation flow coordination, front-desk and housekeeping routines, seasonal staffing frameworks, and direct guest communication systems.",
       },
       {
         startYear: "Practice",
         endYear: "Transport",
         role: "Transport & Logistics Business",
-        organizationOrSector: "Fleet & Commercial Mobility",
+        organizationOrSector: "Fleet & Commercial Dispatch",
         summary:
-          "Dispatch organization, client order pipelines, route-scheduling structure, and operational frameworks for growing transport providers.",
+          "Order intake workflows, route and dispatch structuring, commercial pricing clarity, and daily office-to-fleet reporting.",
       },
       {
         startYear: "Engineering",
-        endYear: "Digital",
+        endYear: "Software",
         role: "Software Development — Systems, Websites & Apps",
         organizationOrSector: "Custom Digital Architecture",
         summary:
-          "Designing and developing tailored operational software systems, fast multilingual company websites, client portals, and web & mobile apps.",
+          "In-house engineering of tailored business portals, multilingual company websites, reservation tools, and web & mobile applications.",
       },
       {
-        startYear: "Advisory",
+        startYear: "Leadership",
         endYear: "Partner",
         role: "Partner & Lead Consultant — Business Strategy",
         organizationOrSector: "GVS Consulting · Zakaria Osman",
         summary:
-          "Project-based strategic consulting aligning offer structure, modern workflows, and hands-on digital implementation until goals are delivered.",
+          "Milestone-driven consulting aligning service architecture, modern workflows, and software delivery until goals are handed over.",
       },
     ],
     resumeUnavailableNotice: "",
     credentials: [],
     disciplines: [
-      "Hotel & Hospitality Advisory",
-      "Transport & Logistics Workflows",
-      "Custom Software Systems",
-      "Websites & Web Portals",
+      "Hotel Operations Advisory",
+      "Transport & Fleet Workflows",
+      "Internal Business Systems",
+      "Multilingual Websites",
       "Web & Mobile Applications",
-      "Operational Structuring",
-      "Offer & Service Design",
-      "Digital Workflow Integration",
+      "Capacity & Service Design",
+      "Commercial Structuring",
+      "Workflow Automation",
     ],
     methodology: {
       traditional: {
-        eyebrow: "Business Clarity",
-        title: "Operational Advisory",
+        eyebrow: "Operations",
+        title: "Advisory Foundations",
         items: [
-          "Hospitality & guest experience structure",
-          "Transport & dispatch workflow planning",
-          "Practical service & pricing architecture",
-          "Clear team accountability & handovers",
+          "Hospitality & front-desk structuring",
+          "Transport dispatch & commercial logic",
+          "Service packaging & clear pricing",
+          "Departmental accountability",
         ],
       },
       modern: {
-        eyebrow: "Engineering & Build",
-        title: "Software & Digital Systems",
+        eyebrow: "Engineering",
+        title: "Systems, Websites & Apps",
         items: [
-          "Custom operational & booking systems",
-          "Modern, responsive multilingual websites",
+          "Custom operational & booking portals",
+          "Editorial multilingual brand websites",
           "Dedicated web & mobile applications",
-          "Clean automation & API integrations",
+          "API & workflow integrations",
         ],
       },
     },
   },
   contact: {
-    headline: "Let’s build your next step together.",
+    headline: "Tell us what needs sorting.",
     supportingCopy:
-      "Tell us what your business is working through — whether in hospitality, transport, operational growth, or a custom system, website, or app you need built.",
+      "Share whether you are organizing hotel operations, scaling a transport fleet, or planning a custom software system, website, or application.",
     confidentialityLabel: "DIRECT PARTNER INQUIRY",
     ndaAvailableUponRequest: false,
     sensitiveDataNotice:
-      "Please share a general overview of your goals or challenge rather than confidential passwords, financial records, or personal identity documents.",
+      "Please outline your goals or operational question generally — avoid sending passwords, payment details, or private identity documents.",
     // REPLACE WITH VERIFIED CLIENT DATA before enabling click-to-copy email:
     email: undefined,
     calendarUrl: undefined,
@@ -491,7 +474,7 @@ export const gvsContent: GvsContent = {
       emailPlaceholder: "you@company.com",
       organizationLabel: "Company or Project",
       organizationPlaceholder: "Company name or Private Client",
-      bottleneckLabel: "How Can We Help?",
+      bottleneckLabel: "Primary Focus",
       bottleneckPlaceholder: "Select focus area",
       bottleneckOptions: [
         "Hotel & hospitality operations",
@@ -505,15 +488,15 @@ export const gvsContent: GvsContent = {
       ],
       messageLabel: "Project Overview",
       messagePlaceholder:
-        "Briefly describe your business, current challenge, or what you would like to build...",
+        "Briefly describe your business, current challenge, or what you want built...",
       privacyLabel: "I acknowledge the Privacy Notice for handling my inquiry.",
       submitLabel: "Send Inquiry",
       submittingLabel: "Sending...",
     },
   },
   footer: {
-    wordmark: "GVS CONSULTING",
-    subtitle: "Hotel Advisory · Transport Business · Software Systems, Websites & Apps",
+    wordmark: "GVS Consulting",
+    subtitle: "Hotel Advisory · Transport Business · Systems, Websites & Apps",
     legalLinks: [{ label: "Privacy Policy", href: "/privacy" }],
   },
   visibility: {

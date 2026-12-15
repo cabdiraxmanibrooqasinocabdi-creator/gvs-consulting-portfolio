@@ -46,11 +46,11 @@ export function CopyEmailButton({ email }: CopyEmailButtonProps) {
         type="button"
         onClick={handleCopy}
         aria-label={`Copy email address ${email.address}`}
-        className="group inline-flex min-h-[44px] items-center gap-3 rounded-full border border-hairline bg-pure px-5 py-2 text-sm font-medium text-ink transition-all hover:border-forest hover:text-forest"
+        className="group inline-flex min-h-[44px] items-center gap-3 border border-hairline bg-pure px-5 py-2 text-sm font-medium text-ink transition-colors hover:border-forest hover:text-forest"
       >
         <span>{email.address}</span>
         {state === "copied" ? (
-          <span className="inline-flex items-center gap-1 rounded-full bg-mint px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-forest">
+          <span className="inline-flex items-center gap-1 bg-mint px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-forest">
             <Check className="h-3 w-3" aria-hidden="true" />
             COPIED ✓
           </span>

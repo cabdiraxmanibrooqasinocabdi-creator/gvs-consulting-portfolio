@@ -18,11 +18,11 @@ export default function PrivacyPolicyPage() {
             aria-label="Return to GVS Consulting"
             className="flex items-center"
           >
-            <GvsLogo variant="compact" tone="dark" className="h-9 w-auto" />
+            <GvsLogo variant="compact" tone="dark" className="h-8 w-auto" />
           </Link>
           <Link
             href="/"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-hairline px-4 text-xs font-semibold text-forest transition-colors hover:border-forest hover:bg-mint"
+            className="inline-flex min-h-[44px] items-center gap-2 border border-hairline px-4 font-mono text-[11px] uppercase tracking-[0.14em] text-forest transition-colors hover:border-forest hover:bg-mist"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{privacyPage.backHome}</span>
@@ -41,12 +41,9 @@ export default function PrivacyPolicyPage() {
           {privacyPage.subtitle}
         </p>
 
-        <div className="mt-12 space-y-6">
+        <div className="mt-12 divide-y divide-hairline border-y border-hairline bg-pure">
           {privacyPage.sections.map((section) => (
-            <section
-              key={section.heading}
-              className="rounded-2xl border border-hairline bg-pure p-6 sm:p-8"
-            >
+            <section key={section.heading} className="p-6 sm:p-8">
               <h2 className="font-display text-2xl text-ink">
                 {section.heading}
               </h2>

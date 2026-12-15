@@ -19,7 +19,7 @@ interface ChapterHUDProps {
 }
 
 /**
- * Clean floating chapter pill at bottom of desktop viewport showing current chapter & depth.
+ * Minimal architectural index bar anchored discreetly after scrolling past Hero.
  */
 export function ChapterHUD({
   activeChapter,
@@ -73,16 +73,16 @@ export function ChapterHUD({
       }`}
     >
       <div
-        className={`flex items-center gap-5 rounded-full border px-5 py-2 font-mono text-[10px] uppercase tracking-[0.2em] shadow-sm backdrop-blur-md transition-colors duration-300 ${
+        className={`flex items-center gap-5 border px-5 py-2 font-mono text-[10px] uppercase tracking-[0.2em] backdrop-blur-sm transition-colors duration-300 ${
           isOverForest
-            ? "border-canvas/20 bg-forest/90 text-canvas"
-            : "border-hairline bg-pure/90 text-slate-sage"
+            ? "border-canvas/25 bg-forest/95 text-canvas"
+            : "border-hairline bg-pure/95 text-slate-sage"
         }`}
       >
         <div className="flex items-center gap-2.5">
           <span
             className={`font-semibold ${
-              isOverForest ? "text-[#98D4B4]" : "text-forest"
+              isOverForest ? "text-[#B4E0C9]" : "text-forest"
             }`}
           >
             {activeChapter.number} / {paddedTotal}
@@ -91,9 +91,9 @@ export function ChapterHUD({
           <AnimatePresence mode="wait">
             <motion.span
               key={activeChapter.id}
-              initial={{ y: 6, opacity: 0 }}
+              initial={{ y: 5, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              exit={{ y: -6, opacity: 0 }}
+              exit={{ y: -5, opacity: 0 }}
               transition={{ duration: 0.2 }}
               className={`font-medium ${
                 isOverForest ? "text-canvas" : "text-ink"
@@ -107,10 +107,10 @@ export function ChapterHUD({
         <span className="hidden xl:inline opacity-60">{descriptor}</span>
 
         <div className="flex items-center gap-2.5">
-          <span className="inline-block h-[2px] w-12 overflow-hidden rounded-full bg-current/15">
+          <span className="inline-block h-[1px] w-12 overflow-hidden bg-current/20">
             <motion.span
               className={`block h-full w-full origin-left ${
-                isOverForest ? "bg-[#98D4B4]" : "bg-forest"
+                isOverForest ? "bg-[#B4E0C9]" : "bg-forest"
               }`}
               style={{ scaleX }}
             />

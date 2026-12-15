@@ -58,12 +58,13 @@
   }
 }
 
-/* Soft botanical architectural grid for light surfaces */
-.gvs-grid-bg {
-  background-size: 64px 64px;
-  background-image:
-    linear-gradient(to right, rgba(18, 56, 40, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(18, 56, 40, 0.04) 1px, transparent 1px);
+/* Classical editorial book-indented paragraph lead */
+.gvs-book-indent {
+  text-indent: clamp(2.5rem, 11vw, 9.5rem);
+}
+
+html[dir="rtl"] .gvs-book-indent {
+  text-indent: clamp(2.2rem, 9vw, 7.5rem);
 }
 
 /* CSS-driven per-character 3D cylinder flip (`.gvs-swap`) */
@@ -81,7 +82,7 @@
   display: inline-block;
   position: relative;
   transform-style: preserve-3d;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: calc(var(--char-i, 0) * 14ms);
   will-change: transform;
 }
@@ -130,41 +131,7 @@ html[dir="rtl"] .gvs-swap-char {
   transition: opacity 0.2s ease;
 }
 
-/* Vertical animated scroll-cue hairline */
-@keyframes gvs-scroll-cue {
-  0% {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-  25% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(250%);
-    opacity: 0;
-  }
-}
-
-.gvs-scroll-cue-line {
-  position: relative;
-  width: 1px;
-  height: 34px;
-  overflow: hidden;
-  background: rgba(18, 56, 40, 0.16);
-}
-
-.gvs-scroll-cue-line > i {
-  display: block;
-  width: 100%;
-  height: 44%;
-  background: var(--gvs-forest);
-  animation: gvs-scroll-cue 1.9s var(--gvs-ease-executive) infinite;
-}
-
-/* Marquee animation */
+/* Editorial horizontal marquee */
 @keyframes gvs-marquee-scroll {
   0% {
     transform: translate3d(0%, 0, 0);
@@ -174,31 +141,14 @@ html[dir="rtl"] .gvs-swap-char {
   }
 }
 
-@keyframes gvs-marquee-scroll-reverse {
-  0% {
-    transform: translate3d(-50%, 0, 0);
-  }
-  100% {
-    transform: translate3d(0%, 0, 0);
-  }
-}
-
 .gvs-marquee-track {
   display: flex;
   width: max-content;
-  animation: gvs-marquee-scroll 42s linear infinite;
+  animation: gvs-marquee-scroll 46s linear infinite;
   will-change: transform;
 }
 
-.gvs-marquee-track-reverse {
-  display: flex;
-  width: max-content;
-  animation: gvs-marquee-scroll-reverse 46s linear infinite;
-  will-change: transform;
-}
-
-.gvs-marquee-track:hover,
-.gvs-marquee-track-reverse:hover {
+.gvs-marquee-track:hover {
   animation-play-state: paused;
 }
 
@@ -206,15 +156,15 @@ html[dir="rtl"] .gvs-swap-char {
   mask-image: linear-gradient(
     to right,
     transparent,
-    black 8%,
-    black 92%,
+    black 7%,
+    black 93%,
     transparent
   );
   -webkit-mask-image: linear-gradient(
     to right,
     transparent,
-    black 8%,
-    black 92%,
+    black 7%,
+    black 93%,
     transparent
   );
 }
@@ -235,12 +185,7 @@ html[dir="rtl"] .gvs-swap-char {
     transform: none;
   }
 
-  .gvs-scroll-cue-line > i {
-    animation: none;
-  }
-
-  .gvs-marquee-track,
-  .gvs-marquee-track-reverse {
+  .gvs-marquee-track {
     animation: none;
     flex-wrap: wrap;
     width: 100%;

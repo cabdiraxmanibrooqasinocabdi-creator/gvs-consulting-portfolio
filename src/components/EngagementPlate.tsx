@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { SystemsBlueprintPlate } from "@/components/SystemsBlueprintPlate";
 import type { EngagementPlateType, ImageAssetRef } from "@/types/gvs";
 
 interface EngagementPlateProps {
@@ -10,13 +11,17 @@ interface EngagementPlateProps {
 }
 
 /**
- * Displays the daylight architectural visual associated with each practice focus area.
+ * Displays tactile 35mm macro photography or live software system schematics.
  */
 export function EngagementPlate({
   plateType,
   coverImage,
   label,
 }: EngagementPlateProps) {
+  if (plateType === "software-systems") {
+    return <SystemsBlueprintPlate label={label} />;
+  }
+
   if (coverImage) {
     return (
       <div className="relative h-full w-full overflow-hidden bg-mist">
@@ -26,8 +31,8 @@ export function EngagementPlate({
           width={coverImage.width}
           height={coverImage.height}
           loading="eager"
-          sizes="(max-width: 768px) 100vw, 50vw"
-          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          sizes="(max-width: 768px) 100vw, 58vw"
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
         />
       </div>
     );
@@ -35,10 +40,10 @@ export function EngagementPlate({
 
   return (
     <div
-      className="relative flex h-full w-full items-center justify-center bg-gradient-to-br from-mint via-pure to-mist p-6"
+      className="relative flex h-full w-full items-center justify-center bg-mist p-6"
       aria-label={label ?? plateType}
     >
-      <div className="h-24 w-24 rounded-full border border-forest/20 bg-pure/80" />
+      <div className="h-24 w-24 border border-forest/25 bg-pure" />
     </div>
   );
 }

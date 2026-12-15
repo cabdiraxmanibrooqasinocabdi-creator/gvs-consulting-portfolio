@@ -45,36 +45,35 @@ export function EngagementSection({
     <section
       id="engagements"
       aria-labelledby="engagements-heading"
-      className="border-t border-hairline bg-mist/55 py-20 sm:py-24 lg:py-28"
+      className="border-t border-hairline bg-mist/60 py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-editorial px-6 sm:px-10 lg:px-12 xl:px-14">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end mb-12">
-          <div className="lg:col-span-7">
-            <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-leaf mb-3">
-              <span className="font-semibold text-forest">02</span>
-              <span>—</span>
-              <span>{publishedItems[0]?.confidentialityStatus ?? "FOCUS"}</span>
-            </div>
-
-            <MaskedSplitHeadline
-              as="h2"
+        <div className="mb-12">
+          <div className="mb-4 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-leaf">
+            <span className="font-semibold text-forest">02</span>
+            <span>—</span>
+            <h2
               id="engagements-heading"
-              lines={[title]}
-              className="font-display text-[clamp(2.1rem,4.4vw,3.9rem)] font-normal leading-[1.06] text-ink"
-            />
+              className="font-mono text-[11px] uppercase tracking-[0.2em] text-forest"
+            >
+              {title}
+            </h2>
           </div>
 
-          <div className="lg:col-span-5">
-            <p className="text-base leading-relaxed text-slate-sage">
-              {intro}
-            </p>
-            <p className="mt-3 text-xs leading-relaxed text-slate-sage/85">
-              {illustrativeDisclosure}
-            </p>
-          </div>
+          <MaskedSplitHeadline
+            as="p"
+            lines={[intro]}
+            splitBy="lines"
+            className="gvs-book-indent max-w-5xl font-display text-[clamp(1.7rem,3.1vw,2.75rem)] font-normal leading-[1.2] text-ink"
+          />
+
+          <p className="mt-5 font-mono text-[11px] text-slate-sage">
+            {illustrativeDisclosure}
+          </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
+        {/* Full-Width Alternating Editorial Diptych Ledger */}
+        <div className="border-x border-b border-hairline">
           {publishedItems.map((engagement, idx) => (
             <EngagementCard
               key={engagement.id}
