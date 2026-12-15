@@ -13,6 +13,7 @@ import type { Engagement } from "@/types/gvs";
 interface EngagementDrawerProps {
   engagement: Engagement | null;
   totalCount: number;
+  hasHotelVideo?: boolean;
   onClose: () => void;
   onNext: () => void;
   onPrevious: () => void;
@@ -21,6 +22,7 @@ interface EngagementDrawerProps {
 export function EngagementDrawer({
   engagement,
   totalCount,
+  hasHotelVideo = false,
   onClose,
   onNext,
   onPrevious,
@@ -51,7 +53,7 @@ export function EngagementDrawer({
     event.preventDefault();
     onClose();
     window.requestAnimationFrame(() => {
-      scrollTo("#contact", { offset: -68 });
+      scrollTo("#contact", { offset: -64 });
     });
   };
 
@@ -114,13 +116,20 @@ export function EngagementDrawer({
             {/* Scrollable Body */}
             <div
               ref={scrollAreaRef}
-              className="flex-1 overflow-y-auto px-6 py-8 sm:px-10 sm:py-10"
+              className="flex-1 overflow-y-auto px-5 py-7 sm:px-10 sm:py-10"
             >
-              <div className="mb-8 aspect-[16/9] w-full overflow-hidden border border-hairline bg-mist">
+              <div
+                className={`mb-8 w-full border border-hairline bg-mist ${
+                  engagement.plateType === "software-systems"
+                    ? ""
+                    : "aspect-[16/9] overflow-hidden"
+                }`}
+              >
                 <EngagementPlate
                   plateType={engagement.plateType}
                   coverImage={engagement.coverImage}
                   label={engagement.sector}
+                  hasHotelVideo={hasHotelVideo}
                 />
               </div>
 

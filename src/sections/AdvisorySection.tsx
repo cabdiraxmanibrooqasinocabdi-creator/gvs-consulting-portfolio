@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { MaskedSplitHeadline } from "@/components/MaskedSplitHeadline";
 import type { AdvisoryService, WorkProcessStep } from "@/types/gvs";
 
@@ -21,6 +22,7 @@ export function AdvisorySection({
   processIntro,
   processSteps,
 }: AdvisorySectionProps) {
+  const prefersReducedMotion = useReducedMotion();
   const [expandedNumber, setExpandedNumber] = useState<string | null>(
     services[0]?.number ?? null
   );
@@ -29,10 +31,10 @@ export function AdvisorySection({
     <section
       id="advisory"
       aria-labelledby="advisory-heading"
-      className="border-t border-hairline bg-canvas py-20 sm:py-24 lg:py-28"
+      className="border-t border-hairline bg-canvas py-16 sm:py-24 lg:py-28"
     >
-      <div className="mx-auto max-w-editorial px-6 sm:px-10 lg:px-12 xl:px-14">
-        <div className="mb-12 grid gap-8 lg:grid-cols-12 lg:items-end">
+      <div className="mx-auto max-w-editorial px-4 sm:px-10 lg:px-12 xl:px-14">
+        <div className="mb-10 sm:mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <div className="mb-3 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-leaf">
               <span className="font-semibold text-forest">04</span>
@@ -54,12 +56,19 @@ export function AdvisorySection({
         </div>
 
         {/* Clean Unboxed Ledger Accordion Rows */}
-        <div className="divide-y divide-hairline border-y border-hairline bg-pure px-6 sm:px-8">
+        <div className="divide-y divide-hairline border-y border-hairline bg-pure px-5 sm:px-8">
           {services.map((service) => {
             const isExpanded = expandedNumber === service.number;
             const panelId = `advisory-panel-${service.number}`;
             return (
-              <div key={service.number} className="py-6 sm:py-7">
+              <div
+                key={service.number}
+                className={`py-6 sm:py-7 transition-all duration-300 ${
+                  isExpanded
+                    ? "border-s-2 border-forest ps-4 sm:ps-6"
+                    : "ps-0"
+                }`}
+              >
                 <button
                   type="button"
                   aria-label={service.title}
@@ -68,7 +77,7 @@ export function AdvisorySection({
                   onClick={() =>
                     setExpandedNumber(isExpanded ? null : service.number)
                   }
-                  className="flex w-full items-start justify-between gap-6 text-start"
+                  className="flex w-full items-start justify-between gap-4 sm:gap-6 text-start"
                 >
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-8">
                     <span className="font-mono text-xs font-semibold text-leaf">
@@ -85,41 +94,71 @@ export function AdvisorySection({
                   </div>
                   <span
                     aria-hidden="true"
-                    className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center border border-hairline font-mono text-base text-forest transition-colors hover:border-forest"
+                    className={`mt-1 flex h-9 w-9 shrink-0 items-center justify-center border font-mono text-base transition-colors ${
+                      isExpanded
+                        ? "border-forest bg-forest text-canvas"
+                        : "border-hairline text-forest hover:border-forest"
+                    }`}
                   >
                     {isExpanded ? "−" : "+"}
                   </span>
                 </button>
 
-                {isExpanded && (
-                  <div
-                    id={panelId}
-                    className="mt-5 grid gap-4 border-t border-hairline pt-5 sm:ms-12 lg:grid-cols-12"
-                  >
-                    <p className="text-sm leading-relaxed text-slate-sage lg:col-span-6">
-                      {service.triggers}
-                    </p>
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-forest lg:col-span-6 lg:justify-end">
-                      {service.focusAreas.map((area, idx) => (
-                        <span key={area} className="inline-flex items-center gap-4">
-                          {idx > 0 && (
-                            <span aria-hidden="true" className="text-forest/30">
-                              /
+                <AnimatePresence initial={false}>
+                  {isExpanded && (
+                    <motion.div
+                      id={panelId}
+                      initial={
+                        prefersReducedMotion
+                          ? { opacity: 1 }
+                          : { height: 0, opacity: 0 }
+                      }
+                      animate={
+                        prefersReducedMotion
+                          ? { opacity: 1 }
+                          : { height: "auto", opacity: 1 }
+                      }
+                      exit={
+                        prefersReducedMotion
+                          ? { opacity: 0 }
+                          : { height: 0, opacity: 0 }
+                      }
+                      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="mt-5 grid gap-4 border-t border-hairline pt-5 sm:ms-12 lg:grid-cols-12">
+                        <p className="text-sm leading-relaxed text-slate-sage lg:col-span-6">
+                          {service.triggers}
+                        </p>
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-forest lg:col-span-6 lg:justify-end">
+                          {service.focusAreas.map((area, idx) => (
+                            <span
+                              key={area}
+                              className="inline-flex items-center gap-4"
+                            >
+                              {idx > 0 && (
+                                <span
+                                  aria-hidden="true"
+                                  className="text-forest/30"
+                                >
+                                  /
+                                </span>
+                              )}
+                              <span>{area}</span>
                             </span>
-                          )}
-                          <span>{area}</span>
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
+                          ))}
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}
         </div>
 
         {/* Architectural 3-Column Process Table */}
-        <div className="mt-16">
+        <div className="mt-14 sm:mt-16">
           <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <h3 className="font-display text-2xl sm:text-3xl text-ink">
               {processHeading}

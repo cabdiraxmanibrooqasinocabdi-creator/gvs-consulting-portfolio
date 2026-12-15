@@ -11,6 +11,7 @@ interface EngagementSectionProps {
   intro: string;
   illustrativeDisclosure: string;
   items: readonly Engagement[];
+  hasHotelVideo?: boolean;
 }
 
 export function EngagementSection({
@@ -18,6 +19,7 @@ export function EngagementSection({
   intro,
   illustrativeDisclosure,
   items,
+  hasHotelVideo = false,
 }: EngagementSectionProps) {
   const publishedItems = items.filter((item) => item.isPublished);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -45,10 +47,10 @@ export function EngagementSection({
     <section
       id="engagements"
       aria-labelledby="engagements-heading"
-      className="border-t border-hairline bg-mist/60 py-20 sm:py-24 lg:py-28"
+      className="border-t border-hairline bg-mist/60 py-16 sm:py-24 lg:py-28"
     >
-      <div className="mx-auto max-w-editorial px-6 sm:px-10 lg:px-12 xl:px-14">
-        <div className="mb-12">
+      <div className="mx-auto max-w-editorial px-4 sm:px-10 lg:px-12 xl:px-14">
+        <div className="mb-10 sm:mb-12">
           <div className="mb-4 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-leaf">
             <span className="font-semibold text-forest">02</span>
             <span>—</span>
@@ -64,21 +66,22 @@ export function EngagementSection({
             as="p"
             lines={[intro]}
             splitBy="lines"
-            className="gvs-book-indent max-w-5xl font-display text-[clamp(1.7rem,3.1vw,2.75rem)] font-normal leading-[1.2] text-ink"
+            className="gvs-book-indent max-w-5xl font-display text-[clamp(1.65rem,3.1vw,2.75rem)] font-normal leading-[1.2] text-ink"
           />
 
-          <p className="mt-5 font-mono text-[11px] text-slate-sage">
+          <p className="mt-4 font-mono text-[11px] text-slate-sage">
             {illustrativeDisclosure}
           </p>
         </div>
 
-        {/* Full-Width Alternating Editorial Diptych Ledger */}
-        <div className="border-x border-b border-hairline">
+        {/* Full-Width Alternating Editorial Folios */}
+        <div className="space-y-6 lg:space-y-10 border-x border-b border-hairline">
           {publishedItems.map((engagement, idx) => (
             <EngagementCard
               key={engagement.id}
               engagement={engagement}
               index={idx}
+              hasHotelVideo={hasHotelVideo}
               onSelect={(selected) => setSelectedId(selected.id)}
             />
           ))}
@@ -88,6 +91,7 @@ export function EngagementSection({
       <EngagementDrawer
         engagement={selectedEngagement}
         totalCount={publishedItems.length}
+        hasHotelVideo={hasHotelVideo}
         onClose={() => setSelectedId(null)}
         onNext={handleNext}
         onPrevious={handlePrevious}

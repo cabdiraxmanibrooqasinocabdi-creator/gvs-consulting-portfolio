@@ -4,6 +4,7 @@ import { ChapterHUD } from "@/components/ChapterHUD";
 import { Footer } from "@/components/Footer";
 import { IntroCurtain } from "@/components/IntroCurtain";
 import { useLanguage } from "@/components/LanguageProvider";
+import { MobileBottomDock } from "@/components/MobileBottomDock";
 import { Navigation } from "@/components/Navigation";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
@@ -21,11 +22,15 @@ import type { GvsContent } from "@/types/gvs";
 interface GvsHomePageProps {
   content: GvsContent;
   isDeliveryConfigured: boolean;
+  hasPortraitVideo?: boolean;
+  hasHotelVideo?: boolean;
 }
 
 function GvsHomeContent({
   content: fallbackContent,
   isDeliveryConfigured,
+  hasPortraitVideo = false,
+  hasHotelVideo = false,
 }: GvsHomePageProps) {
   const { content: localizedContent, locale } = useLanguage();
   const content = locale === "en" ? fallbackContent : localizedContent;
@@ -47,7 +52,10 @@ function GvsHomeContent({
       />
 
       <main id="main-content" tabIndex={-1} className="relative z-10 focus:outline-none">
-        <HeroSection hero={content.hero} />
+        <HeroSection
+          hero={content.hero}
+          hasPortraitVideo={hasPortraitVideo}
+        />
 
         {content.visibility.engagements && (
           <EngagementSection
@@ -57,6 +65,7 @@ function GvsHomeContent({
               content.engagementsSection.illustrativeDisclosure
             }
             items={content.engagementsSection.items}
+            hasHotelVideo={hasHotelVideo}
           />
         )}
 
@@ -94,6 +103,11 @@ function GvsHomeContent({
 
       <Footer content={content} chapters={content.chapters} />
 
+      <MobileBottomDock
+        activeChapter={activeChapter}
+        totalChapters={content.chapters.length}
+      />
+
       <ChapterHUD
         activeChapter={activeChapter}
         totalChapters={content.chapters.length}
@@ -107,12 +121,16 @@ function GvsHomeContent({
 export function GvsHomePage({
   content,
   isDeliveryConfigured,
+  hasPortraitVideo = false,
+  hasHotelVideo = false,
 }: GvsHomePageProps) {
   return (
     <SmoothScrollProvider>
       <GvsHomeContent
         content={content}
         isDeliveryConfigured={isDeliveryConfigured}
+        hasPortraitVideo={hasPortraitVideo}
+        hasHotelVideo={hasHotelVideo}
       />
     </SmoothScrollProvider>
   );

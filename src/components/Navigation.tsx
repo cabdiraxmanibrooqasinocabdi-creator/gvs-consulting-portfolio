@@ -16,9 +16,8 @@ interface NavigationProps {
 }
 
 /**
- * Unboxed European editorial header: bare section links on the left,
- * calligraphic oval GVS crest centered on desktop, slash-separated language
- * toggle and sharp architectural inquiry button on the right.
+ * Unboxed European editorial header with always-visible 1-tap EN/SV/NL/AR
+ * switching on both mobile phones and desktop viewports.
  */
 export function Navigation({
   brandName,
@@ -47,7 +46,7 @@ export function Navigation({
             : "border-hairline bg-canvas/95 text-ink"
         }`}
       >
-        <div className="mx-auto flex h-[68px] max-w-editorial items-center justify-between gap-4 px-5 sm:px-8 lg:grid lg:grid-cols-12 lg:px-12 xl:px-14">
+        <div className="mx-auto flex h-[64px] sm:h-[68px] max-w-editorial items-center justify-between gap-2 px-4 sm:px-8 lg:grid lg:grid-cols-12 lg:gap-4 lg:px-12 xl:px-14">
           {/* Desktop Left: Bare Section Links */}
           <nav
             aria-label="Primary navigation"
@@ -97,23 +96,23 @@ export function Navigation({
               <GvsLogo
                 variant="monogram"
                 tone={isOverForest ? "light" : "dark"}
-                className="h-8 w-auto"
+                className="h-7 sm:h-8 w-auto"
                 decorative
               />
             </a>
           </div>
 
-          {/* Right: Bare Language Toggle + Sharp Rectangular CTA + Mobile Menu Trigger */}
-          <div className="flex items-center justify-end gap-5 lg:col-span-5">
+          {/* Right: 1-Tap EN / SV / NL / AR Language Bar (visible on phones & desktop) + CTA + Menu */}
+          <div className="flex items-center justify-end gap-2.5 sm:gap-5 lg:col-span-5">
             <div
               role="group"
               aria-label={ui.languageLabel}
-              className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em]"
+              className="inline-flex items-center gap-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.12em]"
             >
               {SUPPORTED_LOCALES.map((loc, idx) => {
                 const selected = locale === loc.code;
                 return (
-                  <span key={loc.code} className="inline-flex items-center gap-1.5">
+                  <span key={loc.code} className="inline-flex items-center gap-1 sm:gap-1.5">
                     {idx > 0 && (
                       <span
                         aria-hidden="true"
@@ -127,7 +126,7 @@ export function Navigation({
                       onClick={() => setLocale(loc.code)}
                       aria-pressed={selected}
                       title={loc.nativeName}
-                      className={`min-h-[32px] px-1 transition-colors ${
+                      className={`min-h-[36px] px-1 transition-colors ${
                         selected
                           ? isOverForest
                             ? "font-semibold text-canvas underline underline-offset-4"
@@ -161,7 +160,7 @@ export function Navigation({
               aria-label={ui.openMenuLabel}
               aria-expanded={mobileOpen}
               aria-controls="mobile-editorial-drawer"
-              className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center border transition-colors lg:hidden ${
+              className={`inline-flex min-h-[42px] min-w-[42px] items-center justify-center border transition-colors lg:hidden ${
                 isOverForest
                   ? "border-canvas/30 text-canvas"
                   : "border-hairline bg-pure text-ink hover:border-forest"
