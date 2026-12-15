@@ -12,6 +12,7 @@ interface EngagementSectionProps {
   illustrativeDisclosure: string;
   items: readonly Engagement[];
   hasHotelVideo?: boolean;
+  hasTransportVideo?: boolean;
 }
 
 export function EngagementSection({
@@ -20,6 +21,7 @@ export function EngagementSection({
   illustrativeDisclosure,
   items,
   hasHotelVideo = false,
+  hasTransportVideo = false,
 }: EngagementSectionProps) {
   const publishedItems = items.filter((item) => item.isPublished);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -82,6 +84,7 @@ export function EngagementSection({
               engagement={engagement}
               index={idx}
               hasHotelVideo={hasHotelVideo}
+              hasTransportVideo={hasTransportVideo}
               onSelect={(selected) => setSelectedId(selected.id)}
             />
           ))}
@@ -92,6 +95,7 @@ export function EngagementSection({
         engagement={selectedEngagement}
         totalCount={publishedItems.length}
         hasHotelVideo={hasHotelVideo}
+        hasTransportVideo={hasTransportVideo}
         onClose={() => setSelectedId(null)}
         onNext={handleNext}
         onPrevious={handlePrevious}

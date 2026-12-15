@@ -24,6 +24,7 @@ interface GvsHomePageProps {
   isDeliveryConfigured: boolean;
   hasPortraitVideo?: boolean;
   hasHotelVideo?: boolean;
+  hasTransportVideo?: boolean;
 }
 
 function GvsHomeContent({
@@ -31,6 +32,7 @@ function GvsHomeContent({
   isDeliveryConfigured,
   hasPortraitVideo = false,
   hasHotelVideo = false,
+  hasTransportVideo = false,
 }: GvsHomePageProps) {
   const { content: localizedContent, locale } = useLanguage();
   const content = locale === "en" ? fallbackContent : localizedContent;
@@ -66,6 +68,7 @@ function GvsHomeContent({
             }
             items={content.engagementsSection.items}
             hasHotelVideo={hasHotelVideo}
+            hasTransportVideo={hasTransportVideo}
           />
         )}
 
@@ -123,6 +126,7 @@ export function GvsHomePage({
   isDeliveryConfigured,
   hasPortraitVideo = false,
   hasHotelVideo = false,
+  hasTransportVideo = false,
 }: GvsHomePageProps) {
   return (
     <SmoothScrollProvider>
@@ -131,6 +135,7 @@ export function GvsHomePage({
         isDeliveryConfigured={isDeliveryConfigured}
         hasPortraitVideo={hasPortraitVideo}
         hasHotelVideo={hasHotelVideo}
+        hasTransportVideo={hasTransportVideo}
       />
     </SmoothScrollProvider>
   );

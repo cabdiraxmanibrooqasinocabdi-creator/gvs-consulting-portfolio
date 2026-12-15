@@ -123,7 +123,7 @@ export const gvsContent: GvsContent = {
         plateType: "hotel-advisory",
         coverImage: {
           src: "/images/editorial-hotel.jpg",
-          alt: "Close-up of a solid brass hotel room key fob on cotton linen beside a dark forest-green hardcover guest register",
+          alt: "Sunlit Scandinavian boutique hotel reception and lounge with fluted oak counter and deep forest-green seating",
           width: 800,
           height: 600,
         },
@@ -158,7 +158,7 @@ export const gvsContent: GvsContent = {
         plateType: "transport-operations",
         coverImage: {
           src: "/images/editorial-transport.jpg",
-          alt: "Architectural detail of deep forest-green painted structural steel meeting board-formed concrete and granite paving",
+          alt: "Modern European clean-mobility transport hub with sleek white and deep forest-green electric fleet shuttles in morning daylight",
           width: 800,
           height: 600,
         },
@@ -222,7 +222,7 @@ export const gvsContent: GvsContent = {
         plateType: "strategic-growth",
         coverImage: {
           src: "/images/editorial-advisory.jpg",
-          alt: "Overhead still-life on European oak and white plaster with handmade cotton rag paper swatches and dark forest-green linen cloth",
+          alt: "Minimalist Nordic executive boardroom with pale oak table and deep forest-green chairs overlooking treetops",
           width: 800,
           height: 600,
         },

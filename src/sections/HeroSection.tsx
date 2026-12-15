@@ -145,7 +145,7 @@ export function HeroSection({
             {prefersReducedMotion ? (
               <Image
                 src="/images/hero-atrium.jpg"
-                alt="Sunlit modern white Scandinavian architectural atrium with indoor forest-green trees"
+                alt="Sunlit Scandinavian travertine boutique hotel arrival with deep forest-green mullions and electric executive shuttle"
                 width={1280}
                 height={720}
                 priority
@@ -164,7 +164,7 @@ export function HeroSection({
                   playsInline
                   preload="metadata"
                   poster="/images/hero-atrium.jpg"
-                  aria-label="Architectural sunlight moving gently across pale stone and indoor greenery"
+                  aria-label="Morning Nordic sunlight across a travertine boutique hotel entrance and deep forest-green electric shuttle"
                   className="h-full w-full object-cover"
                 >
                   <source src={activeVideoSrc} type="video/mp4" />

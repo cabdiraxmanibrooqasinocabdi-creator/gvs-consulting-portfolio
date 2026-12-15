@@ -14,6 +14,7 @@ interface EngagementDrawerProps {
   engagement: Engagement | null;
   totalCount: number;
   hasHotelVideo?: boolean;
+  hasTransportVideo?: boolean;
   onClose: () => void;
   onNext: () => void;
   onPrevious: () => void;
@@ -23,6 +24,7 @@ export function EngagementDrawer({
   engagement,
   totalCount,
   hasHotelVideo = false,
+  hasTransportVideo = false,
   onClose,
   onNext,
   onPrevious,
@@ -130,6 +132,7 @@ export function EngagementDrawer({
                   coverImage={engagement.coverImage}
                   label={engagement.sector}
                   hasHotelVideo={hasHotelVideo}
+                  hasTransportVideo={hasTransportVideo}
                 />
               </div>
 

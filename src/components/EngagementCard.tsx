@@ -10,6 +10,7 @@ interface EngagementCardProps {
   engagement: Engagement;
   index: number;
   hasHotelVideo?: boolean;
+  hasTransportVideo?: boolean;
   onSelect: (engagement: Engagement) => void;
 }
 
@@ -21,6 +22,7 @@ export function EngagementCard({
   engagement,
   index,
   hasHotelVideo = false,
+  hasTransportVideo = false,
   onSelect,
 }: EngagementCardProps) {
   const { ui } = useLanguage();
@@ -65,6 +67,7 @@ export function EngagementCard({
                 coverImage={engagement.coverImage}
                 label={engagement.sector}
                 hasHotelVideo={hasHotelVideo}
+                hasTransportVideo={hasTransportVideo}
               />
             </CurtainImage>
           )}
