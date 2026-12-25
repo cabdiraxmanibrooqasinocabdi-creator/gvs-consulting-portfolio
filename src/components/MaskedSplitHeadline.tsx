@@ -81,15 +81,15 @@ export function MaskedSplitHeadline({
             return (
               <span
                 key={`line-${lineIdx}`}
-                className={`block overflow-hidden pb-[0.06em] ${lineClassName}`}
+                className={`block overflow-hidden pb-[0.18em] -mb-[0.14em] ${lineClassName}`}
               >
                 <motion.span
                   className="block will-change-transform"
-                  initial={{ y: "105%", opacity: 0.05 }}
+                  initial={{ y: "118%", opacity: 0.05 }}
                   animate={
                     shouldReveal
                       ? { y: "0%", opacity: 1 }
-                      : { y: "105%", opacity: 0.05 }
+                      : { y: "118%", opacity: 0.05 }
                   }
                   transition={{
                     duration: 0.72,
@@ -108,7 +108,7 @@ export function MaskedSplitHeadline({
             return (
               <span
                 key={`chars-line-${lineIdx}`}
-                className={`block overflow-hidden pb-[0.04em] ${lineClassName}`}
+                className={`block overflow-hidden pb-[0.18em] -mb-[0.14em] ${lineClassName}`}
               >
                 {words.map((word, wordIdx) => {
                   const isAccentWord =
@@ -128,17 +128,17 @@ export function MaskedSplitHeadline({
                         return (
                           <span
                             key={`c-${lineIdx}-${wordIdx}-${charIdx}`}
-                            className="inline-block overflow-hidden align-top"
+                            className="inline-block overflow-hidden align-top pb-[0.16em] -mb-[0.14em]"
                           >
                             <motion.span
                               className={`inline-block will-change-transform ${
                                 isAccentWord ? accentClassName : ""
                               }`}
-                              initial={{ y: "110%", opacity: 0 }}
+                              initial={{ y: "118%", opacity: 0 }}
                               animate={
                                 shouldReveal
                                   ? { y: "0%", opacity: 1 }
-                                  : { y: "110%", opacity: 0 }
+                                  : { y: "118%", opacity: 0 }
                               }
                               transition={{
                                 duration: 0.62,
@@ -163,7 +163,7 @@ export function MaskedSplitHeadline({
           return (
             <span
               key={`words-line-${lineIdx}`}
-              className={`block overflow-hidden pb-[0.04em] ${lineClassName}`}
+              className={`block overflow-hidden pb-[0.18em] -mb-[0.14em] ${lineClassName}`}
             >
               {words.map((word, wordIdx) => {
                 const wordDelay = delay + runningIndex++ * 0.04;
@@ -174,17 +174,17 @@ export function MaskedSplitHeadline({
                 return (
                   <span
                     key={`w-${lineIdx}-${wordIdx}`}
-                    className="inline-block overflow-hidden align-top"
+                    className="inline-block overflow-hidden align-top pb-[0.16em] -mb-[0.14em]"
                   >
                     <motion.span
                       className={`inline-block will-change-transform ${
                         isAccentWord ? accentClassName : ""
                       }`}
-                      initial={{ y: "112%", opacity: 0.05 }}
+                      initial={{ y: "118%", opacity: 0.05 }}
                       animate={
                         shouldReveal
                           ? { y: "0%", opacity: 1 }
-                          : { y: "112%", opacity: 0.05 }
+                          : { y: "118%", opacity: 0.05 }
                       }
                       transition={{
                         duration: 0.68,

@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { ArrowDown, ArrowRight } from "lucide-react";
@@ -13,6 +14,7 @@ import {
   CornerJoints,
   DiagonalCornerGuides,
 } from "@/components/ArchitecturalFrame";
+import { CapabilitiesRibbon } from "@/components/CapabilitiesRibbon";
 import {
   FlashlightCard,
   FlashlightGroup,
@@ -23,6 +25,24 @@ import { useSmoothScroll } from "@/components/SmoothScrollProvider";
 import { TextRoll } from "@/components/TextRoll";
 import type { HeroContent } from "@/types/gvs";
 
+const ArchitecturalMonolith3D = dynamic(
+  () =>
+    import("@/components/ArchitecturalMonolith3D").then(
+      (mod) => mod.ArchitecturalMonolith3D
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div
+        aria-hidden="true"
+        className="flex min-h-[360px] items-center justify-center font-mono text-[10px] uppercase tracking-[0.18em] text-slate-sage sm:min-h-[420px] lg:min-h-[468px]"
+      >
+        FIG. 01 · LOADING 3D MODEL
+      </div>
+    ),
+  }
+);
+
 interface HeroSectionProps {
   hero: HeroContent;
   hasDesktopVideo?: boolean;
@@ -30,8 +50,10 @@ interface HeroSectionProps {
 }
 
 /**
- * Chapter 01 — Overview: Industry-agnostic institutional hero with positioning bar,
- * monumental typography, scroll-revealed narrative, and scroll-parallax architectural film.
+ * Chapter 01 — Overview: Split above-the-fold architectural Hero pairing
+ * monumental editorial headline + CTAs with the live PBR Three.js Strategic
+ * Keystone vitrine, followed by the 4 Positioning Pillars strip, offscreen-gated
+ * headquarters atrium film, and discipline marquee ribbon.
  */
 export function HeroSection({
   hero,
@@ -119,27 +141,28 @@ export function HeroSection({
     <section
       id="overview"
       aria-labelledby="hero-headline"
-      className="bg-canvas pb-12 pt-[78px] sm:pb-20 sm:pt-24 lg:pb-24 lg:pt-24"
+      className="pb-0 pt-[74px] sm:pt-[84px] lg:pt-[88px]"
     >
-      <div className="mx-auto max-w-editorial px-4 sm:px-10 lg:px-12 xl:px-14">
-        {/* Institutional Masthead */}
-        <p
-          dir="ltr"
-          aria-hidden="true"
-          style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
-          className="select-none text-[clamp(2.9rem,9.8vw,8.5rem)] font-normal leading-[0.88] tracking-[-0.03em] text-forest"
-        >
-          GVS Consulting
-        </p>
-
-        {/* Positioning Ledger Rule */}
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-y border-hairline py-2.5 font-mono text-[9.5px] uppercase tracking-[0.16em] text-slate-sage sm:mt-5 sm:py-3 sm:text-[11px] sm:tracking-[0.18em]">
-          <span className="font-semibold text-forest">{hero.eyebrow}</span>
+      <div className="mx-auto max-w-editorial px-4 pb-12 sm:px-10 sm:pb-16 lg:px-12 lg:pb-20 xl:px-14">
+        {/* Compact Balanced Masthead & Positioning Ledger Row */}
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-hairline pb-3.5">
+          <p
+            dir="ltr"
+            aria-hidden="true"
+            style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
+            className="select-none text-[clamp(1.85rem,3.4vw,3.1rem)] font-normal leading-none tracking-[-0.025em] text-forest"
+          >
+            GVS Consulting
+          </p>
+          <span className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.16em] text-slate-sage sm:text-[10.5px] sm:tracking-[0.18em]">
+            {hero.eyebrow}
+          </span>
         </div>
 
-        {/* Asymmetric Headline + Advisory Positioning Grid */}
-        <div className="mt-8 grid gap-8 lg:mt-14 lg:grid-cols-12 lg:items-end lg:gap-12">
-          <div className="lg:col-span-7">
+        {/* 12-Column Above-the-Fold Split Hero Stage */}
+        <div className="mt-7 grid gap-8 lg:mt-10 lg:grid-cols-12 lg:items-center lg:gap-10">
+          {/* Left: Editorial Headline, Executive Copy & Primary CTAs */}
+          <div className="space-y-6 lg:col-span-7">
             <MaskedSplitHeadline
               as="h1"
               id="hero-headline"
@@ -147,22 +170,20 @@ export function HeroSection({
               lines={[hero.headlinePrimary, hero.headlineAccent]}
               accentWord={hero.headlineAccent}
               accentClassName="text-ink italic"
-              className="font-display text-[clamp(2.25rem,4.6vw,4.35rem)] font-normal leading-[1.03] tracking-[-0.02em] text-ink"
+              className="font-display text-[clamp(2.25rem,4.25vw,4.05rem)] font-normal leading-[1.09] tracking-[-0.02em] text-ink"
             />
-          </div>
 
-          <ScrollReveal delay={0.12} className="space-y-5 lg:col-span-5">
-            <div className="space-y-3.5 text-[15px] leading-relaxed text-slate-sage sm:text-[17px]">
+            <ScrollReveal delay={0.1} className="max-w-2xl space-y-3.5 text-[15px] leading-relaxed text-slate-sage sm:text-[17px]">
               {hero.paragraphs.map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
-            </div>
+            </ScrollReveal>
 
-            <div className="flex flex-wrap items-center gap-4 pt-1">
+            <ScrollReveal delay={0.16} className="flex flex-wrap items-center gap-4 pt-1">
               <a
                 href="#contact"
                 onClick={(e) => handleAnchor(e, "#contact")}
-                className="inline-flex min-h-[46px] items-center gap-2.5 bg-forest px-6 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-canvas transition-colors hover:bg-emerald"
+                className="gvs-shadow-sm inline-flex min-h-[48px] items-center gap-2.5 bg-forest px-6 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-canvas transition-colors hover:bg-emerald"
               >
                 <TextRoll text={hero.primaryCtaLabel} />
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -171,17 +192,26 @@ export function HeroSection({
               <a
                 href="#solutions"
                 onClick={(e) => handleAnchor(e, "#solutions")}
-                className="inline-flex min-h-[46px] items-center gap-2 border border-hairline bg-pure px-5 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:border-forest hover:text-forest"
+                className="gvs-shadow-sm inline-flex min-h-[48px] items-center gap-2 border border-hairline bg-pure px-5 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:border-forest hover:text-forest"
               >
                 <TextRoll text={hero.secondaryCtaLabel} />
                 <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
+            </ScrollReveal>
+          </div>
+
+          {/* Right: Live Three.js PBR Architectural Monolith Vitrine */}
+          <ScrollReveal delay={0.14} className="lg:col-span-5">
+            <div className="gvs-shadow-md relative border border-hairline bg-pure/85">
+              <CornerJoints />
+              <DiagonalCornerGuides className="opacity-[0.14]" />
+              <ArchitecturalMonolith3D />
             </div>
           </ScrollReveal>
         </div>
 
         {/* 4 Core Positioning Pillars Strip */}
-        <ScrollReveal delay={0.18} className="relative mt-10">
+        <ScrollReveal delay={0.18} className="relative mt-10 lg:mt-14">
           <CornerJoints />
           <FlashlightGroup className="gvs-shadow-sm grid grid-cols-2 border border-hairline bg-pure sm:grid-cols-4 sm:divide-x sm:divide-hairline">
             {hero.pillars.map((pillar, idx) => (
@@ -250,6 +280,9 @@ export function HeroSection({
           </div>
         </motion.div>
       </div>
+
+      {/* Monochrome Discipline Marquee Ribbon */}
+      <CapabilitiesRibbon />
     </section>
   );
 }

@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  AnimatePresence,
   motion,
   useMotionValueEvent,
   useScroll,
@@ -21,8 +20,9 @@ interface ChapterHUDProps {
 
 /**
  * Interactive Segmented Field Dock (MengTo/Skills: ui/segmented-field-menu).
- * Displays clickable 01-07 chapter segments with active plate inversion,
- * active chapter title readout, progress bar, and live scroll percentage.
+ * Stays hidden while the Hero primary stage is in view (`y < 520`), displays
+ * clickable 01-07 chapter segments with active plate inversion, instant chapter
+ * label readout (no blank AnimatePresence gap), progress bar, and scroll percent.
  */
 export function ChapterHUD({
   chapters,
@@ -52,7 +52,7 @@ export function ChapterHUD({
       const y = window.scrollY;
       const docHeight = document.documentElement.scrollHeight;
       const scrollBottom = y + window.innerHeight;
-      setHidden(y < 140 || docHeight - scrollBottom <= 180);
+      setHidden(y < 520 || docHeight - scrollBottom <= 220);
     };
 
     checkVisibility();
@@ -87,10 +87,10 @@ export function ChapterHUD({
       }`}
     >
       <div
-        className={`gvs-shadow-md flex items-center gap-4 border px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] backdrop-blur-sm transition-colors duration-300 ${
+        className={`flex items-center gap-4 border px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] backdrop-blur-sm transition-colors duration-300 ${
           isOverForest
-            ? "border-canvas/25 bg-forest/95 text-canvas"
-            : "border-hairline bg-pure/95 text-slate-sage"
+            ? "border-canvas/35 bg-[#121418]/95 text-canvas shadow-[0_14px_34px_rgba(0,0,0,0.45)]"
+            : "gvs-shadow-md border-hairline bg-pure/95 text-slate-sage"
         }`}
       >
         {/* Interactive 01-07 Segmented Chapter Selector */}
@@ -110,7 +110,7 @@ export function ChapterHUD({
                       ? "bg-canvas font-semibold text-forest"
                       : "bg-forest font-semibold text-canvas"
                     : isOverForest
-                      ? "text-canvas/70 hover:bg-canvas/10 hover:text-canvas"
+                      ? "text-canvas/75 hover:bg-canvas/10 hover:text-canvas"
                       : "text-slate-sage hover:bg-mist hover:text-ink"
                 }`}
               >
@@ -120,7 +120,7 @@ export function ChapterHUD({
           })}
         </div>
 
-        {/* Active Chapter Readout */}
+        {/* Instant Active Chapter Readout */}
         <div className="flex items-center gap-2">
           <span
             className={`font-semibold tabular-nums ${
@@ -130,20 +130,13 @@ export function ChapterHUD({
             {activeChapter.number} / {paddedTotal}
           </span>
           <span className="opacity-40">—</span>
-          <AnimatePresence mode="wait">
-            <motion.span
-              key={activeChapter.id}
-              initial={{ y: 5, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: -5, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className={`font-medium ${
-                isOverForest ? "text-canvas" : "text-ink"
-              }`}
-            >
-              {activeChapter.label}
-            </motion.span>
-          </AnimatePresence>
+          <span
+            className={`font-medium transition-colors ${
+              isOverForest ? "text-canvas" : "text-ink"
+            }`}
+          >
+            {activeChapter.label}
+          </span>
         </div>
 
         <span className="hidden opacity-60 xl:inline">{descriptor}</span>

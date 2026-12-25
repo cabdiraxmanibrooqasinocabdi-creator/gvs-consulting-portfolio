@@ -171,6 +171,9 @@ export function TopographyReliefCanvas() {
 
   drawFrameRef.current = (now: number) => {
     rafRef.current = 0;
+    if (typeof navigator !== "undefined" && /jsdom/i.test(navigator.userAgent)) {
+      return;
+    }
     const canvas = canvasRef.current;
     const cache = cacheCanvasRef.current;
     if (!canvas || !cache) return;
@@ -268,6 +271,9 @@ export function TopographyReliefCanvas() {
     if (!root || !canvas) return;
 
     const rebuild = () => {
+      if (typeof navigator !== "undefined" && /jsdom/i.test(navigator.userAgent)) {
+        return;
+      }
       const rect = root.getBoundingClientRect();
       const width = Math.max(240, Math.round(rect.width));
       const height = Math.max(150, Math.round(rect.height));

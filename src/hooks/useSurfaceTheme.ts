@@ -34,7 +34,8 @@ export function useSurfaceTheme(): SurfaceThemeState {
       );
 
       const headerProbeY = 40;
-      const hudProbeY = window.innerHeight - 34;
+      const hudTopY = window.innerHeight - 62;
+      const hudBottomY = window.innerHeight - 16;
 
       let headerForest = false;
       let hudForest = false;
@@ -46,7 +47,7 @@ export function useSurfaceTheme(): SurfaceThemeState {
         if (rect.top <= headerProbeY && rect.bottom >= headerProbeY) {
           headerForest = true;
         }
-        if (rect.top <= hudProbeY && rect.bottom >= hudProbeY) {
+        if (rect.top <= hudBottomY && rect.bottom >= hudTopY) {
           hudForest = true;
         }
       }

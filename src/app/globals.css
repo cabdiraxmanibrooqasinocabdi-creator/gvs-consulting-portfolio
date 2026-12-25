@@ -67,40 +67,49 @@ html[dir="rtl"] .gvs-book-indent {
   text-indent: clamp(2.2rem, 9vw, 7.5rem);
 }
 
-/* CSS-driven per-character 3D cylinder flip (`.gvs-swap`) */
+/* Tactile architectural studio paper surface (MengTo/Skills: clean-minimal-beige-light-mode) */
+.gvs-paper-studio {
+  background-color: var(--gvs-bg-canvas);
+  background-image:
+    radial-gradient(1200px 680px at 18% 0%, rgba(255, 255, 255, 0.72), rgba(246, 246, 244, 0) 70%),
+    radial-gradient(900px 540px at 85% 12%, rgba(236, 236, 232, 0.65), rgba(246, 246, 244, 0) 72%);
+}
+
+/* Crisp 2-layer compositor vertical slide roll (`.gvs-swap`) — fixes mid-glyph clipping */
 .gvs-swap {
   display: inline-flex;
   align-items: center;
-  line-height: 1.08;
+  line-height: 1.2;
   white-space: pre;
-  perspective: 540px;
   vertical-align: middle;
-  clip-path: inset(-2px -4px -3px);
 }
 
 .gvs-swap-char {
   display: inline-block;
   position: relative;
-  transform-style: preserve-3d;
-  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: calc(var(--char-i, 0) * 14ms);
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.gvs-swap-front,
+.gvs-swap-back {
+  display: inline-block;
+  transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--char-i, 0) * 12ms);
   will-change: transform;
 }
 
 .gvs-swap-front {
-  display: inline-block;
-  backface-visibility: hidden;
+  transform: translate3d(0, 0%, 0);
 }
 
 .gvs-swap-back {
   position: absolute;
   left: 0;
-  top: 100%;
-  display: inline-block;
+  top: 0;
   color: var(--gvs-leaf);
-  transform-origin: 50% 0%;
-  transform: rotateX(-90deg);
-  backface-visibility: hidden;
+  transform: translate3d(0, 115%, 0);
 }
 
 [data-forest-surface="true"] .gvs-swap-back,
@@ -109,15 +118,20 @@ html[dir="rtl"] .gvs-book-indent {
   color: #D4D6D2;
 }
 
-.group:hover .gvs-swap-char,
-.group:focus-visible .gvs-swap-char,
-.group\/cta:hover .gvs-swap-char,
-.group\/cta:focus-visible .gvs-swap-char,
-a:hover .gvs-swap-char,
-a:focus-visible .gvs-swap-char,
-button:hover .gvs-swap-char,
-button:focus-visible .gvs-swap-char {
-  transform: rotateX(90deg);
+@media (hover: hover) {
+  .group:hover .gvs-swap-front,
+  .group\/cta:hover .gvs-swap-front,
+  a:hover .gvs-swap-front,
+  button:hover .gvs-swap-front {
+    transform: translate3d(0, -115%, 0);
+  }
+
+  .group:hover .gvs-swap-back,
+  .group\/cta:hover .gvs-swap-back,
+  a:hover .gvs-swap-back,
+  button:hover .gvs-swap-back {
+    transform: translate3d(0, 0%, 0);
+  }
 }
 
 /* RTL typography safeguard: prevent letter-spacing from splitting connected Arabic script */
@@ -170,19 +184,14 @@ html[dir="rtl"] .gvs-swap-char {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gvs-swap-char {
+  .gvs-swap-front,
+  .gvs-swap-back {
     transition: none;
+    transform: none !important;
   }
 
-  .group:hover .gvs-swap-char,
-  .group:focus-visible .gvs-swap-char,
-  .group\/cta:hover .gvs-swap-char,
-  .group\/cta:focus-visible .gvs-swap-char,
-  a:hover .gvs-swap-char,
-  a:focus-visible .gvs-swap-char,
-  button:hover .gvs-swap-char,
-  button:focus-visible .gvs-swap-char {
-    transform: none;
+  .gvs-swap-back {
+    display: none;
   }
 
   .gvs-marquee-track {

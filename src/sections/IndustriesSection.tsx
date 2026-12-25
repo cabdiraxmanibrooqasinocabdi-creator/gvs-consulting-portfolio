@@ -55,7 +55,7 @@ export function IndustriesSection({ industries }: IndustriesSectionProps) {
         </div>
 
         {/* 7 Interactive Sector Rows */}
-        <div className="divide-y divide-hairline border-y border-hairline bg-canvas px-4 sm:px-8">
+        <div className="divide-y divide-hairline border-y border-hairline bg-canvas px-2 sm:px-6">
           {industries.items.map((sector, idx) => {
             const isExpanded = expandedNumber === sector.number;
             const panelId = `industry-panel-${sector.number}`;
@@ -64,10 +64,10 @@ export function IndustriesSection({ industries }: IndustriesSectionProps) {
                 key={sector.id}
                 delay={Math.min(idx * 0.035, 0.2)}
                 yOffset={14}
-                className={`py-5 transition-all duration-300 sm:py-7 ${
+                className={`my-1 px-3 py-5 transition-all duration-300 sm:px-6 sm:py-7 ${
                   isExpanded
-                    ? "border-s-2 border-forest ps-3.5 sm:ps-6"
-                    : "ps-0"
+                    ? "gvs-shadow-sm border border-s-2 border-hairline border-s-forest bg-pure"
+                    : "bg-transparent"
                 }`}
               >
                 <button
@@ -81,8 +81,8 @@ export function IndustriesSection({ industries }: IndustriesSectionProps) {
                   className="flex w-full items-start justify-between gap-4 text-start sm:gap-6"
                 >
                   <div className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:gap-8">
-                    <span className="font-mono text-xs font-semibold text-leaf">
-                      {sector.number}
+                    <span className="shrink-0 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-leaf">
+                      SECTOR {sector.number} / {String(industries.items.length).padStart(2, "0")}
                     </span>
                     <div>
                       <h3 className="font-display text-2xl text-ink sm:text-3xl">
@@ -131,21 +131,13 @@ export function IndustriesSection({ industries }: IndustriesSectionProps) {
                         <p className="text-sm leading-relaxed text-slate-sage lg:col-span-6">
                           {sector.illustrativeChallenges}
                         </p>
-                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-forest lg:col-span-6 lg:justify-end">
-                          {sector.methodologyApplication.map((app, i) => (
+                        <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-forest lg:col-span-6 lg:justify-end">
+                          {sector.methodologyApplication.map((app) => (
                             <span
                               key={app}
-                              className="inline-flex items-center gap-3"
+                              className="border border-hairline bg-canvas px-2.5 py-1"
                             >
-                              {i > 0 && (
-                                <span
-                                  aria-hidden="true"
-                                  className="text-forest/30"
-                                >
-                                  /
-                                </span>
-                              )}
-                              <span>{app}</span>
+                              {app}
                             </span>
                           ))}
                         </div>

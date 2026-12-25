@@ -43,7 +43,7 @@ function GvsHomeContent({
   const intro = useIntroChoreography();
 
   return (
-    <div className="relative min-h-screen bg-canvas text-ink">
+    <div className="gvs-paper-studio relative min-h-screen bg-canvas text-ink">
       <ArchitecturalRails />
       <ProgressiveBlurEdge />
       <IntroCurtain phase={intro.phase} onSkip={intro.skip} />

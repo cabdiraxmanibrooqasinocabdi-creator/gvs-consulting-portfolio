@@ -1,11 +1,18 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { ArrowUpRight } from "lucide-react";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { InquiryForm } from "@/components/InquiryForm";
 import { MaskedSplitHeadline } from "@/components/MaskedSplitHeadline";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import type { ContactConfiguration } from "@/types/gvs";
+
+const AdvisoryGlobe3D = dynamic(
+  () =>
+    import("@/components/AdvisoryGlobe3D").then((mod) => mod.AdvisoryGlobe3D),
+  { ssr: false }
+);
 
 interface ContactSectionProps {
   contact: ContactConfiguration;
@@ -74,6 +81,8 @@ export function ContactSection({
                 <CopyEmailButton email={contact.email} />
               </div>
             )}
+
+            <AdvisoryGlobe3D />
 
             {verifiedSocials.length > 0 && (
               <div className="mt-6 flex flex-wrap gap-3">
