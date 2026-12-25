@@ -86,7 +86,7 @@ export function SolutionDrawer({
               duration: prefersReducedMotion ? 0.01 : 0.4,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="relative z-10 flex h-[100dvh] w-full max-w-3xl flex-col overflow-hidden border-s border-hairline bg-canvas text-ink"
+            className="gvs-shadow-lg relative z-10 flex h-[100dvh] w-full max-w-3xl flex-col overflow-hidden border-s border-hairline bg-canvas text-ink"
           >
             {/* Header Bar */}
             <div className="flex shrink-0 items-center justify-between border-b border-hairline bg-pure px-6 py-4 sm:px-10">

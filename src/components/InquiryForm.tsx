@@ -2,6 +2,10 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import {
+  CornerJoints,
+  DiagonalCornerGuides,
+} from "@/components/ArchitecturalFrame";
 import { useLanguage } from "@/components/LanguageProvider";
 import { TextRoll } from "@/components/TextRoll";
 import type { BottleneckOption, ContactConfiguration } from "@/types/gvs";
@@ -230,8 +234,10 @@ export function InquiryForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="border border-hairline bg-pure p-6 sm:p-8 lg:p-10"
+      className="gvs-shadow-md relative border border-hairline bg-pure p-6 sm:p-8 lg:p-10"
     >
+      <CornerJoints />
+      <DiagonalCornerGuides className="opacity-[0.12]" />
       {!isDeliveryConfigured && (
         <div
           role="note"

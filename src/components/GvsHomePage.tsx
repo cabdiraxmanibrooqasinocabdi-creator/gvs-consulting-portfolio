@@ -1,11 +1,13 @@
 "use client";
 
+import { ArchitecturalRails } from "@/components/ArchitecturalFrame";
 import { ChapterHUD } from "@/components/ChapterHUD";
 import { Footer } from "@/components/Footer";
 import { IntroCurtain } from "@/components/IntroCurtain";
 import { useLanguage } from "@/components/LanguageProvider";
 import { MobileBottomDock } from "@/components/MobileBottomDock";
 import { Navigation } from "@/components/Navigation";
+import { ProgressiveBlurEdge } from "@/components/ProgressiveBlurEdge";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { useActiveChapter } from "@/hooks/useActiveChapter";
@@ -42,6 +44,8 @@ function GvsHomeContent({
 
   return (
     <div className="relative min-h-screen bg-canvas text-ink">
+      <ArchitecturalRails />
+      <ProgressiveBlurEdge />
       <IntroCurtain phase={intro.phase} onSkip={intro.skip} />
       <ScrollProgress />
 
@@ -99,6 +103,7 @@ function GvsHomeContent({
       />
 
       <ChapterHUD
+        chapters={content.chapters}
         activeChapter={activeChapter}
         totalChapters={content.chapters.length}
         descriptor={content.brand.hudDescriptor}

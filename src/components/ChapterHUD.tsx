@@ -12,6 +12,7 @@ import { useSmoothScroll } from "@/components/SmoothScrollProvider";
 import type { ChapterDefinition } from "@/types/gvs";
 
 interface ChapterHUDProps {
+  chapters: readonly ChapterDefinition[];
   activeChapter: ChapterDefinition;
   totalChapters: number;
   descriptor?: string;
@@ -19,15 +20,18 @@ interface ChapterHUDProps {
 }
 
 /**
- * Minimal architectural index bar anchored discreetly after scrolling past Hero.
+ * Interactive Segmented Field Dock (MengTo/Skills: ui/segmented-field-menu).
+ * Displays clickable 01-07 chapter segments with active plate inversion,
+ * active chapter title readout, progress bar, and live scroll percentage.
  */
 export function ChapterHUD({
+  chapters,
   activeChapter,
   totalChapters,
   descriptor = "GVS CONSULTING",
   isOverForest = false,
 }: ChapterHUDProps) {
-  const { lenis } = useSmoothScroll();
+  const { lenis, scrollTo } = useSmoothScroll();
   const [hidden, setHidden] = useState(true);
   const pctRef = useRef<HTMLSpanElement>(null);
   const { scrollYProgress } = useScroll();
@@ -63,25 +67,63 @@ export function ChapterHUD({
     };
   }, [lenis]);
 
+  const handleNavigate = (chapterId: string) => {
+    const target = `#${chapterId}`;
+    scrollTo(target, { offset: -64 });
+    if (window.location.hash !== target) {
+      window.history.pushState(null, "", target);
+    }
+  };
+
   const paddedTotal = String(totalChapters).padStart(2, "0");
 
   return (
-    <div
-      aria-hidden="true"
-      className={`pointer-events-none fixed inset-x-0 bottom-5 z-30 hidden justify-center px-6 transition-opacity duration-300 lg:flex ${
-        hidden ? "opacity-0" : "opacity-100"
+    <nav
+      aria-label="Section quick navigation"
+      className={`fixed inset-x-0 bottom-5 z-30 hidden justify-center px-6 transition-opacity duration-300 lg:flex ${
+        hidden
+          ? "pointer-events-none opacity-0 focus-within:pointer-events-auto focus-within:opacity-100"
+          : "pointer-events-auto opacity-100"
       }`}
     >
       <div
-        className={`flex items-center gap-5 border px-5 py-2 font-mono text-[10px] uppercase tracking-[0.2em] backdrop-blur-sm transition-colors duration-300 ${
+        className={`gvs-shadow-md flex items-center gap-4 border px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] backdrop-blur-sm transition-colors duration-300 ${
           isOverForest
             ? "border-canvas/25 bg-forest/95 text-canvas"
             : "border-hairline bg-pure/95 text-slate-sage"
         }`}
       >
-        <div className="flex items-center gap-2.5">
+        {/* Interactive 01-07 Segmented Chapter Selector */}
+        <div className="flex items-center gap-0.5 border-e border-current/15 pe-3">
+          {chapters.map((chapter) => {
+            const isActive = chapter.id === activeChapter.id;
+            return (
+              <button
+                key={chapter.id}
+                type="button"
+                aria-label={`${chapter.number} ${chapter.label}`}
+                aria-current={isActive ? "location" : undefined}
+                onClick={() => handleNavigate(chapter.id)}
+                className={`min-h-[26px] min-w-[26px] px-1.5 text-[10px] tabular-nums transition-colors duration-200 ${
+                  isActive
+                    ? isOverForest
+                      ? "bg-canvas font-semibold text-forest"
+                      : "bg-forest font-semibold text-canvas"
+                    : isOverForest
+                      ? "text-canvas/70 hover:bg-canvas/10 hover:text-canvas"
+                      : "text-slate-sage hover:bg-mist hover:text-ink"
+                }`}
+              >
+                {chapter.number}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Active Chapter Readout */}
+        <div className="flex items-center gap-2">
           <span
-            className={`font-semibold ${
+            className={`font-semibold tabular-nums ${
               isOverForest ? "text-[#D4D6D2]" : "text-forest"
             }`}
           >
@@ -104,8 +146,9 @@ export function ChapterHUD({
           </AnimatePresence>
         </div>
 
-        <span className="hidden xl:inline opacity-60">{descriptor}</span>
+        <span className="hidden opacity-60 xl:inline">{descriptor}</span>
 
+        {/* Scroll Progress Gauge */}
         <div className="flex items-center gap-2.5">
           <span className="inline-block h-[1px] w-12 overflow-hidden bg-current/20">
             <motion.span
@@ -120,6 +163,6 @@ export function ChapterHUD({
           </span>
         </div>
       </div>
-    </div>
+    </nav>
   );
 }

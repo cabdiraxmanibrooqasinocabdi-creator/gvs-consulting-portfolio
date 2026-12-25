@@ -2,6 +2,10 @@
 
 import type { MouseEvent } from "react";
 import { ArrowRight } from "lucide-react";
+import {
+  FlashlightCard,
+  FlashlightGroup,
+} from "@/components/FlashlightGroup";
 import { GvsLogo } from "@/components/GvsLogo";
 import { MaskedSplitHeadline } from "@/components/MaskedSplitHeadline";
 import { ScrollHairline, ScrollReveal } from "@/components/ScrollReveal";
@@ -65,17 +69,18 @@ export function LeadershipSection({ leadership }: LeadershipSectionProps) {
         </div>
 
         {/* Dual Co-Founder Executive Monoliths (Obsidian & Alabaster Architectural Balance) */}
-        <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
+        <FlashlightGroup className="grid gap-6 lg:grid-cols-2 lg:gap-8">
           {leadership.executives.map((exec, index) => {
             const isPrimaryDark = index === 0;
             return (
               <ScrollReveal key={exec.name} delay={index * 0.08} className="h-full">
-                <div
+                <FlashlightCard
+                  tone={isPrimaryDark ? "dark" : "light"}
                   data-forest-surface={isPrimaryDark ? "true" : undefined}
                   className={
                     isPrimaryDark
-                      ? "flex h-full flex-col justify-between bg-forest p-7 text-canvas sm:p-9"
-                      : "flex h-full flex-col justify-between border border-hairline bg-pure p-7 text-ink sm:p-9"
+                      ? "gvs-shadow-md flex h-full flex-col justify-between bg-forest p-7 text-canvas sm:p-9"
+                      : "gvs-shadow-md flex h-full flex-col justify-between border border-hairline bg-pure p-7 text-ink sm:p-9"
                   }
                 >
                 <div>
@@ -132,11 +137,11 @@ export function LeadershipSection({ leadership }: LeadershipSectionProps) {
                     {exec.focusAreas.join("  ·  ")}
                   </div>
                 </div>
-                </div>
+                </FlashlightCard>
               </ScrollReveal>
             );
           })}
-        </div>
+        </FlashlightGroup>
 
         {/* Institutional Commitments & Integrity Notice */}
         <ScrollReveal delay={0.12} className="mt-10 border border-hairline bg-pure p-6 sm:p-8">

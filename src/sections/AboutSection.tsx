@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { CurtainImage } from "@/components/CurtainImage";
+import { CornerJoints } from "@/components/ArchitecturalFrame";
+import { DitherInspectionPlate } from "@/components/DitherInspectionPlate";
 import { MaskedSplitHeadline } from "@/components/MaskedSplitHeadline";
+import { ScrollScrubbedPassage } from "@/components/ScrollScrubbedPassage";
 import { ScrollHairline, ScrollReveal } from "@/components/ScrollReveal";
 import type { AboutSectionContent } from "@/types/gvs";
 
@@ -55,7 +57,7 @@ export function AboutSection({ about }: AboutSectionProps) {
               ))}
             </ScrollReveal>
 
-            <CurtainImage className="aspect-[4/3] w-full border border-hairline bg-mist">
+            <DitherInspectionPlate className="aspect-[4/3] w-full">
               <Image
                 src={about.boardroomImage.src}
                 alt={about.boardroomImage.alt}
@@ -65,12 +67,13 @@ export function AboutSection({ about }: AboutSectionProps) {
                 sizes="(max-width: 1024px) 100vw, 48vw"
                 className="h-full w-full object-cover"
               />
-            </CurtainImage>
+            </DitherInspectionPlate>
           </div>
 
           {/* Right: 7-Action Identity Ledger & Unifying Institutional Plaque */}
           <div className="flex flex-col justify-between gap-8 lg:col-span-6">
-            <div className="border border-hairline bg-canvas p-6 sm:p-8">
+            <div className="gvs-shadow-sm relative border border-hairline bg-canvas p-6 sm:p-8">
+              <CornerJoints />
               <p className="mb-5 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-forest">
                 {about.mandateHeading}
               </p>
@@ -101,14 +104,17 @@ export function AboutSection({ about }: AboutSectionProps) {
             <ScrollReveal delay={0.12}>
               <div
                 data-forest-surface="true"
-                className="bg-forest p-7 text-canvas sm:p-9"
+                className="gvs-shadow-md relative bg-forest p-7 text-canvas sm:p-9"
               >
+                <CornerJoints tone="light" />
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#D4D6D2]">
                   GVS CONSULTING · POSITIONING
                 </span>
-                <p className="mt-3 font-display text-2xl leading-[1.22] text-canvas sm:text-[1.75rem]">
-                  &ldquo;{about.unifyingMessage}&rdquo;
-                </p>
+                <ScrollScrubbedPassage
+                  text={about.unifyingMessage}
+                  quotes
+                  className="mt-3 font-display text-2xl leading-[1.22] text-canvas sm:text-[1.75rem]"
+                />
               </div>
             </ScrollReveal>
           </div>

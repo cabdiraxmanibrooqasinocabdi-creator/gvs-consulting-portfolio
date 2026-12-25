@@ -47,7 +47,7 @@ export function CopyEmailButton({ email }: CopyEmailButtonProps) {
           type="button"
           onClick={handleCopy}
           aria-label={`Copy email address ${email.address}`}
-          className="group inline-flex min-h-[44px] max-w-full items-center gap-3 border border-hairline bg-pure px-4 py-2 text-xs font-medium text-ink transition-colors hover:border-forest hover:text-forest sm:px-5 sm:text-sm"
+          className="gvs-shadow-sm group inline-flex min-h-[44px] max-w-full items-center gap-3 border border-hairline bg-pure px-4 py-2 text-xs font-medium text-ink transition-colors hover:border-forest hover:text-forest sm:px-5 sm:text-sm"
         >
           <span dir="ltr" className="break-all text-start">
             {email.address}
@@ -73,7 +73,7 @@ export function CopyEmailButton({ email }: CopyEmailButtonProps) {
         <a
           href={`mailto:${email.address}`}
           aria-label={`Email ${email.address}`}
-          className="inline-flex min-h-[44px] items-center gap-1.5 border border-hairline bg-pure px-4 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-forest transition-colors hover:border-forest hover:bg-forest hover:text-canvas"
+          className="gvs-shadow-sm inline-flex min-h-[44px] items-center gap-1.5 border border-hairline bg-pure px-4 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-forest transition-colors hover:border-forest hover:bg-forest hover:text-canvas"
         >
           <span>Open Mail</span>
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

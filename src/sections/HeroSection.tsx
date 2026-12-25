@@ -9,6 +9,14 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
+import {
+  CornerJoints,
+  DiagonalCornerGuides,
+} from "@/components/ArchitecturalFrame";
+import {
+  FlashlightCard,
+  FlashlightGroup,
+} from "@/components/FlashlightGroup";
 import { MaskedSplitHeadline } from "@/components/MaskedSplitHeadline";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { useSmoothScroll } from "@/components/SmoothScrollProvider";
@@ -33,7 +41,9 @@ export function HeroSection({
   const prefersReducedMotion = useReducedMotion();
   const { scrollTo } = useSmoothScroll();
   const cinemaRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [isMobileViewport, setIsMobileViewport] = useState(false);
+  const [videoInView, setVideoInView] = useState(true);
 
   useEffect(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
@@ -68,6 +78,37 @@ export function HeroSection({
   const showVideo =
     !prefersReducedMotion &&
     ((isMobileViewport && hasPortraitVideo) || (!isMobileViewport && hasDesktopVideo));
+
+  // Offscreen video playback gating (MengTo/Skills: optimize-web-animations)
+  useEffect(() => {
+    const cinemaEl = cinemaRef.current;
+    if (!cinemaEl || !showVideo || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        const visible = entry.isIntersecting;
+        setVideoInView(visible);
+        const video = videoRef.current;
+        if (!video) return;
+        if (visible) {
+          const playPromise = video.play();
+          if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch(() => {});
+          }
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(cinemaEl);
+    return () => observer.disconnect();
+  }, [showVideo]);
 
   const activeVideoSrc =
     isMobileViewport && hasPortraitVideo
@@ -140,34 +181,35 @@ export function HeroSection({
         </div>
 
         {/* 4 Core Positioning Pillars Strip */}
-        <ScrollReveal
-          delay={0.18}
-          className="mt-10 grid grid-cols-2 border border-hairline bg-pure sm:grid-cols-4 sm:divide-x sm:divide-hairline"
-        >
-          {hero.pillars.map((pillar, idx) => (
-            <div
-              key={pillar.label}
-              className="border-b border-hairline p-4 odd:border-e sm:border-b-0 sm:odd:border-e-0 sm:p-5"
-            >
-              <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-leaf">
-                {String(idx + 1).padStart(2, "0")}
-              </span>
-              <p className="mt-1.5 font-display text-lg text-ink sm:text-xl">
-                {pillar.label}
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-sage">
-                {pillar.detail}
-              </p>
-            </div>
-          ))}
+        <ScrollReveal delay={0.18} className="relative mt-10">
+          <CornerJoints />
+          <FlashlightGroup className="gvs-shadow-sm grid grid-cols-2 border border-hairline bg-pure sm:grid-cols-4 sm:divide-x sm:divide-hairline">
+            {hero.pillars.map((pillar, idx) => (
+              <FlashlightCard
+                key={pillar.label}
+                className="border-b border-hairline p-4 odd:border-e sm:border-b-0 sm:odd:border-e-0 sm:p-5"
+              >
+                <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-leaf">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <p className="mt-1.5 font-display text-lg text-ink sm:text-xl">
+                  {pillar.label}
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-sage">
+                  {pillar.detail}
+                </p>
+              </FlashlightCard>
+            ))}
+          </FlashlightGroup>
         </ScrollReveal>
 
         {/* Scroll-Linked Architectural Atrium Frame */}
         <motion.div
           ref={cinemaRef}
           style={prefersReducedMotion ? undefined : { scale: frameScale }}
-          className="mt-8 overflow-hidden border border-hairline bg-mist will-change-transform sm:mt-12"
+          className="gvs-shadow-lg relative mt-8 overflow-hidden border border-hairline bg-mist will-change-transform sm:mt-12"
         >
+          <DiagonalCornerGuides tone="light" />
           <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[21/9]">
             {showVideo ? (
               <motion.div
@@ -175,12 +217,14 @@ export function HeroSection({
                 className="h-[108%] w-full -translate-y-[4%] will-change-transform"
               >
                 <video
+                  ref={videoRef}
                   key={activeVideoSrc}
                   autoPlay
                   loop
                   muted
                   playsInline
                   preload="metadata"
+                  data-animation-active={videoInView ? "true" : "false"}
                   poster="/images/hero-atrium.jpg"
                   aria-label="Sunlit corporate advisory headquarters atrium in travertine limestone and blackened steel"
                   className="h-full w-full object-cover"

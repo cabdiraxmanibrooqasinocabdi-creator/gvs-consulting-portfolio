@@ -51,7 +51,7 @@ export function ContactSection({
             {/* 8 Client & Organization Profiles */}
             <ScrollReveal
               delay={0.08}
-              className="mt-8 border border-hairline bg-pure p-5 sm:p-6"
+              className="gvs-shadow-sm mt-8 border border-hairline bg-pure p-5 sm:p-6"
             >
               <p className="mb-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-forest">
                 {contact.clientTypesHeading}
