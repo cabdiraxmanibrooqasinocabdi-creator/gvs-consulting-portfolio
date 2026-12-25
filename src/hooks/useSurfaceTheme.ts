@@ -43,6 +43,8 @@ export function useSurfaceTheme(): SurfaceThemeState {
       for (const el of forestEls) {
         const rect = el.getBoundingClientRect();
         if (rect.width === 0 || rect.height === 0) continue;
+        // Only full-bleed dark bands (Approach obsidian band, Footer) invert global header/HUD
+        if (rect.width < window.innerWidth * 0.8) continue;
 
         if (rect.top <= headerProbeY && rect.bottom >= headerProbeY) {
           headerForest = true;

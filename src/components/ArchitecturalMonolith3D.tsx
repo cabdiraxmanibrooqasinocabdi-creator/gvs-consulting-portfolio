@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import * as THREE from "three";
 import { useReducedMotion } from "framer-motion";
+import { DiagonalCornerGuides } from "@/components/ArchitecturalFrame";
 import {
   canUseWebGL,
   createArchitecturalStudioEnvironment,
@@ -472,6 +473,7 @@ export function ArchitecturalMonolith3D() {
         style={{ touchAction: "pan-y" }}
         className="relative h-[290px] w-full cursor-grab select-none active:cursor-grabbing sm:h-[350px] lg:h-[390px]"
       >
+        <DiagonalCornerGuides className="opacity-[0.18]" />
         {webglReady ? (
           <canvas
             ref={canvasRef}

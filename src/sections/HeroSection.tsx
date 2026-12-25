@@ -204,7 +204,6 @@ export function HeroSection({
           <ScrollReveal delay={0.14} className="lg:col-span-5">
             <div className="gvs-shadow-md relative border border-hairline bg-pure/85">
               <CornerJoints />
-              <DiagonalCornerGuides className="opacity-[0.14]" />
               <ArchitecturalMonolith3D />
             </div>
           </ScrollReveal>
