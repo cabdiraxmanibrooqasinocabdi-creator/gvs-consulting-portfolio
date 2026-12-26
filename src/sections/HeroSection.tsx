@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { ArrowDown, ArrowRight } from "lucide-react";
@@ -10,38 +9,13 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import {
-  CornerJoints,
-  DiagonalCornerGuides,
-} from "@/components/ArchitecturalFrame";
 import { CapabilitiesRibbon } from "@/components/CapabilitiesRibbon";
-import {
-  FlashlightCard,
-  FlashlightGroup,
-} from "@/components/FlashlightGroup";
+import { FlutedGlassVeil } from "@/components/FlutedGlassVeil";
 import { MaskedSplitHeadline } from "@/components/MaskedSplitHeadline";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { useSmoothScroll } from "@/components/SmoothScrollProvider";
 import { TextRoll } from "@/components/TextRoll";
 import type { HeroContent } from "@/types/gvs";
-
-const ArchitecturalMonolith3D = dynamic(
-  () =>
-    import("@/components/ArchitecturalMonolith3D").then(
-      (mod) => mod.ArchitecturalMonolith3D
-    ),
-  {
-    ssr: false,
-    loading: () => (
-      <div
-        aria-hidden="true"
-        className="flex min-h-[360px] items-center justify-center font-mono text-[10px] uppercase tracking-[0.18em] text-slate-sage sm:min-h-[420px] lg:min-h-[468px]"
-      >
-        FIG. 01 · LOADING 3D MODEL
-      </div>
-    ),
-  }
-);
 
 interface HeroSectionProps {
   hero: HeroContent;
@@ -50,10 +24,10 @@ interface HeroSectionProps {
 }
 
 /**
- * Chapter 01 — Overview: Split above-the-fold architectural Hero pairing
- * monumental editorial headline + CTAs with the live PBR Three.js Strategic
- * Keystone vitrine, followed by the 4 Positioning Pillars strip, offscreen-gated
- * headquarters atrium film, and discipline marquee ribbon.
+ * Chapter 01 — Overview (v13 Flagship):
+ * Full-bleed 100svh architectural cinema Hero (desktop 16:9 & mobile 9:16) with
+ * optical fluted-glass veil, monumental serif typography, scroll-linked aperture
+ * compression, unboxed 4-column editorial positioning ledger, and discipline ribbon.
  */
 export function HeroSection({
   hero,
@@ -62,7 +36,7 @@ export function HeroSection({
 }: HeroSectionProps) {
   const prefersReducedMotion = useReducedMotion();
   const { scrollTo } = useSmoothScroll();
-  const cinemaRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isMobileViewport, setIsMobileViewport] = useState(false);
   const [videoInView, setVideoInView] = useState(true);
@@ -79,12 +53,13 @@ export function HeroSection({
   }, []);
 
   const { scrollYProgress } = useScroll({
-    target: cinemaRef,
-    offset: ["start end", "end start"],
+    target: stageRef,
+    offset: ["start start", "end start"],
   });
 
-  const frameScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.97, 1, 1]);
-  const innerY = useTransform(scrollYProgress, [0, 1], ["-3%", "4%"]);
+  const mediaScale = useTransform(scrollYProgress, [0, 1], [1, 1.07]);
+  const mediaY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
+  const copyOpacity = useTransform(scrollYProgress, [0, 0.72], [1, 0.25]);
 
   const handleAnchor = (
     event: MouseEvent<HTMLAnchorElement>,
@@ -103,8 +78,8 @@ export function HeroSection({
 
   // Offscreen video playback gating (MengTo/Skills: optimize-web-animations)
   useEffect(() => {
-    const cinemaEl = cinemaRef.current;
-    if (!cinemaEl || !showVideo || typeof IntersectionObserver === "undefined") {
+    const stageEl = stageRef.current;
+    if (!stageEl || !showVideo || typeof IntersectionObserver === "undefined") {
       return;
     }
 
@@ -128,7 +103,7 @@ export function HeroSection({
       { threshold: 0.05 }
     );
 
-    observer.observe(cinemaEl);
+    observer.observe(stageEl);
     return () => observer.disconnect();
   }, [showVideo]);
 
@@ -141,49 +116,109 @@ export function HeroSection({
     <section
       id="overview"
       aria-labelledby="hero-headline"
-      className="pb-0 pt-[74px] sm:pt-[84px] lg:pt-[88px]"
+      className="bg-canvas"
     >
-      <div className="mx-auto max-w-editorial px-4 pb-12 sm:px-10 sm:pb-16 lg:px-12 lg:pb-20 xl:px-14">
-        {/* Compact Balanced Masthead & Positioning Ledger Row */}
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-hairline pb-3.5">
-          <p
-            dir="ltr"
-            aria-hidden="true"
-            style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
-            className="select-none text-[clamp(1.85rem,3.4vw,3.1rem)] font-normal leading-none tracking-[-0.025em] text-forest"
-          >
-            GVS Consulting
-          </p>
-          <span className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.16em] text-slate-sage sm:text-[10.5px] sm:tracking-[0.18em]">
-            {hero.eyebrow}
-          </span>
-        </div>
+      {/* Full-Bleed 100svh Architectural Cinema Stage */}
+      <div
+        ref={stageRef}
+        data-forest-surface="true"
+        className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-forest text-canvas"
+      >
+        {/* Background Full-Bleed Architectural Film / 35mm Still */}
+        <motion.div
+          style={
+            prefersReducedMotion
+              ? undefined
+              : { scale: mediaScale, y: mediaY }
+          }
+          className="pointer-events-none absolute inset-0 z-0 will-change-transform"
+        >
+          {showVideo ? (
+            <video
+              ref={videoRef}
+              key={activeVideoSrc}
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              data-animation-active={videoInView ? "true" : "false"}
+              poster="/images/hero-atrium.jpg"
+              aria-label="Monolithic pale travertine limestone and blackened architectural steel headquarters atrium in northern daylight"
+              className="h-full w-full object-cover brightness-[0.68] contrast-[1.06] saturate-[0.28]"
+            >
+              <source src={activeVideoSrc} type="video/mp4" />
+            </video>
+          ) : (
+            <Image
+              src="/images/hero-atrium.jpg"
+              alt="Monolithic pale travertine limestone and blackened architectural steel headquarters atrium in northern daylight"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover brightness-[0.68] contrast-[1.06] saturate-[0.28]"
+            />
+          )}
+        </motion.div>
 
-        {/* 12-Column Above-the-Fold Split Hero Stage */}
-        <div className="mt-7 grid gap-8 lg:mt-10 lg:grid-cols-12 lg:items-center lg:gap-10">
-          {/* Left: Editorial Headline, Executive Copy & Primary CTAs */}
-          <div className="space-y-6 lg:col-span-7">
+        {/* Architectural Scrim ensuring >= 7:1 contrast across desktop & mobile */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[1]"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(13,14,16,0.72) 0%, rgba(13,14,16,0.38) 38%, rgba(13,14,16,0.78) 82%, rgba(13,14,16,0.92) 100%), linear-gradient(90deg, rgba(13,14,16,0.78) 0%, rgba(13,14,16,0.34) 55%, rgba(13,14,16,0.18) 100%)",
+          }}
+        />
+
+        {/* Subtle Architectural Fluted-Glass Optical Refraction Edge */}
+        <FlutedGlassVeil />
+
+        {/* Foreground Editorial Monograph Composition */}
+        <motion.div
+          style={prefersReducedMotion ? undefined : { opacity: copyOpacity }}
+          className="relative z-10 mx-auto flex w-full max-w-editorial flex-1 flex-col justify-between px-4 pb-10 pt-[88px] sm:px-10 sm:pb-12 sm:pt-[104px] lg:px-12 lg:pb-14 lg:pt-[112px] xl:px-14"
+        >
+          {/* Top Ledger Line */}
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-canvas/20 pb-3.5 font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#D4D6D2] sm:text-[10.5px]">
+            <span className="font-semibold text-canvas">
+              01 — GVS CONSULTING
+            </span>
+            <span>{hero.eyebrow}</span>
+          </div>
+
+          {/* Center-Lower Monumental Serif Headline */}
+          <div className="my-auto py-8 sm:py-12">
             <MaskedSplitHeadline
               as="h1"
               id="hero-headline"
               immediate
               lines={[hero.headlinePrimary, hero.headlineAccent]}
               accentWord={hero.headlineAccent}
-              accentClassName="text-ink italic"
-              className="font-display text-[clamp(2.25rem,4.25vw,4.05rem)] font-normal leading-[1.09] tracking-[-0.02em] text-ink"
+              accentClassName="text-canvas italic"
+              className="max-w-5xl font-display text-[clamp(2.55rem,6vw,5.65rem)] font-normal leading-[1.06] tracking-[-0.024em] text-canvas"
             />
+          </div>
 
-            <ScrollReveal delay={0.1} className="max-w-2xl space-y-3.5 text-[15px] leading-relaxed text-slate-sage sm:text-[17px]">
+          {/* Bottom Editorial Ledger: Executive Positioning + Actions */}
+          <div className="grid gap-6 border-t border-canvas/20 pt-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+            <ScrollReveal
+              delay={0.08}
+              className="space-y-3 text-[14.5px] leading-relaxed text-[#E4E5E2] sm:text-[16px] lg:col-span-6"
+            >
               {hero.paragraphs.map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
             </ScrollReveal>
 
-            <ScrollReveal delay={0.16} className="flex flex-wrap items-center gap-4 pt-1">
+            <ScrollReveal
+              delay={0.14}
+              className="flex flex-wrap items-center gap-3.5 lg:col-span-6 lg:justify-end"
+            >
               <a
                 href="#contact"
                 onClick={(e) => handleAnchor(e, "#contact")}
-                className="gvs-shadow-sm inline-flex min-h-[48px] items-center gap-2.5 bg-forest px-6 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-canvas transition-colors hover:bg-emerald"
+                className="inline-flex min-h-[48px] items-center gap-2.5 bg-canvas px-6 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-forest transition-colors hover:bg-mint"
               >
                 <TextRoll text={hero.primaryCtaLabel} />
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -192,95 +227,42 @@ export function HeroSection({
               <a
                 href="#solutions"
                 onClick={(e) => handleAnchor(e, "#solutions")}
-                className="gvs-shadow-sm inline-flex min-h-[48px] items-center gap-2 border border-hairline bg-pure px-5 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:border-forest hover:text-forest"
+                className="inline-flex min-h-[48px] items-center gap-2 border border-canvas/35 bg-forest/40 px-5 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-canvas backdrop-blur-sm transition-colors hover:border-canvas hover:bg-canvas/10"
               >
                 <TextRoll text={hero.secondaryCtaLabel} />
                 <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </ScrollReveal>
           </div>
-
-          {/* Right: Live Three.js PBR Architectural Monolith Vitrine */}
-          <ScrollReveal delay={0.14} className="lg:col-span-5">
-            <div className="gvs-shadow-md relative border border-hairline bg-pure/85">
-              <CornerJoints />
-              <ArchitecturalMonolith3D />
-            </div>
-          </ScrollReveal>
-        </div>
-
-        {/* 4 Core Positioning Pillars Strip */}
-        <ScrollReveal delay={0.18} className="relative mt-10 lg:mt-14">
-          <CornerJoints />
-          <FlashlightGroup className="gvs-shadow-sm grid grid-cols-2 border border-hairline bg-pure sm:grid-cols-4 sm:divide-x sm:divide-hairline">
-            {hero.pillars.map((pillar, idx) => (
-              <FlashlightCard
-                key={pillar.label}
-                className="border-b border-hairline p-4 odd:border-e sm:border-b-0 sm:odd:border-e-0 sm:p-5"
-              >
-                <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-leaf">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-                <p className="mt-1.5 font-display text-lg text-ink sm:text-xl">
-                  {pillar.label}
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-sage">
-                  {pillar.detail}
-                </p>
-              </FlashlightCard>
-            ))}
-          </FlashlightGroup>
-        </ScrollReveal>
-
-        {/* Scroll-Linked Architectural Atrium Frame */}
-        <motion.div
-          ref={cinemaRef}
-          style={prefersReducedMotion ? undefined : { scale: frameScale }}
-          className="gvs-shadow-lg relative mt-8 overflow-hidden border border-hairline bg-mist will-change-transform sm:mt-12"
-        >
-          <DiagonalCornerGuides tone="light" />
-          <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[21/9]">
-            {showVideo ? (
-              <motion.div
-                style={{ y: innerY }}
-                className="h-[108%] w-full -translate-y-[4%] will-change-transform"
-              >
-                <video
-                  ref={videoRef}
-                  key={activeVideoSrc}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="metadata"
-                  data-animation-active={videoInView ? "true" : "false"}
-                  poster="/images/hero-atrium.jpg"
-                  aria-label="Sunlit corporate advisory headquarters atrium in travertine limestone and blackened steel"
-                  className="h-full w-full object-cover"
-                >
-                  <source src={activeVideoSrc} type="video/mp4" />
-                </video>
-              </motion.div>
-            ) : (
-              <motion.div
-                style={prefersReducedMotion ? undefined : { y: innerY }}
-                className="h-[108%] w-full -translate-y-[4%] will-change-transform"
-              >
-                <Image
-                  src="/images/hero-atrium.jpg"
-                  alt="Sunlit corporate advisory headquarters atrium in travertine limestone and blackened steel"
-                  width={1280}
-                  height={720}
-                  priority
-                  className="h-full w-full object-cover"
-                />
-              </motion.div>
-            )}
-          </div>
         </motion.div>
       </div>
 
-      {/* Monochrome Discipline Marquee Ribbon */}
+      {/* Unboxed 4-Column Architectural Positioning Ledger (Zero Card Chrome) */}
+      <div className="border-b border-hairline bg-canvas">
+        <div className="mx-auto max-w-editorial px-4 sm:px-10 lg:px-12 xl:px-14">
+          <div className="grid grid-cols-2 divide-y divide-hairline sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+            {hero.pillars.map((pillar, idx) => (
+              <ScrollReveal
+                key={pillar.label}
+                delay={idx * 0.05}
+                className="py-6 pe-4 odd:pe-5 even:ps-4 sm:px-6 sm:py-8 sm:first:ps-0 sm:last:pe-0"
+              >
+                <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-leaf">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <p className="mt-2 font-display text-xl text-ink sm:text-2xl">
+                  {pillar.label}
+                </p>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-sage sm:text-[13px]">
+                  {pillar.detail}
+                </p>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Offscreen-Gated Monochrome Discipline Marquee Ribbon */}
       <CapabilitiesRibbon />
     </section>
   );

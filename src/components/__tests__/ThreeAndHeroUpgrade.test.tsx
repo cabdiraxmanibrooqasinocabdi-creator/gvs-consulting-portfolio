@@ -2,12 +2,13 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { axe } from "vitest-axe";
 import { describe, expect, it } from "vitest";
 import { AdvisoryGlobe3D } from "@/components/AdvisoryGlobe3D";
-import { ArchitecturalMonolith3D } from "@/components/ArchitecturalMonolith3D";
 import { CapabilitiesRibbon } from "@/components/CapabilitiesRibbon";
-import {
-  Practice3DProvider,
-  Practice3DViewport,
-} from "@/components/Practice3DSculptures";
+import { FlutedGlassVeil } from "@/components/FlutedGlassVeil";
+import { GlslTopographyField3D } from "@/components/GlslTopographyField3D";
+import { ItalicSweepScrollText } from "@/components/ItalicSweepScrollText";
+import { LanguageProvider } from "@/components/LanguageProvider";
+import { gvsContent } from "@/data/gvsContent";
+import { SolutionsSection } from "@/sections/SolutionsSection";
 
 const AXE_JSDOM_OPTIONS = {
   rules: {
@@ -15,55 +16,77 @@ const AXE_JSDOM_OPTIONS = {
   },
 };
 
-describe("v12 Architectural 3D & Split Hero upgrade", () => {
-  it("ArchitecturalMonolith3D renders view presets, updates aria-pressed, and passes axe", async () => {
-    const { container } = render(<ArchitecturalMonolith3D />);
-
-    const perspective = screen.getByRole("button", { name: /PERSPECTIVE/i });
-    const elevation = screen.getByRole("button", { name: /ELEVATION/i });
-    const axo = screen.getByRole("button", { name: /AXONOMETRIC/i });
-
-    expect(perspective).toHaveAttribute("aria-pressed", "true");
-    expect(elevation).toHaveAttribute("aria-pressed", "false");
-
-    fireEvent.click(elevation);
-    expect(elevation).toHaveAttribute("aria-pressed", "true");
-    expect(perspective).toHaveAttribute("aria-pressed", "false");
-
-    fireEvent.click(axo);
-    expect(axo).toHaveAttribute("aria-pressed", "true");
-
-    const results = await axe(container, AXE_JSDOM_OPTIONS);
-    expect(results.violations).toEqual([]);
-  });
-
-  it("Practice3DProvider renders all 4 architectural instruments and handles 90-degree rotation", async () => {
+describe("v13 True Flagship — Custom GLSL 3D, ItalicSweep, Full-Bleed Hero & Unboxed Ledger", () => {
+  it("GlslTopographyField3D renders stage telemetry, SVG fallback in jsdom, and passes axe", async () => {
     const { container } = render(
-      <Practice3DProvider>
-        <Practice3DViewport variant="A" code="STRATEGY" />
-        <Practice3DViewport variant="B" code="OPERATIONS" />
-        <Practice3DViewport variant="C" code="DIAGNOSTICS" />
-        <Practice3DViewport variant="D" code="PRIVATE" />
-      </Practice3DProvider>
+      <GlslTopographyField3D
+        stageProgress={0.5}
+        activeStageNumber="03"
+        activeStageName="STRATEGIZE"
+      />
     );
 
-    const rotateA = screen.getByRole("button", {
-      name: /Rotate Practice A 3D model 90 degrees/i,
-    });
-    const rotateD = screen.getByRole("button", {
-      name: /Rotate Practice D 3D model 90 degrees/i,
-    });
+    expect(screen.getByText(/STAGE 03 \/ 05 — STRATEGIZE/i)).toBeInTheDocument();
+    const interactive = container.querySelector("[data-animation-active]");
+    expect(interactive?.getAttribute("data-animation-active")).toBe("false");
 
-    fireEvent.click(rotateA);
-    fireEvent.click(rotateD);
+    fireEvent.pointerDown(interactive!, { clientX: 120, clientY: 90 });
 
     const results = await axe(container, AXE_JSDOM_OPTIONS);
     expect(results.violations).toEqual([]);
   });
 
-  it("AdvisoryGlobe3D and CapabilitiesRibbon mount cleanly with zero axe violations", async () => {
+  it("ItalicSweepScrollText splits Latin words with sr-only copy and preserves unbroken Arabic RTL", () => {
+    const enText = "We evaluate from the customer perspective and the leadership perspective.";
+    const { container, rerender } = render(
+      <LanguageProvider>
+        <ItalicSweepScrollText
+          as="blockquote"
+          quotes
+          text={enText}
+          emphasisPhrases={["the customer perspective", "the leadership perspective"]}
+        />
+      </LanguageProvider>
+    );
+
+    expect(container.querySelector("blockquote")?.getAttribute("data-italic-sweep")).toBe("words");
+    expect(screen.getByText(`“${enText}”`)).toBeInTheDocument();
+
+    const arText = "التفكير الاستراتيجي والحلول العملية والنمو المستدام.";
+    rerender(
+      <LanguageProvider>
+        <ItalicSweepScrollText as="blockquote" quotes text={arText} />
+      </LanguageProvider>
+    );
+
+    expect(container.querySelector("blockquote")?.getAttribute("data-italic-sweep")).toBe("static");
+    expect(screen.getByText(`“${arText}”`)).toBeInTheDocument();
+  });
+
+  it("SolutionsSection unboxed ledger switches active architectural practice plates A-D cleanly", async () => {
+    const { container } = render(
+      <LanguageProvider>
+        <SolutionsSection solutions={gvsContent.solutionsSection} />
+      </LanguageProvider>
+    );
+
+    const practiceBButton = screen.getByRole("button", {
+      name: /Systems & Operational Development/i,
+    });
+    expect(practiceBButton).toHaveAttribute("aria-expanded", "false");
+
+    fireEvent.click(practiceBButton);
+    expect(practiceBButton).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText(/PLATE B · SYSTEMS ARCHITECTURE/i)).toBeInTheDocument();
+
+    const results = await axe(container, AXE_JSDOM_OPTIONS);
+    expect(results.violations).toEqual([]);
+  });
+
+  it("AdvisoryGlobe3D, FlutedGlassVeil, and CapabilitiesRibbon mount cleanly with zero axe violations", async () => {
     const { container } = render(
       <div>
+        <FlutedGlassVeil />
         <CapabilitiesRibbon />
         <AdvisoryGlobe3D />
       </div>

@@ -36,12 +36,12 @@ function GlobeFallbackSvg() {
       <svg
         viewBox="0 0 180 180"
         fill="none"
-        className="h-36 w-36 text-forest/65"
+        className="h-40 w-40 text-forest/60"
       >
         <circle cx="90" cy="90" r="70" stroke="currentColor" strokeWidth="1" />
-        <ellipse cx="90" cy="90" rx="34" ry="70" stroke="currentColor" strokeWidth="0.8" />
-        <ellipse cx="90" cy="90" rx="70" ry="26" stroke="currentColor" strokeWidth="0.8" />
-        <line x1="20" y1="90" x2="160" y2="90" stroke="currentColor" strokeWidth="0.7" />
+        <ellipse cx="90" cy="90" rx="34" ry="70" stroke="currentColor" strokeWidth="0.75" />
+        <ellipse cx="90" cy="90" rx="70" ry="26" stroke="currentColor" strokeWidth="0.75" />
+        <line x1="20" y1="90" x2="160" y2="90" stroke="currentColor" strokeWidth="0.65" />
         <circle cx="98" cy="48" r="3" fill="currentColor" />
         <circle cx="88" cy="56" r="3" fill="currentColor" />
         <circle cx="118" cy="76" r="3" fill="currentColor" />
@@ -51,9 +51,9 @@ function GlobeFallbackSvg() {
 }
 
 /**
- * Monochrome interactive Cobe v2.2.1 WebGL globe illustrating GVS Consulting's
- * cross-border multilingual advisory corridors (EN / SV / NL / AR) — never claiming
- * physical branch offices (MengTo/Skills: web-design/cobejs).
+ * Unboxed monochrome interactive Cobe v2.2.1 WebGL GlobePulse corridor stage
+ * (inspired by 21st.dev @shuding/cobe-globe-pulse). Floats cleanly in alabaster
+ * negative space with subtle concentric pulse rings and EN / SV / NL / AR corridors.
  */
 export function AdvisoryGlobe3D() {
   const prefersReducedMotion = useReducedMotion();
@@ -78,13 +78,17 @@ export function AdvisoryGlobe3D() {
     let rafId = 0;
     let inView = false;
     let disposed = false;
-
     let lastSize = 0;
+
     const mount = () => {
       const rect = wrapper.getBoundingClientRect();
-      const size = Math.max(180, Math.min(232, Math.round(Math.min(rect.width || 220, rect.height || rect.width || 220))));
+      const size = Math.max(
+        190,
+        Math.min(256, Math.round(Math.min(rect.width || 240, rect.height || rect.width || 240)))
+      );
       if (globe && size === lastSize) return;
       lastSize = size;
+
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.style.width = `${size}px`;
       canvas.style.height = `${size}px`;
@@ -95,23 +99,22 @@ export function AdvisoryGlobe3D() {
       }
 
       try {
-        // cobe multiplies width/height by devicePixelRatio internally — pass logical CSS pixels
         globe = createGlobe(canvas, {
           devicePixelRatio: dpr,
           width: size,
           height: size,
           phi: phiRef.current,
-          theta: 0.32,
+          theta: 0.3,
           dark: 0,
           diffuse: 1.25,
           mapSamples: 14000,
-          mapBrightness: 5.6,
-          baseColor: [0.95, 0.95, 0.94],
-          markerColor: [0.07, 0.08, 0.09],
-          glowColor: [0.9, 0.9, 0.88],
-          arcColor: [0.18, 0.19, 0.21],
-          arcWidth: 0.45,
-          arcHeight: 0.22,
+          mapBrightness: 5.8,
+          baseColor: [0.96, 0.96, 0.95],
+          markerColor: [0.06, 0.07, 0.08],
+          glowColor: [0.92, 0.92, 0.9],
+          arcColor: [0.16, 0.17, 0.19],
+          arcWidth: 0.48,
+          arcHeight: 0.24,
           markers: CORRIDOR_MARKERS,
           arcs: CORRIDOR_ARCS,
         });
@@ -127,7 +130,7 @@ export function AdvisoryGlobe3D() {
         return;
       }
       if (!dragRef.current.active) {
-        phiRef.current += 0.0045;
+        phiRef.current += 0.0042;
       }
       globe?.update({ phi: phiRef.current });
       rafId = window.requestAnimationFrame(tick);
@@ -153,9 +156,7 @@ export function AdvisoryGlobe3D() {
 
     let ro: ResizeObserver | undefined;
     if (typeof ResizeObserver !== "undefined") {
-      ro = new ResizeObserver(() => {
-        mount();
-      });
+      ro = new ResizeObserver(() => mount());
       ro.observe(wrapper);
     }
 
@@ -199,14 +200,15 @@ export function AdvisoryGlobe3D() {
   };
 
   return (
-    <div className="gvs-shadow-sm mt-8 border border-hairline bg-pure">
-      <div className="flex items-center justify-between border-b border-hairline px-4 py-2 font-mono text-[9.5px] uppercase tracking-[0.18em] text-slate-sage">
+    <div className="mt-10 border-t border-hairline pt-7">
+      <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-slate-sage">
         <span className="font-semibold text-forest">
           ADVISORY CORRIDORS · 3D
         </span>
-        <span>EN / SV / NL / AR</span>
+        <span>EN · SV · NL · AR</span>
       </div>
 
+      {/* Unboxed floating GlobePulse silhouette */}
       <div
         ref={wrapperRef}
         data-animation-active={animActive ? "true" : "false"}
@@ -216,22 +218,31 @@ export function AdvisoryGlobe3D() {
         onPointerCancel={onPointerUp}
         onPointerLeave={onPointerUp}
         style={{ touchAction: "pan-y" }}
-        className="mx-auto flex h-[220px] w-full max-w-[300px] cursor-grab items-center justify-center py-2 active:cursor-grabbing sm:h-[250px]"
+        className="relative mx-auto my-3 flex h-[240px] w-full max-w-[280px] cursor-grab items-center justify-center active:cursor-grabbing sm:h-[264px]"
       >
+        {/* Subtle concentric orbital radar rings (21st.dev GlobePulse aesthetic) */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute h-[218px] w-[218px] rounded-full border border-ink/[0.08]"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute h-[252px] w-[252px] rounded-full border border-dashed border-ink/[0.06]"
+        />
         {webglReady ? (
           <canvas
             ref={canvasRef}
             aria-hidden="true"
-            className="block max-w-full"
+            className="relative z-[1] block max-w-full"
           />
         ) : (
           <GlobeFallbackSvg />
         )}
       </div>
 
-      <div className="border-t border-hairline px-4 py-2 font-mono text-[9.5px] uppercase tracking-[0.14em] text-slate-sage">
+      <p className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-slate-sage">
         CROSS-BORDER ADVISORY CORRIDORS · REMOTE &amp; PROJECT-BASED
-      </div>
+      </p>
     </div>
   );
 }

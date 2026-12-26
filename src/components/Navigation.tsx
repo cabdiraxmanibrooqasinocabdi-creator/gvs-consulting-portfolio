@@ -41,10 +41,10 @@ export function Navigation({
 
       <header
         data-forest-header={isOverForest ? "true" : "false"}
-        className={`fixed inset-x-0 top-0 z-40 border-b backdrop-blur-sm transition-colors duration-300 ${
+        className={`fixed inset-x-0 top-0 z-40 border-b backdrop-blur-md transition-colors duration-300 ${
           isOverForest
-            ? "border-canvas/15 bg-forest/95 text-canvas"
-            : "border-hairline bg-canvas/95 text-ink"
+            ? "border-canvas/15 bg-forest/75 text-canvas"
+            : "border-hairline bg-canvas/92 text-ink"
         }`}
       >
         <div className="mx-auto flex h-[64px] max-w-editorial items-center justify-between gap-3 px-4 sm:h-[68px] sm:px-8 xl:px-12">

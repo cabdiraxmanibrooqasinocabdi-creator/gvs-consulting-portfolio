@@ -20,8 +20,9 @@ interface ContactSectionProps {
 }
 
 /**
- * Chapter 07 — Contact & Client Acquisition: Broad, industry-agnostic invitation
- * displaying all 8 client profiles welcomed alongside the validated inquiry desk.
+ * Chapter 07 — Contact & Client Acquisition (v13 Unboxed Monograph):
+ * Unboxed client profile ledger, direct verified email desk, floating monochrome
+ * GlobePulse corridor stage, and clean correspondence sheet.
  */
 export function ContactSection({
   contact,
@@ -33,12 +34,12 @@ export function ContactSection({
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="border-t border-hairline bg-canvas py-20 sm:py-24 lg:py-28"
+      className="border-t border-hairline bg-canvas py-20 sm:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-editorial px-4 sm:px-10 lg:px-12 xl:px-14">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <div className="mb-4 flex items-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-forest">
+            <div className="mb-4 flex items-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-forest">
               <span>07</span>
               <span>—</span>
               <span>{contact.confidentialityLabel}</span>
@@ -48,27 +49,27 @@ export function ContactSection({
               as="h2"
               id="contact-heading"
               lines={[contact.headline]}
-              className="font-display text-[clamp(2.2rem,4.4vw,3.6rem)] font-normal leading-[1.06] text-ink"
+              className="font-display text-[clamp(2.35rem,4.6vw,3.9rem)] font-normal leading-[1.06] text-ink"
             />
 
-            <p className="mt-5 text-base leading-relaxed text-slate-sage sm:text-lg">
+            <p className="mt-5 text-base leading-relaxed text-slate-sage sm:text-[17px]">
               {contact.supportingCopy}
             </p>
 
-            {/* 8 Client & Organization Profiles */}
+            {/* Unboxed 8 Client & Organization Profiles */}
             <ScrollReveal
               delay={0.08}
-              className="gvs-shadow-sm mt-8 border border-hairline bg-pure p-5 sm:p-6"
+              className="mt-9 border-t border-hairline pt-6"
             >
-              <p className="mb-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-forest">
+              <p className="mb-4 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-forest">
                 {contact.clientTypesHeading}
               </p>
-              <ul className="grid gap-2 text-xs text-ink sm:grid-cols-2 sm:gap-x-4 sm:gap-y-2.5 sm:text-sm">
+              <ul className="grid gap-2 text-xs text-ink sm:grid-cols-2 sm:gap-x-5 sm:gap-y-2.5 sm:text-sm">
                 {contact.welcomedClients.map((client) => (
-                  <li key={client} className="flex items-start gap-2">
+                  <li key={client} className="flex items-start gap-2.5">
                     <span
                       aria-hidden="true"
-                      className="mt-1.5 inline-block h-1 w-1 shrink-0 bg-forest"
+                      className="mt-2 inline-block h-1 w-1 shrink-0 bg-forest"
                     />
                     <span>{client}</span>
                   </li>
@@ -77,7 +78,7 @@ export function ContactSection({
             </ScrollReveal>
 
             {contact.email && contact.email.isVerifiedBusinessEmail && (
-              <div className="mt-8">
+              <div className="mt-8 border-t border-hairline pt-6">
                 <CopyEmailButton email={contact.email} />
               </div>
             )}

@@ -11,9 +11,9 @@ interface IndustriesSectionProps {
 }
 
 /**
- * Chapter 05 — Industry Applications: Demonstrates how GVS Consulting's
- * industry-agnostic strategy, operations, and problem-solving framework applies
- * across 7 example sectors without positioning around any single vertical.
+ * Chapter 05 — Industry Applications (v13 Geist-Style Unboxed Hairline Ledger):
+ * Pure 1px editorial accordions demonstrating broad cross-industry application
+ * without nested card chrome or single-vertical stereotyping.
  */
 export function IndustriesSection({ industries }: IndustriesSectionProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -25,10 +25,10 @@ export function IndustriesSection({ industries }: IndustriesSectionProps) {
     <section
       id="industries"
       aria-labelledby="industries-heading"
-      className="border-t border-hairline bg-pure py-16 sm:py-24 lg:py-28"
+      className="border-t border-hairline bg-pure py-20 sm:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-editorial px-4 sm:px-10 lg:px-12 xl:px-14">
-        <div className="mb-10 grid gap-6 lg:mb-12 lg:grid-cols-12 lg:items-end">
+        <div className="mb-12 grid gap-6 lg:mb-16 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <div className="mb-3 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-leaf">
               <span className="font-semibold text-forest">05</span>
@@ -40,35 +40,31 @@ export function IndustriesSection({ industries }: IndustriesSectionProps) {
               as="h2"
               id="industries-heading"
               lines={[industries.title]}
-              className="font-display text-[clamp(2.05rem,4vw,3.55rem)] font-normal leading-[1.06] text-ink"
+              className="font-display text-[clamp(2.2rem,4.4vw,3.9rem)] font-normal leading-[1.06] text-ink"
             />
           </div>
 
-          <ScrollReveal delay={0.1} className="space-y-2.5 lg:col-span-5">
+          <ScrollReveal delay={0.08} className="space-y-3 lg:col-span-5">
             <p className="text-base leading-relaxed text-slate-sage">
               {industries.intro}
             </p>
-            <p className="border-s border-hairline-strong ps-3 font-mono text-[11px] leading-relaxed text-slate-sage">
+            <p className="border-s border-hairline-strong ps-3.5 font-mono text-[11px] leading-relaxed text-slate-sage">
               {industries.disclaimer}
             </p>
           </ScrollReveal>
         </div>
 
-        {/* 7 Interactive Sector Rows */}
-        <div className="divide-y divide-hairline border-y border-hairline bg-canvas px-2 sm:px-6">
+        {/* Pure Unboxed Geist-Style Hairline Sector Ledger */}
+        <div className="divide-y divide-hairline border-y border-hairline-strong">
           {industries.items.map((sector, idx) => {
             const isExpanded = expandedNumber === sector.number;
             const panelId = `industry-panel-${sector.number}`;
             return (
               <ScrollReveal
                 key={sector.id}
-                delay={Math.min(idx * 0.035, 0.2)}
-                yOffset={14}
-                className={`my-1 px-3 py-5 transition-all duration-300 sm:px-6 sm:py-7 ${
-                  isExpanded
-                    ? "gvs-shadow-sm border border-s-2 border-hairline border-s-forest bg-pure"
-                    : "bg-transparent"
-                }`}
+                delay={Math.min(idx * 0.03, 0.18)}
+                yOffset={12}
+                className="py-6 sm:py-8"
               >
                 <button
                   type="button"
@@ -78,27 +74,35 @@ export function IndustriesSection({ industries }: IndustriesSectionProps) {
                   onClick={() =>
                     setExpandedNumber(isExpanded ? null : sector.number)
                   }
-                  className="flex w-full items-start justify-between gap-4 text-start sm:gap-6"
+                  className="group flex w-full items-start justify-between gap-4 text-start sm:gap-8"
                 >
-                  <div className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:gap-8">
-                    <span className="shrink-0 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-leaf">
-                      SECTOR {sector.number} / {String(industries.items.length).padStart(2, "0")}
+                  <div className="grid flex-1 gap-2 sm:grid-cols-12 sm:items-baseline sm:gap-6">
+                    <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-leaf tabular-nums sm:col-span-2">
+                      {sector.number} / {String(industries.items.length).padStart(2, "0")}
                     </span>
-                    <div>
-                      <h3 className="font-display text-2xl text-ink sm:text-3xl">
+
+                    <div className="sm:col-span-10">
+                      <h3
+                        className={`font-display text-2xl transition-colors sm:text-[2.1rem] ${
+                          isExpanded
+                            ? "italic text-forest"
+                            : "text-ink group-hover:text-forest"
+                        }`}
+                      >
                         {sector.name}
                       </h3>
-                      <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-sage sm:text-base">
+                      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-sage sm:text-base">
                         {sector.summary}
                       </p>
                     </div>
                   </div>
+
                   <span
                     aria-hidden="true"
                     className={`mt-1 flex h-9 w-9 shrink-0 items-center justify-center border font-mono text-base transition-colors ${
                       isExpanded
                         ? "border-forest bg-forest text-canvas"
-                        : "border-hairline bg-pure text-forest hover:border-forest"
+                        : "border-hairline text-forest group-hover:border-forest"
                     }`}
                   >
                     {isExpanded ? "−" : "+"}
@@ -127,15 +131,16 @@ export function IndustriesSection({ industries }: IndustriesSectionProps) {
                       transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="mt-5 grid gap-4 border-t border-hairline pt-5 sm:ms-12 lg:grid-cols-12">
-                        <p className="text-sm leading-relaxed text-slate-sage lg:col-span-6">
+                      <div className="mt-6 grid gap-5 border-t border-hairline pt-6 sm:grid-cols-12">
+                        <div className="hidden sm:col-span-2 sm:block" />
+                        <p className="text-sm leading-relaxed text-slate-sage sm:col-span-5">
                           {sector.illustrativeChallenges}
                         </p>
-                        <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-forest lg:col-span-6 lg:justify-end">
+                        <div className="flex flex-wrap items-start gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-forest sm:col-span-5 sm:justify-end">
                           {sector.methodologyApplication.map((app) => (
                             <span
                               key={app}
-                              className="border border-hairline bg-canvas px-2.5 py-1"
+                              className="border-b border-forest/35 pb-0.5 pe-1"
                             >
                               {app}
                             </span>
