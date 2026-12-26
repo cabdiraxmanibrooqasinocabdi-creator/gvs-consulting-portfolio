@@ -35,9 +35,9 @@ export function LeadershipSection({ leadership }: LeadershipSectionProps) {
     <section
       id="leadership"
       aria-labelledby="leadership-heading"
-      className="border-t border-hairline bg-mist/45 py-20 sm:py-28 lg:py-32"
+      className="border-t border-hairline bg-mist/45 py-16 sm:py-28 lg:py-32"
     >
-      <div className="mx-auto max-w-editorial px-4 sm:px-10 lg:px-12 xl:px-14">
+      <div className="mx-auto max-w-editorial px-5 sm:px-10 lg:px-12 xl:px-14">
         <div className="mb-14 grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <div className="mb-3 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-leaf">
@@ -169,7 +169,7 @@ export function LeadershipSection({ leadership }: LeadershipSectionProps) {
                 className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 bg-forest px-6 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-canvas transition-colors hover:bg-emerald sm:w-auto"
               >
                 <TextRoll text={ui.leadership.inquireLabel} />
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden="true" />
               </a>
             </div>
           </div>

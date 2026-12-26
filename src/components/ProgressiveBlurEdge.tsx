@@ -50,7 +50,7 @@ export function ProgressiveBlurEdge() {
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none fixed inset-x-0 top-0 z-[35] h-20 transition-opacity duration-300 ${
+      className={`pointer-events-none fixed inset-x-0 top-0 z-[35] hidden h-20 transition-opacity duration-300 lg:block ${
         visible ? "opacity-100" : "opacity-0"
       }`}
     >

@@ -13,9 +13,10 @@ interface MobileBottomDockProps {
 }
 
 /**
- * Thumb-zone floating Deep Forest Green editorial bar on phones/tablets (`< lg`).
- * Appears smoothly after scrolling past the hero CTA and hides automatically when
- * entering the inquiry form or footer.
+ * Thumb-zone floating Obsidian editorial bar on phones/tablets (`< lg`).
+ * Appears smoothly after scrolling past the Hero and hides automatically the
+ * instant Chapter 07 (`#contact`) or `<footer>` approaches the viewport —
+ * guaranteeing zero overlap with InquiryForm fields or Footer legal links.
  */
 export function MobileBottomDock({
   activeChapter,
@@ -35,11 +36,26 @@ export function MobileBottomDock({
   useEffect(() => {
     const evaluate = () => {
       const y = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight;
-      const viewportBottom = y + window.innerHeight;
-      const pastHeroCta = y > 240;
-      const nearEndOrForm = docHeight - viewportBottom < 680;
-      setVisible(pastHeroCta && !nearEndOrForm);
+      const vh = window.innerHeight;
+      const pastHero = y > vh * 0.72;
+
+      const contactEl = document.getElementById("contact");
+      const footerEl = document.querySelector("footer");
+      const contactApproaching = contactEl
+        ? contactEl.getBoundingClientRect().top < vh * 0.88
+        : false;
+      const footerApproaching = footerEl
+        ? footerEl.getBoundingClientRect().top < vh * 1.05
+        : false;
+
+      const inContactChapter = activeChapter.id === "contact";
+
+      setVisible(
+        pastHero &&
+          !inContactChapter &&
+          !contactApproaching &&
+          !footerApproaching
+      );
     };
 
     evaluate();
@@ -52,7 +68,7 @@ export function MobileBottomDock({
       window.removeEventListener("resize", evaluate);
       unsubLenis?.();
     };
-  }, [lenis]);
+  }, [lenis, activeChapter.id]);
 
   const handleInquiryTap = (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
@@ -67,13 +83,13 @@ export function MobileBottomDock({
   return (
     <aside
       aria-label="Mobile quick inquiry bar"
-      className={`fixed inset-x-3 bottom-3 z-30 transition-all duration-300 lg:hidden ${
+      className={`fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 transition-all duration-300 lg:hidden ${
         visible
           ? "pointer-events-auto translate-y-0 opacity-100"
           : "pointer-events-none translate-y-4 opacity-0"
       }`}
     >
-      <div className="relative overflow-hidden border border-canvas/20 bg-forest/95 px-4 py-2.5 text-canvas shadow-[0_14px_34px_rgba(13,14,16,0.24)] backdrop-blur-md">
+      <div className="relative overflow-hidden border border-canvas/20 bg-forest/95 px-3.5 py-2 text-canvas shadow-[0_14px_34px_rgba(13,14,16,0.28)] backdrop-blur-md">
         <span
           aria-hidden="true"
           className="absolute inset-x-0 top-0 h-[2px] bg-canvas/15"
@@ -84,16 +100,16 @@ export function MobileBottomDock({
           />
         </span>
 
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em]">
-            <span className="font-semibold text-[#D4D6D2]">
+        <div className="flex items-center justify-between gap-2.5">
+          <div className="flex min-w-0 items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.1em]">
+            <span className="shrink-0 font-semibold tabular-nums text-[#D4D6D2]">
               {activeChapter.number}/{paddedTotal}
             </span>
-            <span className="opacity-45" aria-hidden="true">
+            <span className="opacity-40" aria-hidden="true">
               —
             </span>
             <span className="truncate font-medium text-canvas">
-              {activeChapter.label}
+              {activeChapter.navLabel}
             </span>
           </div>
 
@@ -101,10 +117,13 @@ export function MobileBottomDock({
             href="#contact"
             onClick={handleInquiryTap}
             tabIndex={visible ? 0 : -1}
-            className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 bg-canvas px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-forest transition-colors hover:bg-mint"
+            className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 bg-canvas px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-forest transition-colors hover:bg-mint"
           >
             <span>{ui.navCta}</span>
-            <ArrowRight className="h-3 w-3" aria-hidden="true" />
+            <ArrowRight
+              className="h-3 w-3 rtl:rotate-180"
+              aria-hidden="true"
+            />
           </a>
         </div>
       </div>

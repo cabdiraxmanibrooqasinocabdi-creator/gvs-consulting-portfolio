@@ -472,7 +472,7 @@ export function InquiryForm({
       </p>
 
       <div className="mt-5">
-        <label className="flex cursor-pointer items-start gap-3">
+        <label className="flex min-h-[44px] cursor-pointer items-center gap-3.5 py-1">
           <input
             type="checkbox"
             checked={values.privacyAccepted}
@@ -485,9 +485,9 @@ export function InquiryForm({
                 ? `${formId}-privacy-error`
                 : undefined
             }
-            className="mt-1 h-4 w-4 rounded-none border-forest/35 text-forest accent-forest"
+            className="h-5 w-5 shrink-0 rounded-none border-forest/35 text-forest accent-forest"
           />
-          <span className="text-xs sm:text-sm leading-relaxed text-slate-sage">
+          <span className="text-xs leading-relaxed text-slate-sage sm:text-sm">
             {formConfig.privacyLabel}
           </span>
         </label>
@@ -515,7 +515,7 @@ export function InquiryForm({
           ) : (
             <>
               <TextRoll text={formConfig.submitLabel} />
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
             </>
           )}
         </button>

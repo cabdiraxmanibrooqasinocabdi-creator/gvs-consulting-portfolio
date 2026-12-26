@@ -34,9 +34,9 @@ export function ContactSection({
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="border-t border-hairline bg-canvas py-20 sm:py-28 lg:py-32"
+      className="border-t border-hairline bg-canvas py-16 sm:py-28 lg:py-32"
     >
-      <div className="mx-auto max-w-editorial px-4 sm:px-10 lg:px-12 xl:px-14">
+      <div className="mx-auto max-w-editorial px-5 sm:px-10 lg:px-12 xl:px-14">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <div className="mb-4 flex items-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-forest">

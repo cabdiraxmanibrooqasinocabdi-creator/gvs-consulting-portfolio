@@ -24,9 +24,10 @@ export function Footer({ content, chapters }: FooterProps) {
   return (
     <footer
       data-forest-surface="true"
+      data-fullbleed-dark="true"
       className="relative overflow-hidden bg-forest text-canvas"
     >
-      <div className="mx-auto max-w-editorial px-6 py-16 sm:px-10 lg:px-12 lg:py-20">
+      <div className="mx-auto max-w-editorial px-5 py-16 sm:px-10 lg:px-12 lg:py-20">
         <div className="grid gap-10 md:grid-cols-12 md:gap-8">
           {/* Left: Colophon & Dual Leadership */}
           <div className="md:col-span-5">
@@ -42,11 +43,11 @@ export function Footer({ content, chapters }: FooterProps) {
               ))}
             </div>
             {content.contact.email?.isVerifiedBusinessEmail && (
-              <div className="mt-4">
+              <div className="mt-3">
                 <a
                   href={`mailto:${content.contact.email.address}`}
                   dir="ltr"
-                  className="inline-block border-b border-canvas/30 pb-0.5 font-mono text-xs text-canvas transition-colors hover:border-canvas hover:text-[#D4D6D2]"
+                  className="inline-flex min-h-[44px] items-center border-b border-canvas/30 font-mono text-xs text-canvas transition-colors hover:border-canvas hover:text-[#D4D6D2]"
                 >
                   {content.contact.email.address}
                 </a>
@@ -59,12 +60,12 @@ export function Footer({ content, chapters }: FooterProps) {
             <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[#D4D6D2]">
               {ui.footer.navigationTitle}
             </p>
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
               {chapters.map((chapter) => (
                 <li key={chapter.id}>
                   <a
                     href={`#${chapter.id}`}
-                    className="inline-flex min-h-[34px] items-center gap-2 text-canvas/85 transition-colors hover:text-canvas"
+                    className="inline-flex min-h-[44px] items-center gap-2 text-canvas/85 transition-colors hover:text-canvas"
                   >
                     <span className="font-mono text-[10px] text-[#D4D6D2]">
                       {chapter.number}
@@ -82,7 +83,7 @@ export function Footer({ content, chapters }: FooterProps) {
               <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#D4D6D2]">
                 {ui.footer.languagesTitle}
               </p>
-              <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs">
+              <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
                 {SUPPORTED_LOCALES.map((loc) => {
                   const active = locale === loc.code;
                   return (
@@ -91,7 +92,7 @@ export function Footer({ content, chapters }: FooterProps) {
                       type="button"
                       onClick={() => setLocale(loc.code)}
                       aria-pressed={active}
-                      className={`border-b pb-0.5 transition-colors ${
+                      className={`inline-flex min-h-[44px] items-center border-b transition-colors ${
                         active
                           ? "border-canvas font-semibold text-canvas"
                           : "border-transparent text-canvas/75 hover:text-canvas"
@@ -139,7 +140,7 @@ export function Footer({ content, chapters }: FooterProps) {
               <Link
                 key={link.href}
                 href={link.href}
-                className="transition-colors hover:text-canvas"
+                className="inline-flex min-h-[44px] items-center transition-colors hover:text-canvas"
               >
                 {link.label}
               </Link>

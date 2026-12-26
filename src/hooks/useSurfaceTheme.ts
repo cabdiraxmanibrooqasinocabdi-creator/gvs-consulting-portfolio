@@ -29,8 +29,11 @@ export function useSurfaceTheme(): SurfaceThemeState {
 
     const evaluate = () => {
       rafId = 0;
+      // Only true full-bleed dark bands (Hero, Approach obsidian band, Footer)
+      // invert the global fixed header and edge HUD — preventing cards/canvases
+      // from flipping the mobile logo white-on-white mid-scroll.
       const forestEls = Array.from(
-        document.querySelectorAll<HTMLElement>("[data-forest-surface='true']")
+        document.querySelectorAll<HTMLElement>("[data-fullbleed-dark='true']")
       );
 
       const headerProbeY = 40;
@@ -43,8 +46,6 @@ export function useSurfaceTheme(): SurfaceThemeState {
       for (const el of forestEls) {
         const rect = el.getBoundingClientRect();
         if (rect.width === 0 || rect.height === 0) continue;
-        // Only full-bleed dark bands (Approach obsidian band, Footer) invert global header/HUD
-        if (rect.width < window.innerWidth * 0.8) continue;
 
         if (rect.top <= headerProbeY && rect.bottom >= headerProbeY) {
           headerForest = true;

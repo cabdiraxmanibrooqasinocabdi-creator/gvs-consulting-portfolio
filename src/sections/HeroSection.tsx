@@ -122,6 +122,7 @@ export function HeroSection({
       <div
         ref={stageRef}
         data-forest-surface="true"
+        data-fullbleed-dark="true"
         className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-forest text-canvas"
       >
         {/* Background Full-Bleed Architectural Film / 35mm Still */}
@@ -221,7 +222,7 @@ export function HeroSection({
                 className="inline-flex min-h-[48px] shrink-0 items-center gap-2.5 whitespace-nowrap bg-canvas px-5 py-3 font-mono text-[10.5px] font-semibold uppercase tracking-[0.13em] text-forest transition-colors hover:bg-mint sm:px-6 sm:text-[11px]"
               >
                 <TextRoll text={hero.primaryCtaLabel} />
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden="true" />
               </a>
 
               <a
@@ -239,7 +240,7 @@ export function HeroSection({
 
       {/* Unboxed 4-Column Architectural Positioning Ledger (Zero Card Chrome) */}
       <div className="border-b border-hairline bg-canvas">
-        <div className="mx-auto max-w-editorial px-4 sm:px-10 lg:px-12 xl:px-14">
+        <div className="mx-auto max-w-editorial px-5 sm:px-10 lg:px-12 xl:px-14">
           <div className="grid grid-cols-2 divide-y divide-hairline sm:grid-cols-4 sm:divide-x sm:divide-y-0">
             {hero.pillars.map((pillar, idx) => (
               <ScrollReveal

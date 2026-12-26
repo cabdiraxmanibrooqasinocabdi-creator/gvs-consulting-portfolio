@@ -480,7 +480,7 @@ export const gvsContent: GvsContent = {
       emailLabel: "Email Address",
       emailPlaceholder: "you@organization.com",
       organizationLabel: "Organization / Client Type",
-      organizationPlaceholder: "Company, Family Office, Investment Firm or Private Client",
+      organizationPlaceholder: "Company, Family Office, or Individual",
       bottleneckLabel: "Primary Inquiry Area",
       bottleneckPlaceholder: "Select inquiry focus",
       bottleneckOptions: [

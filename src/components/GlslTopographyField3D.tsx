@@ -433,9 +433,10 @@ export function GlslTopographyField3D({
       </div>
 
       {/* Bottom Telemetry Rule */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-canvas/15 px-4 py-2.5 font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#D4D6D2]/80">
-        <span>SCROLL-MORPHING ELEVATION MODEL</span>
-        <span>CLICK OR TAP TO RIPPLE</span>
+      <div className="flex items-center justify-between gap-2 border-t border-canvas/15 px-4 py-2.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#D4D6D2]/85 sm:text-[9.5px] sm:tracking-[0.18em]">
+        <span className="truncate">ELEVATION MODEL</span>
+        <span className="shrink-0 sm:hidden">TAP TO RIPPLE</span>
+        <span className="hidden shrink-0 sm:inline">CLICK OR TAP TO RIPPLE</span>
       </div>
     </div>
   );

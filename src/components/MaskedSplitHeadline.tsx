@@ -78,10 +78,17 @@ export function MaskedSplitHeadline({
 
           if (effectiveSplitBy === "lines") {
             const itemDelay = delay + lineIdx * 0.085;
+            const resolvedAccent = hasArabic
+              ? accentClassName.replace(/\bitalic\b/g, "").trim()
+              : accentClassName;
             return (
               <span
                 key={`line-${lineIdx}`}
-                className={`block overflow-hidden pb-[0.18em] -mb-[0.14em] ${lineClassName}`}
+                className={`block overflow-hidden ${
+                  hasArabic
+                    ? "py-[0.16em] -my-[0.12em]"
+                    : "pb-[0.18em] -mb-[0.14em]"
+                } ${lineClassName}`}
               >
                 <motion.span
                   className="block will-change-transform"
@@ -97,7 +104,15 @@ export function MaskedSplitHeadline({
                     ease: EASE_EXECUTIVE,
                   }}
                 >
-                  {renderAccentString(line)}
+                  {!accentWord || !line.includes(accentWord) ? (
+                    line
+                  ) : (
+                    <>
+                      {line.split(accentWord)[0]}
+                      <span className={resolvedAccent}>{accentWord}</span>
+                      {line.split(accentWord).slice(1).join(accentWord)}
+                    </>
+                  )}
                 </motion.span>
               </span>
             );

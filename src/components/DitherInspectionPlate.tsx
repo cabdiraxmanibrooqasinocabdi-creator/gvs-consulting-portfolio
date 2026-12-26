@@ -135,7 +135,7 @@ export function DitherInspectionPlate({
           type="button"
           aria-pressed={pinned}
           onClick={() => setPinned((prev) => !prev)}
-          className={`inline-flex min-h-[38px] items-center border px-3 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+          className={`inline-flex min-h-[44px] items-center border px-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors ${
             pinned
               ? "border-forest bg-forest text-canvas"
               : "border-hairline bg-pure text-forest hover:border-forest"

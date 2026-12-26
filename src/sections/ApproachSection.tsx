@@ -139,9 +139,10 @@ export function ApproachSection({ approach }: ApproachSectionProps) {
       {/* Part 1: Full-Bleed Obsidian Dual-Perspective Philosophy Band */}
       <div
         data-forest-surface="true"
-        className="bg-forest py-24 text-canvas sm:py-32 lg:py-36"
+        data-fullbleed-dark="true"
+        className="bg-forest py-20 text-canvas sm:py-32 lg:py-36"
       >
-        <div className="mx-auto max-w-editorial px-4 sm:px-10 lg:px-12 xl:px-14">
+        <div className="mx-auto max-w-editorial px-5 sm:px-10 lg:px-12 xl:px-14">
           <div className="mb-8 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[#D4D6D2]">
             <span className="font-semibold text-canvas">04</span>
             <span>—</span>
@@ -170,8 +171,8 @@ export function ApproachSection({ approach }: ApproachSectionProps) {
       </div>
 
       {/* Part 2: Sticky Scroll-Choreographed GLSL 3D Relief Stage + 5-Stage Spine */}
-      <div className="py-20 sm:py-28 lg:py-32">
-        <div className="mx-auto max-w-editorial px-4 sm:px-10 lg:px-12 xl:px-14">
+      <div className="py-16 sm:py-28 lg:py-32">
+        <div className="mx-auto max-w-editorial px-5 sm:px-10 lg:px-12 xl:px-14">
           <div className="mb-14 grid gap-6 lg:mb-16 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
               <div className="mb-3 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-leaf">
@@ -257,7 +258,7 @@ export function ApproachSection({ approach }: ApproachSectionProps) {
                         type="button"
                         aria-current={isCurrent ? "step" : undefined}
                         onClick={() => handleStageSelect(stage.number, idx)}
-                        className="group flex w-full items-baseline gap-4 text-start transition-colors hover:text-forest"
+                        className="group flex min-h-[44px] w-full items-baseline gap-4 py-1 text-start transition-colors hover:text-forest"
                       >
                         <span
                           className={`font-mono text-xs font-semibold tabular-nums transition-colors ${

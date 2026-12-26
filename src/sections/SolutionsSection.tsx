@@ -83,9 +83,9 @@ export function SolutionsSection({ solutions }: SolutionsSectionProps) {
     <section
       id="solutions"
       aria-labelledby="solutions-heading"
-      className="border-t border-hairline bg-canvas py-20 sm:py-28 lg:py-32"
+      className="border-t border-hairline bg-canvas py-16 sm:py-28 lg:py-32"
     >
-      <div className="mx-auto max-w-editorial px-4 sm:px-10 lg:px-12 xl:px-14">
+      <div className="mx-auto max-w-editorial px-5 sm:px-10 lg:px-12 xl:px-14">
         <div className="mb-12 grid gap-6 lg:mb-16 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <div className="mb-3 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-leaf">
@@ -164,11 +164,11 @@ export function SolutionsSection({ solutions }: SolutionsSectionProps) {
                   </p>
 
                   {!isActive && (
-                    <div className="mt-4">
+                    <div className="mt-3">
                       <button
                         type="button"
                         onClick={() => setDrawerId(category.id)}
-                        className="inline-flex min-h-[38px] items-center gap-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-slate-sage transition-colors hover:text-forest"
+                        className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-slate-sage transition-colors hover:text-forest"
                       >
                         <span>{ui.drawer.exploreScope}</span>
                         <ArrowUpRight className="h-3 w-3" aria-hidden="true" />

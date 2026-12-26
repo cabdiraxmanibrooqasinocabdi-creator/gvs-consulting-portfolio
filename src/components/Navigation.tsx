@@ -41,13 +41,13 @@ export function Navigation({
 
       <header
         data-forest-header={isOverForest ? "true" : "false"}
-        className={`fixed inset-x-0 top-0 z-40 border-b backdrop-blur-md transition-colors duration-300 ${
+        className={`fixed inset-x-0 top-0 z-40 border-b backdrop-blur-md transition-colors duration-200 ${
           isOverForest
-            ? "border-canvas/15 bg-forest/75 text-canvas"
-            : "border-hairline bg-canvas/92 text-ink"
+            ? "border-canvas/15 bg-forest/85 text-canvas"
+            : "border-hairline bg-canvas/[0.97] text-ink"
         }`}
       >
-        <div className="mx-auto flex h-[64px] max-w-editorial items-center justify-between gap-3 px-4 sm:h-[68px] sm:px-8 xl:px-12">
+        <div className="mx-auto flex h-[64px] max-w-editorial items-center justify-between gap-2 px-5 sm:h-[68px] sm:gap-3 sm:px-8 xl:px-12">
           {/* Brand Mark */}
           <div className="flex shrink-0 items-center">
             <a
@@ -130,7 +130,7 @@ export function Navigation({
                       onClick={() => setLocale(loc.code)}
                       aria-pressed={selected}
                       title={loc.nativeName}
-                      className={`min-h-[36px] px-1 transition-colors ${
+                      className={`inline-flex min-h-[44px] min-w-[28px] items-center justify-center px-1.5 transition-colors ${
                         selected
                           ? isOverForest
                             ? "font-semibold text-canvas underline underline-offset-4"

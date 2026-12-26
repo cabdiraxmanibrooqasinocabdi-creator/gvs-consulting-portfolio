@@ -53,17 +53,17 @@ export function DualPerspectiveLens() {
   return (
     <div className="mt-14 border-t border-canvas/15 pt-10">
       {/* Controls Row */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-col gap-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <div
           role="group"
           aria-label="Perspective lens presets"
-          className="inline-flex flex-wrap items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em]"
+          className="grid w-full grid-cols-3 gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.12em] sm:inline-flex sm:w-auto sm:text-[10px] sm:tracking-[0.16em]"
         >
           {(
             [
-              { id: "customer", label: "Customer View", value: 10 },
-              { id: "balanced", label: "Combined Synthesis", value: 50 },
-              { id: "leadership", label: "Leadership View", value: 90 },
+              { id: "customer", short: "Customer", full: "Customer View", value: 10 },
+              { id: "balanced", short: "Combined", full: "Combined Synthesis", value: 50 },
+              { id: "leadership", short: "Leadership", full: "Leadership View", value: 90 },
             ] as const
           ).map((preset) => {
             const selected = activePreset === preset.id;
@@ -71,21 +71,23 @@ export function DualPerspectiveLens() {
               <button
                 key={preset.id}
                 type="button"
+                aria-label={preset.full}
                 aria-pressed={selected}
                 onClick={() => setBalance(preset.value)}
-                className={`min-h-[36px] border px-3.5 py-1.5 transition-colors ${
+                className={`min-h-[44px] border px-2 py-2 text-center transition-colors sm:px-3.5 ${
                   selected
                     ? "border-canvas bg-canvas font-semibold text-forest"
                     : "border-canvas/25 text-[#D4D6D2] hover:border-canvas/60 hover:text-canvas"
                 }`}
               >
-                {preset.label}
+                <span className="sm:hidden">{preset.short}</span>
+                <span className="hidden sm:inline">{preset.full}</span>
               </button>
             );
           })}
         </div>
 
-        <div className="flex w-full items-center gap-3 sm:w-auto sm:min-w-[260px]">
+        <div className="flex min-h-[44px] w-full items-center gap-3 sm:w-auto sm:min-w-[260px]">
           <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-[#D4D6D2]">
             LENS
           </span>
@@ -96,9 +98,9 @@ export function DualPerspectiveLens() {
             value={balance}
             onChange={(e) => setBalance(Number(e.target.value))}
             aria-label="Balance between customer perspective and leadership perspective"
-            className="h-[2px] flex-1 cursor-pointer appearance-none bg-canvas/25 accent-[#F6F6F4]"
+            className="h-6 flex-1 cursor-pointer accent-[#F6F6F4]"
           />
-          <span className="w-16 text-end font-mono text-[9.5px] tabular-nums text-[#D4D6D2]">
+          <span className="w-12 text-end font-mono text-[9.5px] tabular-nums text-[#D4D6D2]">
             {100 - balance}/{balance}
           </span>
         </div>
