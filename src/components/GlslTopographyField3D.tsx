@@ -411,6 +411,7 @@ export function GlslTopographyField3D({
       {/* Live Custom GLSL 3D Viewport */}
       <div
         ref={rootRef}
+        data-cursor-label="RIPPLE"
         data-animation-active={animActive ? "true" : "false"}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}

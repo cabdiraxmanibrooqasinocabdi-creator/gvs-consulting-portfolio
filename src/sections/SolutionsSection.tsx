@@ -246,7 +246,11 @@ export function SolutionsSection({ solutions }: SolutionsSectionProps) {
 
           {/* Right 5 Columns (Desktop): Sticky Crossfading 35mm Architectural Plate */}
           <div className="hidden lg:sticky lg:top-24 lg:col-span-5 lg:block">
-            <div className="gvs-shadow-lg relative overflow-hidden border border-hairline bg-mist">
+            <div
+              data-cursor-label="OPEN BRIEF"
+              onClick={() => setDrawerId(activeCategory.id)}
+              className="gvs-shadow-lg relative cursor-pointer overflow-hidden border border-hairline bg-mist"
+            >
               <div className="relative aspect-[4/3] w-full overflow-hidden">
                 <DiagonalCornerGuides tone="light" className="opacity-35" />
                 <AnimatePresence mode="wait">

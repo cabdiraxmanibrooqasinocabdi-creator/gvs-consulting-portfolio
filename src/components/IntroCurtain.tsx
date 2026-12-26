@@ -11,8 +11,10 @@ interface IntroCurtainProps {
   onSkip: () => void;
 }
 
-const SLAT_INDICES = [0, 1, 2, 3, 4] as const;
-
+/**
+ * Crisp 0.70s architectural dual-shutter aperture opening directly onto the
+ * full-bleed Google Flow cinema Hero (respects Escape skip and reduced motion).
+ */
 export function IntroCurtain({ phase, onSkip }: IntroCurtainProps) {
   const { lockScroll, unlockScroll } = useSmoothScroll();
   const isVisible = phase === "curtain" || phase === "reveal";
@@ -35,51 +37,56 @@ export function IntroCurtain({ phase, onSkip }: IntroCurtainProps) {
           key="gvs-intro-curtain"
           initial={{ opacity: 1 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.25 } }}
-          className="fixed inset-0 z-[100] flex flex-col justify-between overflow-hidden pointer-events-auto"
+          exit={{ opacity: 0, transition: { duration: 0.18 } }}
+          className="pointer-events-auto fixed inset-0 z-[100] flex flex-col justify-between overflow-hidden"
           role="dialog"
           aria-modal="true"
           aria-label="GVS Consulting welcome transition"
         >
-          {/* Bright daylight architectural slats */}
-          <div aria-hidden="true" className="absolute inset-0 grid grid-cols-5">
-            {SLAT_INDICES.map((index) => (
-              <motion.div
-                key={index}
-                className="relative h-full bg-canvas border-r border-hairline last:border-r-0"
-                initial={{ y: "0%" }}
-                animate={
-                  phase === "reveal"
-                    ? {
-                        y: "-102%",
-                        transition: {
-                          duration: 0.56,
-                          delay: index * 0.045,
-                          ease: [0.22, 1, 0.36, 1],
-                        },
-                      }
-                    : { y: "0%" }
-                }
-              />
-            ))}
+          {/* Obsidian dual architectural shutter blades parting horizontally */}
+          <div aria-hidden="true" className="absolute inset-0 grid grid-cols-2">
+            <motion.div
+              className="h-full border-e border-canvas/15 bg-forest"
+              initial={{ x: "0%" }}
+              animate={
+                phase === "reveal"
+                  ? {
+                      x: "-101%",
+                      transition: { duration: 0.36, ease: [0.22, 1, 0.36, 1] },
+                    }
+                  : { x: "0%" }
+              }
+            />
+            <motion.div
+              className="h-full bg-forest"
+              initial={{ x: "0%" }}
+              animate={
+                phase === "reveal"
+                  ? {
+                      x: "101%",
+                      transition: { duration: 0.36, ease: [0.22, 1, 0.36, 1] },
+                    }
+                  : { x: "0%" }
+              }
+            />
           </div>
 
           <motion.div
-            className="relative z-10 flex items-center justify-between px-6 sm:px-10 pt-8"
-            initial={{ opacity: 0, y: -6 }}
+            className="relative z-10 flex items-center justify-between px-6 pt-8 sm:px-10"
+            initial={{ opacity: 0 }}
             animate={
               phase === "reveal"
-                ? { opacity: 0, y: -10, transition: { duration: 0.24 } }
-                : { opacity: 1, y: 0, transition: { duration: 0.36 } }
+                ? { opacity: 0, transition: { duration: 0.14 } }
+                : { opacity: 1, transition: { duration: 0.2 } }
             }
           >
-            <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-slate-sage">
+            <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#D4D6D2]">
               GVS CONSULTING · BUSINESS ADVISORY
             </span>
             <button
               type="button"
               onClick={onSkip}
-              className="min-h-[44px] px-3 font-mono text-[11px] uppercase tracking-[0.2em] text-forest hover:text-leaf transition-colors"
+              className="min-h-[44px] px-3 font-mono text-[10px] uppercase tracking-[0.2em] text-canvas transition-opacity hover:opacity-75"
             >
               Skip
             </button>
@@ -87,33 +94,38 @@ export function IntroCurtain({ phase, onSkip }: IntroCurtainProps) {
 
           <motion.div
             className="relative z-10 flex flex-col items-center justify-center px-6 text-center"
-            initial={{ opacity: 0, scale: 0.96 }}
+            initial={{ opacity: 0, scale: 0.97 }}
             animate={
               phase === "reveal"
-                ? { opacity: 0, y: -20, transition: { duration: 0.28 } }
+                ? { opacity: 0, scale: 1.02, transition: { duration: 0.16 } }
                 : {
                     opacity: 1,
                     scale: 1,
-                    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+                    transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] },
                   }
             }
           >
-            <GvsLogo variant="full" tone="dark" className="w-[260px] sm:w-[320px] h-auto" decorative />
+            <GvsLogo
+              variant="full"
+              tone="light"
+              className="h-auto w-[240px] sm:w-[290px]"
+              decorative
+            />
           </motion.div>
 
           <motion.div
-            className="relative z-10 flex items-center justify-between px-6 sm:px-10 pb-8"
+            className="relative z-10 flex items-center justify-between px-6 pb-8 sm:px-10"
             initial={{ opacity: 0 }}
             animate={
               phase === "reveal"
-                ? { opacity: 0, transition: { duration: 0.2 } }
-                : { opacity: 1, transition: { duration: 0.4, delay: 0.1 } }
+                ? { opacity: 0, transition: { duration: 0.14 } }
+                : { opacity: 1, transition: { duration: 0.2 } }
             }
           >
-            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-slate-sage">
+            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#D4D6D2]">
               STRATEGY · OPERATIONS · GROWTH
             </span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-forest">
+            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-canvas">
               EN · SV · NL · AR
             </span>
           </motion.div>

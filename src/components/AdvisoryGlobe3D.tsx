@@ -211,6 +211,7 @@ export function AdvisoryGlobe3D() {
       {/* Unboxed floating GlobePulse silhouette */}
       <div
         ref={wrapperRef}
+        data-cursor-label="DRAG"
         data-animation-active={animActive ? "true" : "false"}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}

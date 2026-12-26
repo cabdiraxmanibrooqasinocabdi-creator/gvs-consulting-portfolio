@@ -34,8 +34,8 @@ export function useSurfaceTheme(): SurfaceThemeState {
       );
 
       const headerProbeY = 40;
-      const hudTopY = window.innerHeight - 62;
-      const hudBottomY = window.innerHeight - 16;
+      const hudTopY = window.innerHeight * 0.35;
+      const hudBottomY = window.innerHeight * 0.65;
 
       let headerForest = false;
       let hudForest = false;

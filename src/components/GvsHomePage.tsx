@@ -1,6 +1,7 @@
 "use client";
 
 import { ArchitecturalRails } from "@/components/ArchitecturalFrame";
+import { ArchitecturalPointer } from "@/components/ArchitecturalPointer";
 import { ChapterHUD } from "@/components/ChapterHUD";
 import { Footer } from "@/components/Footer";
 import { IntroCurtain } from "@/components/IntroCurtain";
@@ -45,6 +46,7 @@ function GvsHomeContent({
   return (
     <div className="gvs-paper-studio relative min-h-screen bg-canvas text-ink">
       <ArchitecturalRails />
+      <ArchitecturalPointer />
       <ProgressiveBlurEdge />
       <IntroCurtain phase={intro.phase} onSkip={intro.skip} />
       <ScrollProgress />

@@ -177,7 +177,7 @@ export function HeroSection({
         {/* Foreground Editorial Monograph Composition */}
         <motion.div
           style={prefersReducedMotion ? undefined : { opacity: copyOpacity }}
-          className="relative z-10 mx-auto flex w-full max-w-editorial flex-1 flex-col justify-between px-4 pb-10 pt-[88px] sm:px-10 sm:pb-12 sm:pt-[104px] lg:px-12 lg:pb-14 lg:pt-[112px] xl:px-14"
+          className="relative z-10 mx-auto flex w-full max-w-editorial flex-1 flex-col justify-between px-5 pb-10 pt-[88px] sm:px-10 sm:pb-12 sm:pt-[104px] lg:px-12 lg:pb-14 lg:pt-[112px] xl:px-14"
         >
           {/* Top Ledger Line */}
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-canvas/20 pb-3.5 font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#D4D6D2] sm:text-[10.5px]">
@@ -200,11 +200,11 @@ export function HeroSection({
             />
           </div>
 
-          {/* Bottom Editorial Ledger: Executive Positioning + Actions */}
-          <div className="grid gap-6 border-t border-canvas/20 pt-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+          {/* Bottom Editorial Ledger: Executive Positioning + Single-Row Desktop Actions */}
+          <div className="grid gap-6 border-t border-canvas/20 pt-6 lg:grid-cols-12 lg:items-end lg:gap-8">
             <ScrollReveal
               delay={0.08}
-              className="space-y-3 text-[14.5px] leading-relaxed text-[#E4E5E2] sm:text-[16px] lg:col-span-6"
+              className="max-w-[34ch] space-y-3 text-[14px] leading-[1.65] text-[#E4E5E2] sm:max-w-none sm:text-[15.5px] lg:col-span-5"
             >
               {hero.paragraphs.map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
@@ -213,12 +213,12 @@ export function HeroSection({
 
             <ScrollReveal
               delay={0.14}
-              className="flex flex-wrap items-center gap-3.5 lg:col-span-6 lg:justify-end"
+              className="flex flex-wrap items-center gap-3 lg:col-span-7 lg:flex-nowrap lg:justify-end"
             >
               <a
                 href="#contact"
                 onClick={(e) => handleAnchor(e, "#contact")}
-                className="inline-flex min-h-[48px] items-center gap-2.5 bg-canvas px-6 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-forest transition-colors hover:bg-mint"
+                className="inline-flex min-h-[48px] shrink-0 items-center gap-2.5 whitespace-nowrap bg-canvas px-5 py-3 font-mono text-[10.5px] font-semibold uppercase tracking-[0.13em] text-forest transition-colors hover:bg-mint sm:px-6 sm:text-[11px]"
               >
                 <TextRoll text={hero.primaryCtaLabel} />
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -227,7 +227,7 @@ export function HeroSection({
               <a
                 href="#solutions"
                 onClick={(e) => handleAnchor(e, "#solutions")}
-                className="inline-flex min-h-[48px] items-center gap-2 border border-canvas/35 bg-forest/40 px-5 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-canvas backdrop-blur-sm transition-colors hover:border-canvas hover:bg-canvas/10"
+                className="inline-flex min-h-[48px] shrink-0 items-center gap-2 whitespace-nowrap border border-canvas/35 bg-forest/40 px-5 py-3 font-mono text-[10.5px] font-medium uppercase tracking-[0.13em] text-canvas backdrop-blur-sm transition-colors hover:border-canvas hover:bg-canvas/10 sm:text-[11px]"
               >
                 <TextRoll text={hero.secondaryCtaLabel} />
                 <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />

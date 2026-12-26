@@ -59,14 +59,14 @@ export function useIntroChoreography(): UseIntroChoreographyResult {
     if (phase === "curtain") {
       const revealTimer = window.setTimeout(() => {
         setPhase("reveal");
-      }, 780);
+      }, 340);
       return () => window.clearTimeout(revealTimer);
     }
 
     if (phase === "reveal") {
       const doneTimer = window.setTimeout(() => {
         completeIntro();
-      }, 580);
+      }, 360);
       return () => window.clearTimeout(doneTimer);
     }
   }, [phase, completeIntro]);

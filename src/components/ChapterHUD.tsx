@@ -19,29 +19,27 @@ interface ChapterHUDProps {
 }
 
 /**
- * Interactive Segmented Field Dock (MengTo/Skills: ui/segmented-field-menu).
- * Stays hidden while the Hero primary stage is in view (`y < 520`), displays
- * clickable 01-07 chapter segments with active plate inversion, instant chapter
- * label readout (no blank AnimatePresence gap), progress bar, and scroll percent.
+ * Unobtrusive Vertical Architectural Edge Rail (v14).
+ * Docked inside the right viewport margin (`end-2.5 top-1/2 -translate-y-1/2`)
+ * so it NEVER collides with 35mm architectural plates, headlines, or GLSL shaders.
  */
 export function ChapterHUD({
   chapters,
   activeChapter,
   totalChapters,
-  descriptor = "GVS CONSULTING",
   isOverForest = false,
 }: ChapterHUDProps) {
   const { lenis, scrollTo } = useSmoothScroll();
   const [hidden, setHidden] = useState(true);
   const pctRef = useRef<HTMLSpanElement>(null);
   const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
+  const scaleY = useSpring(scrollYProgress, {
     stiffness: 220,
     damping: 32,
     restDelta: 0.001,
   });
 
-  useMotionValueEvent(scaleX, "change", (latest) => {
+  useMotionValueEvent(scaleY, "change", (latest) => {
     if (!pctRef.current) return;
     const pct = Math.min(100, Math.max(0, Math.round(latest * 100)));
     pctRef.current.textContent = `${String(pct).padStart(2, "0")}%`;
@@ -52,7 +50,7 @@ export function ChapterHUD({
       const y = window.scrollY;
       const docHeight = document.documentElement.scrollHeight;
       const scrollBottom = y + window.innerHeight;
-      setHidden(y < 520 || docHeight - scrollBottom <= 220);
+      setHidden(y < 520 || docHeight - scrollBottom <= 200);
     };
 
     checkVisibility();
@@ -80,81 +78,75 @@ export function ChapterHUD({
   return (
     <nav
       aria-label="Section quick navigation"
-      className={`fixed inset-x-0 bottom-5 z-30 hidden justify-center px-6 transition-opacity duration-300 lg:flex ${
+      className={`fixed end-2.5 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-center transition-opacity duration-300 lg:flex ${
         hidden
           ? "pointer-events-none opacity-0 focus-within:pointer-events-auto focus-within:opacity-100"
           : "pointer-events-auto opacity-100"
       }`}
     >
       <div
-        className={`flex items-center gap-4 border px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] backdrop-blur-sm transition-colors duration-300 ${
+        className={`flex flex-col items-center gap-1 border px-1 py-2 font-mono text-[9.5px] uppercase tracking-[0.12em] backdrop-blur-sm transition-colors duration-300 ${
           isOverForest
-            ? "border-canvas/35 bg-[#121418]/95 text-canvas shadow-[0_14px_34px_rgba(0,0,0,0.45)]"
-            : "gvs-shadow-md border-hairline bg-pure/95 text-slate-sage"
+            ? "border-canvas/30 bg-[#121418]/90 text-canvas"
+            : "gvs-shadow-sm border-hairline bg-pure/92 text-slate-sage"
         }`}
       >
-        {/* Interactive 01-07 Segmented Chapter Selector */}
-        <div className="flex items-center gap-0.5 border-e border-current/15 pe-3">
+        {/* Vertical 01-07 Segmented Rail */}
+        <div className="flex flex-col items-center gap-0.5">
           {chapters.map((chapter) => {
             const isActive = chapter.id === activeChapter.id;
             return (
               <button
                 key={chapter.id}
                 type="button"
+                title={`${chapter.number} — ${chapter.label}`}
                 aria-label={`${chapter.number} ${chapter.label}`}
                 aria-current={isActive ? "location" : undefined}
                 onClick={() => handleNavigate(chapter.id)}
-                className={`min-h-[26px] min-w-[26px] px-1.5 text-[10px] tabular-nums transition-colors duration-200 ${
+                className={`group relative flex h-6 w-6 items-center justify-center tabular-nums transition-colors duration-200 ${
                   isActive
                     ? isOverForest
                       ? "bg-canvas font-semibold text-forest"
                       : "bg-forest font-semibold text-canvas"
                     : isOverForest
-                      ? "text-canvas/75 hover:bg-canvas/10 hover:text-canvas"
+                      ? "text-canvas/65 hover:bg-canvas/10 hover:text-canvas"
                       : "text-slate-sage hover:bg-mist hover:text-ink"
                 }`}
               >
-                {chapter.number}
+                <span>{chapter.number}</span>
+                {/* Hover architectural tooltip extending cleanly into the left space */}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute end-full me-2.5 whitespace-nowrap border px-2.5 py-1 text-[9px] tracking-[0.18em] opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 ${
+                    isOverForest
+                      ? "border-canvas/30 bg-[#121418]/95 text-canvas"
+                      : "gvs-shadow-sm border-hairline bg-pure text-ink"
+                  }`}
+                >
+                  {chapter.number} / {paddedTotal} — {chapter.label}
+                </span>
               </button>
             );
           })}
         </div>
 
-        {/* Instant Active Chapter Readout */}
-        <div className="flex items-center gap-2">
-          <span
-            className={`font-semibold tabular-nums ${
-              isOverForest ? "text-[#D4D6D2]" : "text-forest"
+        {/* Vertical Scroll Progress Hairline */}
+        <span className="my-1.5 block h-10 w-[1.5px] overflow-hidden bg-current/20">
+          <motion.span
+            className={`block h-full w-full origin-top ${
+              isOverForest ? "bg-canvas" : "bg-forest"
             }`}
-          >
-            {activeChapter.number} / {paddedTotal}
-          </span>
-          <span className="opacity-40">—</span>
-          <span
-            className={`font-medium transition-colors ${
-              isOverForest ? "text-canvas" : "text-ink"
-            }`}
-          >
-            {activeChapter.label}
-          </span>
-        </div>
+            style={{ scaleY }}
+          />
+        </span>
 
-        <span className="hidden opacity-60 xl:inline">{descriptor}</span>
-
-        {/* Scroll Progress Gauge */}
-        <div className="flex items-center gap-2.5">
-          <span className="inline-block h-[1px] w-12 overflow-hidden bg-current/20">
-            <motion.span
-              className={`block h-full w-full origin-left ${
-                isOverForest ? "bg-[#D4D6D2]" : "bg-forest"
-              }`}
-              style={{ scaleX }}
-            />
-          </span>
-          <span ref={pctRef} className="w-8 text-end tabular-nums">
-            00%
-          </span>
-        </div>
+        {/* Compact Scroll Percentage */}
+        <span
+          ref={pctRef}
+          className="text-[8.5px] tracking-normal tabular-nums opacity-80"
+        >
+          00%
+        </span>
       </div>
     </nav>
   );

@@ -8,6 +8,7 @@ import {
   useReducedMotion,
   useScroll,
 } from "framer-motion";
+import { DualPerspectiveLens } from "@/components/DualPerspectiveLens";
 import { ItalicSweepScrollText } from "@/components/ItalicSweepScrollText";
 import { MaskedSplitHeadline } from "@/components/MaskedSplitHeadline";
 import { ScrollHairline, ScrollReveal } from "@/components/ScrollReveal";
@@ -163,6 +164,8 @@ export function ApproachSection({ approach }: ApproachSectionProps) {
               {approach.philosophyFollow}
             </p>
           </div>
+
+          <DualPerspectiveLens />
         </div>
       </div>
 

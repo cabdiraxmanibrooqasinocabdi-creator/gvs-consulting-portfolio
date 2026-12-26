@@ -47,6 +47,7 @@ export function DitherInspectionPlate({
   return (
     <div className="space-y-2.5">
       <div
+        data-cursor-label="INSPECT"
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
         className={`relative overflow-hidden border border-hairline bg-mist ${className}`}
